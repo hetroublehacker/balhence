@@ -36,6 +36,7 @@ PUBLIC_FILES = (
     "d4627c921ee756e5a1d004e47bed20a8.txt",
     "about.html",
     "attack-path-validation.html",
+    "assets/checkbox-pentest-cover.webp",
     "assets/research/archive-automating-idor-v2.jpg",
     "assets/research/archive-bug-bounty-bash-v2.jpg",
     "assets/research/archive-crlf-injection-v2.jpg",

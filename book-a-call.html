@@ -28,7 +28,8 @@
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=20261116c">
+  <link rel="stylesheet" href="/styles.css?v=20261204a">
+  <link rel="stylesheet" href="/contact-brief.css?v=20261204a">
   <link rel="stylesheet" href="/motion.css?v=20260930b">
   <link rel="stylesheet" href="/flow.css?v=20261001b">
   <link rel="stylesheet" href="/type-field.css?v=20261001f">
@@ -41,7 +42,7 @@
     "url": "https://balhence.com/book-a-call",
     "name": "Request a Security Scoping Call",
     "description": "Request a security scoping call and share preferred times for email confirmation.",
-    "dateModified": "2026-11-16",
+    "dateModified": "2026-12-04",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://balhence.com/#website" },
     "about": { "@id": "https://balhence.com/#security-services" },
@@ -64,27 +65,14 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Request a call</span></nav>
       <span class="eyebrow">30 or 60 minutes / confirmed by email</span>
       <h1>Request a security scoping call</h1>
-      <p>Tell us what you are planning and offer one or two times that work for you. This is a call request, not an instant booking: Balhence confirms the agreed slot by email.</p>
+      <p>Choose a 30- or 60-minute call and suggest a time that works for your team. We will reply by email to agree on the slot.</p>
       <div class="button-row"><a class="btn btn-primary btn-flow" href="#call-request">Choose preferred times <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow ui-icon-down"></i></span></a><a class="btn btn-quiet" href="/contact">Prefer a written enquiry?</a><a class="btn btn-quiet" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-live-calendar hidden>Open live scheduling calendar</a></div>
     </div></section>
 
-    <section class="section section-paper" aria-labelledby="call-details-title">
+    <section class="section section-paper" aria-labelledby="booking-heading">
       <div class="container contact-layout">
-        <div class="contact-copy" data-reveal>
-          <span class="eyebrow">A useful first conversation</span>
-          <h2 id="call-details-title">Bring the goal. We will shape the questions.</h2>
-          <p>You do not need a finished scope. A short description of the system, why the work matters now, and any deadline is enough to start.</p>
-          <ol class="contact-expectations">
-            <li><b>01</b><span>You send preferred times in your local time zone.</span></li>
-            <li><b>02</b><span>We reply by email to confirm a mutually available slot.</span></li>
-            <li><b>03</b><span>On the call, we discuss boundaries, access, timing, and the evidence you need.</span></li>
-            <li><b>04</b><span>If the project fits, a written scope and quote follow separately.</span></li>
-          </ol>
-          <div class="call-boundary-note"><strong>No test is authorized by this call request.</strong><p>Testing begins only after scope, permissions, safety rules, schedule, and terms are agreed in writing.</p></div>
-          <p>Prefer email? Write to <a class="direct-email" href="mailto:contact@balhence.com">contact@balhence.com</a>.</p>
-        </div>
-
         <div class="lead-form-shell" id="call-request" data-motion="none">
+          <h2 id="booking-heading">Request a time</h2>
           <form action="https://formspree.io/f/maqpybea" method="post" data-lead-form="call_request" data-success-message="Your preferred times were sent. We will reply by email to confirm a mutually available slot; no call is booked until then." aria-label="Request a security scoping call" aria-describedby="call-guidance">
             <input type="hidden" name="_subject" value="New Balhence security scoping call request">
             <input type="hidden" name="request_kind" value="call_request">
@@ -107,6 +95,17 @@
           </form>
           <div class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></div>
         </div>
+
+        <div class="contact-copy" data-reveal>
+          <h2 id="call-details-title">What to expect on the call</h2>
+          <p>We will ask which system you are testing, what prompted the work and when you need an answer. You can bring a technical lead or the person who will use the report.</p>
+          <ol class="contact-expectations">
+            <li><b>01</b><span>We confirm a time by email using the time zone you enter.</span></li>
+            <li><b>02</b><span>On the call we discuss coverage, access and the evidence your team needs.</span></li>
+            <li><b>03</b><span>If the engagement fits, we follow up with a written scope and quote.</span></li>
+          </ol>
+          <p>Prefer email? <a class="direct-email" href="mailto:contact@balhence.com">contact@balhence.com</a></p>
+        </div>
       </div>
     </section>
 
@@ -114,6 +113,6 @@
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p></div><div class="footer-column"><h2>Explore</h2><ul class="footer-links"><li><a href="/services">Services</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/penetration-testing-india">India services</a></li><li><a href="/penetration-testing-services-usa">US services</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-column"><h2>Proof &amp; trust</h2><ul class="footer-links"><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/privacy">Privacy</a></li></ul></div><div class="footer-column"><h2>Contact</h2><ul class="footer-links"><li><a href="/book-a-call" aria-current="page">Request a call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li><li>Remote engagements for India and US teams</li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
-  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261116d"></script><script src="/book-a-call.js?v=20261116a"></script><script src="/motion.js?v=20261001b"></script><script src="/flow.js?v=20261001b"></script>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261204a"></script><script src="/book-a-call.js?v=20261204a"></script><script src="/motion.js?v=20261001b"></script><script src="/flow.js?v=20261001b"></script>
 </body>
 </html>

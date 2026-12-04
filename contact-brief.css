@@ -1,3 +1,20 @@
+.lead-form-shell > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.lead-form-shell .field label,
+.lead-form-shell .field-help,
+.lead-form-shell .checkbox-field label {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 961px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.62fr);
+  }
+}
+
 .scope-brief-handoff {
   margin-bottom: 28px;
   padding: clamp(20px, 4vw, 30px);
@@ -113,15 +130,6 @@
   color: #614810;
   background: #fff8e6;
   font-size: 0.88rem;
-}
-
-.lead-form-shell.has-scope-brief form::before {
-  display: block;
-  margin-bottom: 22px;
-  color: #6748cb;
-  content: "Your brief is attached. Add your contact details so we can get back to you.";
-  font-size: 0.9rem;
-  font-weight: 720;
 }
 
 @media (max-width: 560px) {

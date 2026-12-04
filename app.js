@@ -55,11 +55,17 @@
   }
 
   function setActiveNavigation() {
-    const page = document.body.dataset.page;
-    if (!page) return;
-    document.querySelectorAll(`[data-nav="${page}"]`).forEach((link) => {
-      link.setAttribute("aria-current", "page");
-    });
+    const navigation = document.querySelector(".nav-shell");
+    if (!navigation) return;
+    const links = [...navigation.querySelectorAll("a[href]")];
+    const current = links.find((link) => link.pathname === window.location.pathname);
+    if (current) {
+      current.setAttribute("aria-current", "page");
+      current.closest("[data-solutions-menu]")?.classList.add("is-current-section");
+      return;
+    }
+    const section = links.find((link) => link.dataset.nav && link.dataset.nav === document.body.dataset.page);
+    section?.classList.add("is-current-section");
   }
 
   function initSolutionsNavigation() {

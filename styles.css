@@ -85,6 +85,10 @@ body.menu-open {
   overflow: hidden;
 }
 
+body.menu-open .consent-banner {
+  display: none;
+}
+
 .analytics-preferences {
   padding: 4px 0;
   color: inherit;
@@ -529,11 +533,13 @@ p {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current="page"],
+.nav-links a.is-current-section {
   color: #f4f7ff;
 }
 
-.nav-links a[aria-current="page"]::after {
+.nav-links a[aria-current="page"]::after,
+.nav-links a.is-current-section::after {
   transform: scaleX(1);
 }
 
@@ -3287,6 +3293,14 @@ p {
     display: none;
   }
 
+  .nav-links a[aria-current="page"],
+  .nav-links a.is-current-section {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
   .nav-menu > .btn {
     flex-shrink: 0;
     width: 100%;
@@ -3739,6 +3753,15 @@ p {
 .nav-solutions[open] > summary::after { content: " -"; }
 .nav-solutions > summary:hover,
 .nav-solutions[open] > summary { color: #f4f7ff; }
+.nav-solutions.is-current-section > summary,
+.nav-links .solutions-links a[aria-current="page"] {
+  color: #f4f7ff;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.nav-links .solutions-links a[aria-current="page"]::after { display: none; }
 .solutions-links {
   position: absolute;
   top: 100%;

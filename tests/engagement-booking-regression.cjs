@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const net = require("node:net");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { execFileSync, spawn } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -75,6 +75,13 @@ async function main() {
     assert.match(await page.locator("#call-guidance").innerText(), /does not reserve/i);
     pass("The call page is explicit about email confirmation, prefills only an allowed service, and detects an editable time zone");
 
+    await page.clock.setFixedTime(new Date("2026-12-04T21:45:00Z"));
+    await page.locator("[data-timezone]").fill("Asia/Kolkata");
+    for (const input of await page.locator("[data-preferred-time]").all()) {
+      assert.equal(await input.getAttribute("min"), "2026-12-05T03:15");
+    }
+    pass("Both booking preferences follow the entered time zone across midnight");
+
     await page.locator("#call-name").fill("Local call test");
     await page.locator("#call-email").fill("call-test@example.invalid");
     await page.locator("#call-length").selectOption("30-minutes");
@@ -137,16 +144,17 @@ async function main() {
     assert.equal(await validCalendar.locator("[data-live-calendar]").getAttribute("href"), "https://calendar.example/balhence");
     pass("A reviewed HTTPS calendar can be enabled later without changing the page, while the empty production value remains dormant");
 
-    const articleFiles = ["insights", "research"]
-      .flatMap(directory => fs.readdirSync(path.join(ROOT, directory))
-        .filter(name => name.endsWith(".html"))
-        .map(name => path.join(ROOT, directory, name)))
-      .filter(filename => {
-        const source = fs.readFileSync(filename, "utf8");
-        return /<meta\b(?=[^>]*\bproperty=["']og:type["'])(?=[^>]*\bcontent=["']article["'])[^>]*>/i.test(source)
-          || /<meta\b(?=[^>]*\bcontent=["']article["'])(?=[^>]*\bproperty=["']og:type["'])[^>]*>/i.test(source);
-      });
-    assert.equal(articleFiles.length, 29);
+    const manifest = execFileSync(process.platform === "win32" ? "python" : "python3", [
+      "-c", "import json; from build_public import PUBLIC_FILES; print(json.dumps(PUBLIC_FILES))",
+    ], { cwd: ROOT, encoding: "utf8" });
+    const publicHtmlFiles = JSON.parse(manifest)
+      .filter(name => name.endsWith(".html"))
+      .map(name => path.join(ROOT, name));
+    const articleFiles = publicHtmlFiles.filter(filename => {
+      const source = fs.readFileSync(filename, "utf8");
+      return /<meta\b(?=[^>]*\bproperty=["']og:type["'])(?=[^>]*\bcontent=["']article["'])[^>]*>/i.test(source);
+    });
+    assert.ok(articleFiles.includes(path.join(ROOT, "compliance-checkbox-pentest.html")));
     for (const filename of articleFiles) {
       const source = fs.readFileSync(filename, "utf8");
       assert.match(source, /script-src [^;]*https:\/\/giscus\.app;/);
@@ -156,18 +164,8 @@ async function main() {
     }
     pass("Every published article permits and loads the same dormant, consent-gated engagement adapter");
 
-    const publicHtmlFiles = [
-      ...fs.readdirSync(ROOT)
-        .filter(name => name.endsWith(".html"))
-        .map(name => path.join(ROOT, name)),
-      ...["insights", "research", "collateral"].flatMap(directory =>
-        fs.readdirSync(path.join(ROOT, directory))
-          .filter(name => name.endsWith(".html"))
-          .map(name => path.join(ROOT, directory, name))),
-    ];
-    const pagesWithHeader = publicHtmlFiles.filter(filename =>
-      fs.readFileSync(filename, "utf8").includes('<header class="site-header"'));
-    assert.equal(pagesWithHeader.length, 56);
+    // The standalone CTF experience has its own navigation.
+    const pagesWithHeader = publicHtmlFiles.filter(filename => filename !== path.join(ROOT, "ctf.html"));
     for (const filename of pagesWithHeader) {
       const source = fs.readFileSync(filename, "utf8");
       assert.equal((source.match(/href="\/book-a-call\?source=nav-call"/g) || []).length, 1, filename);

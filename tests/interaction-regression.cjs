@@ -100,7 +100,17 @@ async function main() {
     assert.match(await page.locator('input[name="generated_scope_brief"]').inputValue(), /DRAFT/i);
     pass("Completed scope transfers to the contact form with the brief attached");
 
+    await page.locator("#email").fill("planner@example.invalid");
+    await page.locator("[data-clear-scope-brief]").click();
+    assert.equal(await page.locator("#email").inputValue(), "planner@example.invalid");
+    assert.equal(await page.locator('input[name="generated_scope_brief"]').count(), 0);
+    assert.equal(await page.locator("#service").evaluate(el => el === document.activeElement), true);
+    pass("Removing the planner brief preserves the enquiry and focuses the service choice");
+
     await page.goto(`${origin}/scope-builder`);
+    await page.locator('[data-step-jump="5"]').click();
+    await page.locator("[data-build-brief]").click();
+    assert.ok(await page.evaluate((key) => sessionStorage.getItem(key), BRIEF));
     await page.locator('[data-step-jump="0"]').click();
     await page.locator('[name="business_trigger"][value="release"]').check();
     assert.equal(await page.evaluate((key) => sessionStorage.getItem(key), BRIEF), null);
