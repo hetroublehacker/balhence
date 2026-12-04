@@ -248,6 +248,15 @@ async function main() {
     assert.equal(await page.locator("[data-article-share] a[data-network]").count(), 5);
     pass("The same share control appears on the practical guide article shell");
 
+    await page.goto(`${origin}/compliance-checkbox-pentest`);
+    assert.equal((await page.locator("h1").innerText()).trim(), "The compliance checkbox pentest: what it misses and how to buy better testing");
+    assert.equal(await page.locator("[data-article-share]").count(), 1);
+    assert.equal(await page.locator(".scope-table").count(), 1);
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), "https://balhence.com/og-compliance-checkbox-pentest.png");
+    assert.equal(await page.getByText("Synthetic planning comparison:", { exact: true }).count(), 1);
+    assert.equal(await page.locator('.article-content a[href="https://csrc.nist.gov/pubs/sp/800/115/final"]').count(), 1);
+    pass("The standalone checkbox pentest page exposes its evidence table, social preview, and share controls");
+
     await page.goto(`${origin}/blog`);
     assert.equal(await page.locator(".insight-card").count(), 5);
     const pciGuide = page.locator('main a[href="/insights/pci-dss-network-segmentation-testing"]');

@@ -7,10 +7,11 @@ const net = require("node:net");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const GUIDES = [
-  "does-soc-2-require-penetration-testing",
-  "how-to-plan-llm-security-testing",
-  "pci-dss-network-segmentation-testing",
-  "ptaas-vs-annual-penetration-test",
+  "/compliance-checkbox-pentest",
+  "/insights/does-soc-2-require-penetration-testing",
+  "/insights/how-to-plan-llm-security-testing",
+  "/insights/pci-dss-network-segmentation-testing",
+  "/insights/ptaas-vs-annual-penetration-test",
 ];
 (async () => {
   const probe = net.createServer();
@@ -72,7 +73,7 @@ const GUIDES = [
 
     for (const width of [320, 390, 768, 900, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const file of ["/", "/services", "/blog", ...GUIDES.map(slug => `/insights/${slug}`)]) {
+      for (const file of ["/", "/services", "/blog", ...GUIDES]) {
         await page.goto(origin + file);
         assert.equal(await page.locator("h1").count(), 1);
         await page.evaluate(() => document.fonts.ready);

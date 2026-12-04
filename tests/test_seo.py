@@ -434,6 +434,65 @@ class SearchAndConversionTests(unittest.TestCase):
             "contact.html",
         }.issubset(destinations))
 
+    def test_checkbox_pentest_page_is_top_level_published_evidence_safe_and_linked(self):
+        relative = "compliance-checkbox-pentest.html"
+        canonical = canonical_url(relative)
+        self.assertIn(relative, PUBLIC_FILE_SET)
+        self.assertNotIn("insights/compliance-checkbox-pentest.html", PUBLIC_FILE_SET)
+        self.assertTrue(self.documents[relative].indexable)
+        self.assertEqual(self.documents[relative].canonicals, [canonical])
+        self.assertEqual(self.documents[relative].value("og:url"), canonical)
+        self.assertEqual(self.sitemap.get(canonical), "2026-12-04")
+
+        articles = [
+            node for node in schema_nodes(self.documents[relative])
+            if schema_types(node) & ARTICLE_TYPES and node.get("url") == canonical
+        ]
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(
+            normalized(articles[0].get("headline", "")),
+            normalized("The compliance checkbox pentest: what it misses and how to buy better testing"),
+        )
+
+        copy = (SOURCE_ROOT / relative).read_text(encoding="utf-8")
+        self.assertIn("Synthetic planning comparison", copy)
+        for unsupported in (
+            "Hacktron",
+            "Cognisys",
+            "22 vulnerabilities",
+            "five days",
+            "two months",
+        ):
+            with self.subTest(unsupported=unsupported):
+                self.assertNotIn(unsupported, copy)
+
+        incoming = {
+            source for source in (
+                "index.html",
+                "compliance-penetration-testing.html",
+                "insights/vulnerability-assessment-vs-penetration-testing.html",
+                "insights/web-api-pentest-cost-scope-guide.html",
+            )
+            if any(
+                anchor.in_main and linked_path(source, anchor) == relative
+                for anchor in self.documents[source].anchors
+            )
+        }
+        self.assertEqual(len(incoming), 4)
+        self.assertFalse(any(
+            anchor.in_main and linked_path("blog.html", anchor) == relative
+            for anchor in self.documents["blog.html"].anchors
+        ))
+        blog_collections = [
+            node for node in schema_nodes(self.documents["blog.html"])
+            if "CollectionPage" in schema_types(node)
+        ]
+        self.assertEqual(len(blog_collections), 1)
+        self.assertNotIn(
+            canonical,
+            {part.get("url") for part in blog_collections[0].get("hasPart", [])},
+        )
+
     def test_faq_schema_matches_visible_questions_and_answers(self):
         for relative, document in self.documents.items():
             rendered = LaunchMarkup((SOURCE_ROOT / relative).read_text(encoding="utf-8")).faqs
