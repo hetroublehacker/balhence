@@ -6,6 +6,8 @@ import contextlib
 import json
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,6 +71,22 @@ class SiteFixture(unittest.TestCase):
     def assert_issue(self, expected, *, artifact=False):
         result = verify_site.verify_site(self.root, artifact=artifact)
         self.assertTrue(any(expected in error for error in result.errors), result.errors)
+
+
+class DeployMachineTests(unittest.TestCase):
+    def test_every_test_file_loads_with_plain_python(self):
+        """The deploy workflow installs no Python packages, so one missing import stops every release."""
+        load = (
+            "import unittest; loader = unittest.TestLoader(); loader.discover('tests'); "
+            "raise SystemExit('\\n'.join(loader.errors) or None)"
+        )
+        result = subprocess.run(
+            [sys.executable, "-S", "-c", load],
+            cwd=build_public.SOURCE_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 class BuildTests(SiteFixture):

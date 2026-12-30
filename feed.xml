@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Balhence research, field notes and penetration testing guides</title>
+  <subtitle>Security research, anonymized field notes and practical guides to scoping and buying a penetration test.</subtitle>
+  <id>https://balhence.com/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://balhence.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://balhence.com/blogs"/>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Balhence</name></author>
+  <icon>https://balhence.com/favicon.png</icon>
+  <entry>
+    <title>How to test an MCP server's security: a practical checklist</title>
+    <id>https://balhence.com/insights/mcp-server-security-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/mcp-server-security-testing"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>How to test an MCP server safely: tokens, tool permissions, hidden instructions, transport rules and local servers, with 14 checks and a worked example.</summary>
+  </entry>
+  <entry>
+    <title>How to choose a penetration testing company: 12 questions to ask</title>
+    <id>https://balhence.com/insights/how-to-choose-a-penetration-testing-company</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/how-to-choose-a-penetration-testing-company"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>12 questions to ask a penetration testing company before you sign, what good answers sound like, what credentials prove and how to score the proposals.</summary>
+  </entry>
+  <entry>
+    <title>The compliance checkbox pentest: what it misses and how to buy better testing</title>
+    <id>https://balhence.com/compliance-checkbox-pentest</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/compliance-checkbox-pentest"/>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>A checkbox pentest may satisfy a request without answering your real security questions. Learn the warning signs and how to scope meaningful testing.</summary>
+  </entry>
+  <entry>
+    <title>PCI DSS network segmentation testing: 11.4.5 and 11.4.6</title>
+    <id>https://balhence.com/insights/pci-dss-network-segmentation-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/pci-dss-network-segmentation-testing"/>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Learn when PCI DSS segmentation testing applies, how 11.4.5 differs from service-provider 11.4.6, what to scope, and what evidence to retain.</summary>
+  </entry>
+  <entry>
+    <title>The One Good ID That Authorized the Whole Batch</title>
+    <id>https://balhence.com/insights/mixed-batch-authorization</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/mixed-batch-authorization"/>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>An anonymized field note about a batch authorization flaw where one owned object caused foreign objects in the same request to be copied, moved, and deleted.</summary>
+  </entry>
+  <entry>
+    <title>The AI Agent That Ran My MCP Tool as Root</title>
+    <id>https://balhence.com/insights/ai-agent-mcp-root-rce</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/ai-agent-mcp-root-rce"/>
+    <published>2026-11-08T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>An anonymized Critical/P1 submission showing how a draft AI agent accepted local MCP configuration and launched a controlled server-side process as root.</summary>
+  </entry>
+  <entry>
+    <title>The File Importer That Stored Whatever the URL Returned</title>
+    <id>https://balhence.com/insights/server-side-url-import</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/server-side-url-import"/>
+    <published>2026-11-07T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>An anonymized bug bounty story about a file importer that fetched researcher-controlled URLs and stored the returned bytes.</summary>
+  </entry>
+  <entry>
+    <title>The Export Job That Crossed a Tenant Boundary</title>
+    <id>https://balhence.com/insights/async-export-authorization</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/async-export-authorization"/>
+    <published>2026-11-07T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>An anonymized bug bounty story about a direct read that was denied while a background export packaged the same foreign object.</summary>
+  </entry>
+  <entry>
+    <title>Vulnerability assessment vs penetration testing: what should you book?</title>
+    <id>https://balhence.com/insights/vulnerability-assessment-vs-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/vulnerability-assessment-vs-penetration-testing"/>
+    <published>2026-09-30T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Compare vulnerability scans, assessments, manual pentests and retests. Use a worked scope example and procurement questions to choose the right VAPT coverage.</summary>
+  </entry>
+  <entry>
+    <title>PTaaS vs an annual penetration test: which fits?</title>
+    <id>https://balhence.com/insights/ptaas-vs-annual-penetration-test</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/ptaas-vs-annual-penetration-test"/>
+    <published>2026-09-22T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Compare PTaaS with an annual pentest: a one-year cost example, the signals that point to each model, and questions to ask about scope, cycles and re-tests.</summary>
+  </entry>
+  <entry>
+    <title>How to plan an LLM application penetration test</title>
+    <id>https://balhence.com/insights/how-to-plan-llm-security-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/how-to-plan-llm-security-testing"/>
+    <published>2026-09-22T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Plan an LLM application penetration test: eight test cases to adapt, safe accounts and data, tool limits, and findings your engineers can reproduce and fix.</summary>
+  </entry>
+  <entry>
+    <title>Does SOC 2 require a penetration test?</title>
+    <id>https://balhence.com/insights/does-soc-2-require-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/does-soc-2-require-penetration-testing"/>
+    <published>2026-09-22T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>SOC 2 does not require a penetration test by name. See when a policy, contract or auditor makes one necessary, and how to plan scope, timing and evidence.</summary>
+  </entry>
+  <entry>
+    <title>When two browsers inherited one cart</title>
+    <id>https://balhence.com/insights/session-authority-boundary</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/session-authority-boundary"/>
+    <published>2026-09-05T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A first-person bug bounty story about two clean browser sessions that unexpectedly began changing the same anonymous cart.</summary>
+  </entry>
+  <entry>
+    <title>When a validation helper became a data query</title>
+    <id>https://balhence.com/insights/server-owned-validation-rules</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/server-owned-validation-rules"/>
+    <published>2026-09-05T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A first-person bug bounty story about a public form helper that let the visitor influence the validation question and reveal facts about stored data.</summary>
+  </entry>
+  <entry>
+    <title>When the cache forgot who a response belonged to</title>
+    <id>https://balhence.com/insights/private-response-cache-boundary</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/private-response-cache-boundary"/>
+    <published>2026-09-05T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A first-person bug bounty story about a private account response that a shared cache returned to a fresh unauthenticated client.</summary>
+  </entry>
+  <entry>
+    <title>Submitted is not the same as verified</title>
+    <id>https://balhence.com/insights/evidence-gated-workflows</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/evidence-gated-workflows"/>
+    <published>2026-09-05T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A first-person bug bounty story about a workflow that recorded a submission even though its required evidence was still missing.</summary>
+  </entry>
+  <entry>
+    <title>The draft you could change but could not read</title>
+    <id>https://balhence.com/insights/draft-write-authorization</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/draft-write-authorization"/>
+    <published>2026-09-05T00:00:00Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A first-person bug bounty story about a draft that could not be read by another account but could still be edited and reordered.</summary>
+  </entry>
+  <entry>
+    <title>Pentest report checklist: what a good report should include</title>
+    <id>https://balhence.com/insights/what-good-pentest-report-includes</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/what-good-pentest-report-includes"/>
+    <published>2026-08-21T00:00:00Z</published>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>A practical buyer's guide to pentest reports: scope, evidence, business impact, severity, remediation, limitations, re-testing, and closure.</summary>
+  </entry>
+  <entry>
+    <title>Web and API penetration testing cost: scope and pricing guide</title>
+    <id>https://balhence.com/insights/web-api-pentest-cost-scope-guide</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/web-api-pentest-cost-scope-guide"/>
+    <published>2026-08-21T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Web and API pentest prices from $1,500 to $5,500, what each one covers, what raises the cost, and how to compare quotes, re-tests and hidden fees.</summary>
+  </entry>
+  <entry>
+    <title>The SaaS penetration test readiness checklist</title>
+    <id>https://balhence.com/insights/saas-vapt-readiness-checklist</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/saas-vapt-readiness-checklist"/>
+    <published>2026-08-21T00:00:00Z</published>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Prepare your SaaS product for a web and API penetration test: scope, accounts, architecture, safe data, rules, monitoring, and escalation.</summary>
+  </entry>
+  <entry>
+    <title>How to scope a web &amp; API pentest</title>
+    <id>https://balhence.com/insights/how-to-scope-web-api-pentest</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/how-to-scope-web-api-pentest"/>
+    <published>2026-08-21T00:00:00Z</published>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Scope a web and API pentest around assets, roles, integrations, safety rules, deliverables, and re-testing before you request quotes.</summary>
+  </entry>
+  <entry>
+    <title>AI in pentesting: useful help, work to check</title>
+    <id>https://balhence.com/insights/ai-native-penetration-testing-human-validated</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/ai-native-penetration-testing-human-validated"/>
+    <published>2026-08-21T00:00:00Z</published>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Where AI helps a penetration tester, what still needs checking, and the questions to ask about evidence, human responsibility, and your data.</summary>
+  </entry>
+  <entry>
+    <title>How I approached Dependency Confusion!</title>
+    <id>https://balhence.com/research/dependency-confusion</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/dependency-confusion"/>
+    <published>2022-01-31T17:10:25Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>Learn how Aditya Soni identified unclaimed npm package names and validated dependency confusion findings using GitHub search, Bash, and httpx.</summary>
+  </entry>
+  <entry>
+    <title>Assigned my First CVE-2020-28726!!</title>
+    <id>https://balhence.com/research/cve-2020-28726</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/cve-2020-28726"/>
+    <published>2020-12-09T12:39:26Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A first-hand account of discovering and disclosing CVE-2020-28726 in SeedDMS, from HTML injection to an open redirect proof of impact.</summary>
+  </entry>
+  <entry>
+    <title>The First Bounty Target (Disclosing Multiple Reports)</title>
+    <id>https://balhence.com/research/first-bounty-target</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/first-bounty-target"/>
+    <published>2020-11-21T22:22:40Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>Seven practical bug bounty case studies covering authorization, session management, CSRF, open redirects, IDOR, and password reset behavior.</summary>
+  </entry>
+  <entry>
+    <title>Tale of my First XSS</title>
+    <id>https://balhence.com/research/tale-of-my-first-xss</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/tale-of-my-first-xss"/>
+    <published>2020-05-26T20:09:06Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A first-hand XSS bug bounty story covering parameter discovery, fuzzing, validation, and lessons learned from an established program.</summary>
+  </entry>
+  <entry>
+    <title>HTTP Request Smuggling in Plain English</title>
+    <id>https://balhence.com/research/http-request-smuggling-plain-english</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/http-request-smuggling-plain-english"/>
+    <published>2020-04-13T20:06:28Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A plain-English guide to HTTP request smuggling, including Content-Length, Transfer-Encoding, CL.TE, TE.CL, and practical testing references.</summary>
+  </entry>
+  <entry>
+    <title>How Inspect Element Got me a Bounty</title>
+    <id>https://balhence.com/research/inspect-element-bounty</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/inspect-element-bounty"/>
+    <published>2020-02-06T19:47:28Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>How bypassing a disabled form field exposed missing server-side validation and led to a valid bug bounty report.</summary>
+  </entry>
+  <entry>
+    <title>CRLF Injection Playbook</title>
+    <id>https://balhence.com/research/crlf-injection-playbook</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/crlf-injection-playbook"/>
+    <published>2020-01-12T10:58:20Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A CRLF injection testing playbook based on public reports, including response splitting, XSS chains, open redirects, payloads, and mitigations.</summary>
+  </entry>
+  <entry>
+    <title>Bug Bounty with Bash</title>
+    <id>https://balhence.com/research/bug-bounty-with-bash</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/bug-bounty-with-bash"/>
+    <published>2020-01-05T22:16:21Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>Practical Bash workflows for bug bounty reconnaissance, subdomain enumeration, takeover checks, CORS testing, and repeatable automation.</summary>
+  </entry>
+  <entry>
+    <title>Find Secret API-Keys</title>
+    <id>https://balhence.com/research/find-secret-api-keys</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/find-secret-api-keys"/>
+    <published>2019-12-22T11:36:26Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A practical guide to finding exposed API keys in JavaScript and public assets using search patterns, reconnaissance tools, and manual validation.</summary>
+  </entry>
+  <entry>
+    <title>Automating BURP to find IDORs</title>
+    <id>https://balhence.com/research/automating-burp-idor</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/research/automating-burp-idor"/>
+    <published>2019-12-12T07:53:36Z</published>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Research"/>
+    <summary>A practical Burp Suite workflow for IDOR testing with Autorize and AutoRepeater, including session comparison and identifier replacement.</summary>
+  </entry>
+</feed>

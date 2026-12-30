@@ -171,7 +171,7 @@
 }
 
 .orbit-core span {
-  color: var(--lime);
+  color: #b9adff;
   font-size: 0.6rem;
   letter-spacing: 0.16em;
 }
@@ -183,7 +183,7 @@
 }
 
 .orbit-core small {
-  color: #8290aa;
+  color: #aab6cc;
   font-size: 0.54rem;
 }
 

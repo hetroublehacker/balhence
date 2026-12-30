@@ -3,15 +3,25 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
+import io
 import json
 import re
+import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 from build_public import PUBLIC_FILE_SET, SOURCE_ROOT, public_path
-from scripts import import_medium_archive
 
+# GitHub's deploy machine installs no Python packages. Tests that use the importer run
+# wherever requirements-maintainer.txt is installed; the others run everywhere.
+HAS_IMPORTER_PACKAGES = all(importlib.util.find_spec(name) for name in ("bs4", "html5lib", "PIL"))
+if HAS_IMPORTER_PACKAGES:
+    from scripts import import_medium_archive
+
+needs_importer = unittest.skipUnless(HAS_IMPORTER_PACKAGES, "needs requirements-maintainer.txt")
 
 MANIFEST = SOURCE_ROOT / "tests" / "fixtures" / "medium-import-manifest.json"
 VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -163,6 +173,7 @@ class ResearchArchiveTests(unittest.TestCase):
                     self.assertEqual(len(payload), asset["bytes"])
                     self.assertEqual(hashlib.sha256(payload).hexdigest(), asset["sha256"])
 
+    @needs_importer
     def test_each_archive_article_uses_its_reviewed_cover_everywhere(self):
         hub = import_medium_archive.BeautifulSoup(
             (SOURCE_ROOT / "blogs.html").read_text(encoding="utf-8"),
@@ -223,6 +234,7 @@ class ResearchArchiveTests(unittest.TestCase):
         for item in self.manifest:
             self.assertEqual(hub.count(f'href="{public_path(item["path"])}"'), 1)
 
+    @needs_importer
     def test_importer_template_keeps_clean_urls_and_the_current_research_shell(self):
         post = import_medium_archive.POSTS[0]
         body = import_medium_archive.BeautifulSoup("<p>Template body.</p>", "html.parser")
@@ -266,6 +278,66 @@ class ResearchArchiveTests(unittest.TestCase):
                 [node[attribute] for node in current_page.select(selector)],
             )
 
+    @needs_importer
+    def test_article_links_go_where_their_text_says(self):
+        retired = set(import_medium_archive.LINK_TARGETS)
+        for post in import_medium_archive.POSTS:
+            document = import_medium_archive.BeautifulSoup(
+                (SOURCE_ROOT / post.output).read_text(encoding="utf-8"), "html5lib"
+            )
+            body = document.select_one(".research-article-body")
+            with self.subTest(path=post.output):
+                self.assertEqual(body.select("pre a"), [], "Commands are for copying, not links")
+                for link in body.find_all("a", href=True):
+                    self.assertNotIn(link["href"], retired)
+                    self.assertFalse(import_medium_archive.names_another_site(link), link)
+                    self.assertNotRegex(
+                        link.get_text().strip(), r"^https?://", "Name the page instead of printing its address"
+                    )
+
+    @needs_importer
+    def test_link_repairs_keep_the_reviewed_text(self):
+        retired, archived = next(iter(import_medium_archive.LINK_TARGETS.items()))
+        body = import_medium_archive.BeautifulSoup(
+            '<div><p>Sent to <a href="https://one.example/a?key="><b>https://two.example/a?key=</b></a>1.</p>'
+            '<pre>curl <a href="https://api.example/v1">https://api.example/v1</a></pre>'
+            f'<p><a href="{retired}">Reference</a> and <a href="https://kept.example/">another</a></p></div>',
+            "html5lib",
+        ).body.div
+        before = import_medium_archive.text_hash(body)
+        import_medium_archive.tidy_links(body)
+        self.assertEqual(import_medium_archive.text_hash(body), before)
+        self.assertNotIn("one.example", str(body))
+        self.assertEqual(
+            [link["href"] for link in body.find_all("a")], [archived, "https://kept.example/"]
+        )
+
+    @needs_importer
+    def test_new_import_keeps_edited_screenshots(self):
+        def picture(colour):
+            buffer = io.BytesIO()
+            import_medium_archive.Image.new("RGB", (4, 3), colour).save(buffer, "PNG")
+            return buffer.getvalue()
+
+        edited, downloaded = picture("black"), picture("white")
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = downloaded
+        response.__enter__.return_value.headers = {"Content-Type": "image/png"}
+        post = next(post for post in import_medium_archive.POSTS if post.post_id == "2b3dbe9fa0b8")
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(import_medium_archive, "ROOT", Path(folder)), \
+                mock.patch.object(import_medium_archive.urllib.request, "urlopen", return_value=response):
+            images = Path(folder) / "assets/research"
+            images.mkdir(parents=True)
+            for number, expected in ((4, edited), (2, downloaded)):
+                target = images / f"2b3dbe9fa0b8-{number:02d}.png"
+                target.write_bytes(edited)
+                import_medium_archive.copy_image("https://images.example/a.png", post, number)
+                self.assertEqual(target.read_bytes(), expected)
+        for name in import_medium_archive.EDITED_IMAGES:
+            self.assertTrue((SOURCE_ROOT / "assets/research" / name).is_file(), name)
+
+    @needs_importer
     def test_copy_refresh_can_isolate_every_reviewed_body_byte_for_byte(self):
         for post in import_medium_archive.POSTS:
             with self.subTest(path=post.output):

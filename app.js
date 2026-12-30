@@ -2,14 +2,17 @@
   "use strict";
 
   const config = window.BALHENCE_CONFIG || {};
+  // Cache key for the on-demand search script and its generated index.
+  const SEARCH_ASSET_VERSION = "20261229a";
   let analyticsEnabled = false;
+  let closeNavigation = () => {};
 
   normalizeLegacyAddress();
   // Fixed editorial labels, not arbitrary query text or visitor identifiers.
   const enquirySources = new Set([
     "home-nav", "home-hero", "home-faq", "home-closing", "pricing",
     "web-pentest", "api-pentest", "saas-pentest", "india-pentest", "services",
-    "cloud-pentest", "network-pentest",
+    "cloud-pentest", "network-pentest", "mobile-pentest", "code-review", "iso27001-pentest",
     "pentest-guides", "field-notes", "scope-planner", "sample-report",
     "draft-write-authorization", "session-authority-boundary",
     "private-response-cache-boundary", "server-owned-validation-rules",
@@ -20,6 +23,7 @@
     "ai-pentest", "ptaas-pentest", "usa-pentest",
     "does-soc-2-require-penetration-testing", "how-to-plan-llm-security-testing",
     "pci-segmentation-guide", "ptaas-vs-annual-penetration-test",
+    "how-to-choose-a-penetration-testing-company", "mcp-server-security-testing",
     "about-hero", "about-bottom", "attack-path-pilot", "trust-standards", "contact-page", "nav-call",
     "async-export-authorization", "server-side-url-import",
     "ai-agent-mcp-root-rce", "mixed-batch-authorization", "research-archive",
@@ -32,12 +36,15 @@
     setActiveNavigation();
     initSolutionsNavigation();
     initNavigation();
+    initSiteSearch();
+    initSearchTargets();
     initHeader();
     initReveals();
     initLeadForms();
     initQueryPrefill();
     initAnalyticsConsent();
     initArticleSharing();
+    initCodeCopy();
     initTrackedLinks();
   });
 
@@ -156,7 +163,146 @@
 
     mobileQuery.addEventListener("change", () => setOpen(false));
 
+    closeNavigation = () => {
+      if (toggle.getAttribute("aria-expanded") === "true") setOpen(false);
+    };
     setOpen(false);
+  }
+
+  // Search is an enhancement: the control exists only when this script runs,
+  // and the dialog code and index load the first time it is opened.
+  function initSiteSearch() {
+    const menu = document.querySelector("[data-menu]");
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const triggers = [...document.querySelectorAll("[data-search-open]")];
+    const apple = /Mac|iPhone|iPad|iPod/.test(navigator.platform || "");
+
+    if (menu) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nav-search";
+      button.dataset.searchOpen = "";
+      button.setAttribute("aria-label", "Search the site");
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-keyshortcuts", apple ? "Meta+K" : "Control+K");
+      const glyph = document.createElement("i");
+      glyph.className = "search-glyph";
+      glyph.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.className = "nav-search-label";
+      label.textContent = "Search";
+      const hint = document.createElement("kbd");
+      hint.className = "nav-search-key";
+      hint.setAttribute("aria-hidden", "true");
+      hint.textContent = apple ? "Cmd K" : "Ctrl K";
+      button.append(glyph, label, hint);
+      menu.insertBefore(button, menu.querySelector(":scope > .btn"));
+      triggers.push(button);
+    }
+    if (!triggers.length) return;
+
+    let pending = null;
+    const load = () => {
+      if (window.BalhenceSearch) return Promise.resolve(window.BalhenceSearch);
+      if (!pending) {
+        pending = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = `/search.js?v=${SEARCH_ASSET_VERSION}`;
+          script.addEventListener("load", () => {
+            if (window.BalhenceSearch) resolve(window.BalhenceSearch);
+            else reject(new Error("Search did not initialize"));
+          });
+          script.addEventListener("error", () => {
+            script.remove();
+            reject(new Error("Search did not load"));
+          });
+          document.head.appendChild(script);
+        }).catch((error) => {
+          pending = null;
+          throw error;
+        });
+      }
+      return pending;
+    };
+
+    const open = (opener) => {
+      // A control inside the open mobile menu cannot take focus back once the
+      // menu closes, so return focus to the menu button instead.
+      const fromOpenMenu = Boolean(opener && menu && menu.contains(opener)
+        && toggle && toggle.getAttribute("aria-expanded") === "true");
+      if (fromOpenMenu) closeNavigation();
+      load()
+        .then((search) => search.open(fromOpenMenu ? toggle : opener))
+        .catch(() => {
+          triggers.forEach((trigger) => {
+            trigger.classList.add("is-unavailable");
+            if (trigger.classList.contains("nav-search")) trigger.setAttribute("aria-label", "Search is unavailable. Select to retry.");
+          });
+        });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.hidden = false;
+      trigger.addEventListener("click", () => open(trigger));
+      // Warm the script while the pointer approaches; the index waits for a real open.
+      trigger.addEventListener("pointerenter", () => { load().catch(() => {}); }, { once: true });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.altKey || event.repeat) return;
+      const key = (event.key || "").toLowerCase();
+      const editable = event.target instanceof Element
+        && event.target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
+      const palette = key === "k" && !event.shiftKey && (apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey);
+      const slash = key === "/" && !event.ctrlKey && !event.metaKey && !editable;
+      if (!palette && !slash) return;
+      const search = window.BalhenceSearch;
+      const ownDialog = document.querySelector("dialog.site-search[open]");
+      // Never stack search on another open modal dialog.
+      if (!ownDialog && document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      if (ownDialog && search) {
+        if (palette) search.close();
+        return;
+      }
+      const active = document.activeElement;
+      open(active instanceof HTMLElement && active !== document.body ? active : null);
+    });
+  }
+
+  // Complete a search for a frequently asked question: open the matching
+  // disclosure and bring it into view. The handoff is one fixed question
+  // chosen from the published index, stored only until it is used.
+  function initSearchTargets() {
+    const storageKey = "balhence_search_target";
+    const reveal = () => {
+      let target = null;
+      try {
+        target = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+        // Keep a fresh handoff until its own page has loaded; drop anything else.
+        const fresh = target && typeof target.question === "string" && Date.now() - Number(target.time) < 15000;
+        if (fresh && target.path !== window.location.pathname) return;
+        sessionStorage.removeItem(storageKey);
+        if (!fresh) return;
+      } catch (error) {
+        return;
+      }
+      const item = [...document.querySelectorAll("details.faq-item")].find((details) => {
+        const summary = details.querySelector("summary");
+        return summary && summary.textContent.replace(/\s+/g, " ").trim() === target.question;
+      });
+      if (!item) return;
+      item.open = true;
+      const summary = item.querySelector("summary");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Wait a frame so layout reflects the opened answer and any anchor jump.
+      window.requestAnimationFrame(() => {
+        item.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+        summary.focus({ preventScroll: true });
+      });
+    };
+    reveal();
+    document.addEventListener("balhence:search-target", reveal);
   }
 
   function initHeader() {
@@ -663,6 +809,77 @@
       || child.classList.contains("research-topic-line")
     ));
     articleContent.insertBefore(section, insertionPoint || null);
+  }
+
+  // Code samples in articles get a copy control. The code itself stays plain
+  // markup, so it reads, selects and prints the same without this script.
+  function initCodeCopy() {
+    const samples = document.querySelectorAll(".article-content pre");
+    if (!samples.length) return;
+
+    const status = document.createElement("p");
+    status.className = "visually-hidden";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    const legacyCopy = (text) => {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.readOnly = true;
+      field.className = "article-share-copy-field";
+      document.body.appendChild(field);
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
+      field.remove();
+      return copied;
+    };
+
+    samples.forEach((sample) => {
+      const text = sample.textContent.replace(/\s+$/, "");
+      const label = sample.dataset.copyLabel || "code sample";
+      if (!text.trim() || sample.closest("[data-code-block]")) return;
+
+      const block = document.createElement("div");
+      block.className = "code-block";
+      block.dataset.codeBlock = "";
+      sample.parentNode.insertBefore(block, sample);
+      block.appendChild(sample);
+
+      const button = document.createElement("button");
+      button.className = "code-copy";
+      button.type = "button";
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", `Copy ${label}`);
+      block.appendChild(button);
+
+      let resetTimer = null;
+      button.addEventListener("click", async () => {
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (error) {
+            copied = false;
+          }
+        }
+        if (!copied) copied = legacyCopy(text);
+        window.clearTimeout(resetTimer);
+        button.textContent = copied ? "Copied" : "Select and copy";
+        button.classList.toggle("is-copied", copied);
+        status.textContent = copied
+          ? `${label.charAt(0).toUpperCase()}${label.slice(1)} copied.`
+          : "Copy is unavailable. Select the text and copy it manually.";
+        resetTimer = window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("is-copied");
+          status.textContent = "";
+        }, 2400);
+      });
+    });
   }
 
   function disableAnalytics(gaId, clearCookies) {

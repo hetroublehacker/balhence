@@ -5,6 +5,7 @@
 // Requires Playwright with Chromium. Every third-party request is intercepted;
 // Formspree delivery and the optional analytics script are local mocks only.
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const path = require("node:path");
 const net = require("node:net");
 const { spawn } = require("node:child_process");
@@ -22,6 +23,9 @@ const BUYER_ROUTES = [
   ["/penetration-testing-as-a-service", "ptaas-pentest", "ptaas"],
   ["/cloud-penetration-testing", "cloud-pentest", "cloud"],
   ["/network-penetration-testing", "network-pentest", "infrastructure"],
+  ["/mobile-application-penetration-testing", "mobile-pentest", "mobile"],
+  ["/secure-code-review", "code-review", "code"],
+  ["/iso-27001-penetration-testing", "iso27001-pentest", "compliance"],
   ["/insights/pci-dss-network-segmentation-testing", "pci-segmentation-guide", "pci"],
   ["/attack-path-validation", "attack-path-pilot", "attack-path"],
   ["/pricing", "pricing"],
@@ -42,6 +46,11 @@ const SOURCES = [
   "ptaas-pentest",
   "cloud-pentest",
   "network-pentest",
+  "mobile-pentest",
+  "code-review",
+  "iso27001-pentest",
+  "how-to-choose-a-penetration-testing-company",
+  "mcp-server-security-testing",
   "does-soc-2-require-penetration-testing",
   "how-to-plan-llm-security-testing",
   "pci-segmentation-guide",
@@ -166,7 +175,7 @@ async function main() {
         assert.equal(await cta.isVisible(), true);
         // The homepage uses conversational copy; every route still leads to
         // the same explicit pentest intake with its own attribution label.
-        assert.match((await cta.textContent()).trim(), /pentest|penetration test|assessment|testing|validation|project|building|scope|price/i);
+        assert.match((await cta.textContent()).trim(), /pentest|penetration test|code review|assessment|testing|validation|project|building|scope|price/i);
         const destination = new URL(await cta.getAttribute("href"), origin);
         assert.equal(destination.searchParams.get("service"), service);
         assert.equal(destination.searchParams.get("source"), source);
@@ -334,6 +343,41 @@ async function main() {
       assert.match(await nojs.locator('form[data-lead-form]').getAttribute("action"), /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/);
     }
     pass("All buyer pages reach the contact form without JavaScript");
+
+    // A label that cannot wrap widens its panel, and the panel clips whatever no longer fits.
+    const phonePages = ["", "insights/"].flatMap(folder => fs.readdirSync(path.join(ROOT, folder))
+      .filter(name => name.endsWith(".html") && /class="cta-panel|<caption/.test(fs.readFileSync(path.join(ROOT, folder, name), "utf8")))
+      .map(name => `/${folder}${name.replace(/\.html$/, "")}`));
+    assert.ok(phonePages.length >= 25, "The phone check should cover every page with an enquiry panel or a table title");
+    const phoneContext = await newContext({ viewport: { width: 360, height: 800 }, reducedMotion: "reduce" });
+    const clipped = [];
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      const phone = await phoneContext.newPage();
+      while (phonePages.length) {
+        const pathname = phonePages.shift();
+        await phone.goto(`${origin}${pathname}`);
+        await phone.evaluate(() => document.fonts.ready);
+        clipped.push(...await phone.evaluate(name => {
+          const problems = [];
+          for (const panel of document.querySelectorAll(".cta-panel")) {
+            const edge = panel.getBoundingClientRect().right - parseFloat(getComputedStyle(panel).paddingRight);
+            for (const node of panel.querySelectorAll("h2, p, .btn")) {
+              if (node.getBoundingClientRect().right > edge + 1) problems.push(`${name}: "${node.textContent.trim().slice(0, 40)}"`);
+            }
+          }
+          for (const caption of document.querySelectorAll("caption")) {
+            const text = document.createRange();
+            text.selectNodeContents(caption);
+            const visible = caption.closest("table").parentElement.getBoundingClientRect().right;
+            if (text.getBoundingClientRect().right > visible) problems.push(`${name}: table title "${caption.textContent.trim().slice(0, 40)}"`);
+          }
+          return problems;
+        }, pathname));
+      }
+    }));
+    assert.deepEqual(clipped, [], "Text must not be cut off on a 360px phone");
+    pass("Enquiry panels and table titles fit a 360px phone on every page that has them");
+    await phoneContext.close();
 
     await fillEnquiry(nojs);
     assert.equal(await nojs.locator("#privacy-consent").getAttribute("required"), "");

@@ -114,12 +114,6 @@ async function main() {
           const url = new URL(request.url());
           if (/(?:fragment-mono|threeui\.css)/i.test(url.pathname)) retiredAnimationAssets.push(request.url());
           if (url.origin !== origin) {
-            // The preserved first-party research imports include lazy Embedly
-            // frames from the original articles. Block those known frames in
-            // local tests; they are unrelated to the shared animation asset.
-            if (url.hostname === "cdn.embedly.com" && request.resourceType() === "document") {
-              return route.abort();
-            }
             external.push(request.url());
             return route.abort();
           }

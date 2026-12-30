@@ -34,6 +34,9 @@ COMMERCIAL_PAGES = (
     "penetration-testing-as-a-service.html",
     "cloud-penetration-testing.html",
     "network-penetration-testing.html",
+    "mobile-application-penetration-testing.html",
+    "secure-code-review.html",
+    "iso-27001-penetration-testing.html",
     "services.html",
     "attack-path-validation.html",
     "pricing.html",
@@ -47,6 +50,9 @@ ENQUIRY_SERVICES = {
     "penetration-testing-as-a-service.html": "ptaas",
     "cloud-penetration-testing.html": "cloud",
     "network-penetration-testing.html": "infrastructure",
+    "mobile-application-penetration-testing.html": "mobile",
+    "secure-code-review.html": "code",
+    "iso-27001-penetration-testing.html": "compliance",
     "attack-path-validation.html": "attack-path",
 }
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -126,14 +132,15 @@ class LaunchMarkup(HTMLParser):
         if self.current is None:
             return
         if tag == "details":
-            self.faqs.append(tuple(normalized(" ".join(self.current[key])) for key in ("summary", "p")))
+            # Join without adding spaces: "<a>pricing</a>," reads as "pricing," on the page.
+            self.faqs.append(tuple(normalized("".join(self.current[key])) for key in ("summary", "p")))
             self.current = None
         if tag in ("summary", "p", "details"):
             self.part = None
 
     def handle_data(self, data):
-        if self.current is not None and self.part and data.strip():
-            self.current[self.part].append(data.strip())
+        if self.current is not None and self.part:
+            self.current[self.part].append(data)
 
 
 def schema_objects(value):
@@ -363,10 +370,13 @@ class SearchAndConversionTests(unittest.TestCase):
                     for anchor in self.documents[relative].anchors
                 ))
 
-    def test_shared_solutions_menu_surfaces_cloud_and_network_testing(self):
+    def test_shared_solutions_menu_surfaces_specialist_testing(self):
         expected = {
             "/cloud-penetration-testing": "Cloud penetration testing",
             "/network-penetration-testing": "Network penetration testing",
+            "/mobile-application-penetration-testing": "Mobile app testing",
+            "/secure-code-review": "Secure code review",
+            "/iso-27001-penetration-testing": "ISO 27001 testing",
         }
         checked = 0
         for relative in self.documents:
@@ -553,6 +563,9 @@ class SearchAndConversionTests(unittest.TestCase):
                 "ai-llm-penetration-testing.html",
                 "cloud-penetration-testing.html",
                 "network-penetration-testing.html",
+                "mobile-application-penetration-testing.html",
+                "secure-code-review.html",
+                "iso-27001-penetration-testing.html",
                 "penetration-testing-as-a-service.html",
                 "penetration-testing-india.html",
                 "penetration-testing-services-usa.html",

@@ -14,7 +14,7 @@ This directory is the main website. The existing nested `website/`, `website-too
 
 ## Experience
 
-- Five-section homepage: a short introduction, application services, compliance/AI/ongoing testing, two field notes, and a direct enquiry. An illustrative security map connects applications, cloud, AI, data, identity, and code through an access-and-trust review. Animated route traces and pointer highlighting add motion without live scanning or invented results. The dark hero, logo, lavender buttons, and footer use the shared site styling.
+- Ten-section homepage: introduction, four priced engagements, the private submission archive, application services, the operating model, a sample finding excerpt, compliance evidence, three field notes, six buyer questions, and a direct enquiry. Prices, timelines and re-test terms on it repeat `pricing.html`; change them there first. The homepage meta description, the cost answers on service pages and several guides repeat prices too, and `tests/test_page_delivery.py` names any page that drifts. An illustrative security map connects applications, cloud, AI, data, identity, and code through an access-and-trust review. Animated route traces and pointer highlighting add motion without live scanning or invented results. The dark hero, logo, lavender buttons, and footer use the shared site styling.
 - Self-hosted Bricolage Grotesque throughout the shared site, paired with Newsreader for article prose and editorial accents. Code and HTTP remain monospace. Font licenses ship with the assets; the separate CTF keeps its terminal styling.
 - Conversational service copy and a growing article library. Research stories preserve their observation limits and redactions; guides focus on practical decisions.
 - Twelve security capability areas, with cross-disciplinary and specialist enquiries routed to a tailored scope review. AI-native positioning retains human ownership, agreed data use, and explicit project boundaries.
@@ -23,10 +23,15 @@ This directory is the main website. The existing nested `website/`, `website-too
 - Security project routing plus a six-step web/API scope planner with local draft resume, PDF export, and a reviewed handoff to the contact form. The estimator does not price or estimate specialist work.
 - Interactive synthetic report with executive, technical, remediation, and re-test views.
 - Accessible mobile navigation, editable analytics preferences, and enquiry timeout/retry handling.
-- Seven US launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing, PTaaS, and remote services for US companies. A keyboard-accessible Solutions disclosure, contextual links, service-specific intake, and reciprocal US/India language links connect the pages.
-- Search-focused web, API, and SaaS service pages with direct proposal requests, contextual research links, and a lower-friction enquiry form. The broader AI-native capability map remains available.
+- Site search in the header on every page (`Ctrl`/`Cmd`+`K` or `/`). The dialog and its index load on first use, matching runs in the browser, and no query is sent anywhere or added to the address. Results cover pages, visible FAQ answers and glossary terms; choosing a question opens that answer.
+- A penetration testing glossary at `/glossary`: 100 plain-language terms in seven groups with a local filter, deep links per term and `DefinedTermSet` structured data that mirrors the visible definitions.
+- An Atom feed of guides and research at `/feed.xml`, and a plain-text guide to the public pages at `/llms.txt`.
+- Copy buttons on article code samples, and a 404 page with search and popular destinations.
+- One shared footer on every page except the standalone 404 and CTF pages.
+- Seven US launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing, PTaaS, and remote services for US companies. An ISO 27001 page completes the compliance set. A keyboard-accessible Solutions disclosure, contextual links, service-specific intake, and reciprocal US/India language links connect the pages.
+- Search-focused service pages for web, API, SaaS, mobile, cloud, network and AI/LLM testing and secure code review, with direct proposal requests, contextual research links, and a lower-friction enquiry form. The broader AI-native capability map remains available.
 
-The homepage uses Canvas 2D, CSS and the Web Animations API, without an animation library. Font files are served locally; third-party runtime resources load only after eligible analytics consent, an explicit discussion opt-in, a form submission, or, depending on the browser, when a historical media embed loads or approaches the viewport. Supporting pages retain the existing progressive motion layer.
+The homepage uses Canvas 2D, CSS and the Web Animations API, without an animation library. Font files are served locally; third-party runtime resources load only after eligible analytics consent, an explicit discussion opt-in, a form submission, or a reader's choice to load a historical media embed. Supporting pages retain the existing progressive motion layer.
 
 ## Main files
 
@@ -41,6 +46,12 @@ The homepage uses Canvas 2D, CSS and the Web Animations API, without an animatio
 | `article-engagement.js` | Consent-gated GitHub Discussions reactions/comments |
 | `services.html`, service pages, `insights/` | Service coverage and buyer guides |
 | `blogs.html`, `case-studies.*`, field-note articles in `insights/` | First-person redacted stories, progressive filtering, and defensive lessons |
+| `glossary.html`, `glossary.css`, `glossary.js` | Glossary page and its local filter |
+| `search.js`, `search-index.json` | Site search dialog (loaded on demand by `app.js`) and its generated index |
+| `scripts/build_site_data.py` | Generates `search-index.json`, `feed.xml` and `llms.txt` from the published pages |
+| `scripts/responsive_images.py` | Makes the WebP copies of article images and covers (needs Pillow) |
+| `scripts/build_fonts.py` | Makes the small `*-core.woff2` font files (needs fontTools and Brotli) |
+| `embed.css` | Placeholder shown inside an article embed until a reader loads it |
 | `build_public.py`, `serve.py`, `verify_site.py` | Publication boundary and validation |
 | `favicon.svg`, `logo.svg`, `scripts/build-brand-icons.py` | Vector brand mark and PNG/ICO icon generation |
 | `../website-tools/toolkit.py` | Local PDF and editable client-kit generation |
@@ -71,12 +82,17 @@ Article reactions and comments are provider-ready through Giscus, but production
 ## Verify and build
 
 ```bash
+python3 scripts/build_site_data.py
 python3 verify_site.py --preview
 python3 -m unittest discover -s tests -v
 python3 build_public.py --output _site
 python3 verify_site.py --root _site --artifact --preview
 python3 serve.py --directory _site --port 8000
 ```
+
+`search-index.json`, `feed.xml` and `llms.txt` are generated from the published HTML and committed. Run `python3 scripts/build_site_data.py` after changing a title, description, heading, FAQ, glossary term or the set of published pages; `--check` reports stale files without writing, and the unit tests fail until they are regenerated. When `search.js` or the index format changes, bump `SEARCH_ASSET_VERSION` in `app.js`.
+
+The footer is identical on every page that has one, including the research importer's template in `scripts/import_medium_archive.py`. Change all copies together; `tests/test_site_data.py` fails if they drift.
 
 The builder requires a new output path and refuses overwrites. It publishes an exact allowlist; source files, tests, collateral, backups, and repository metadata stay outside the artifact.
 
@@ -96,11 +112,14 @@ node tests/blog-regression.cjs
 node tests/engagement-booking-regression.cjs
 node tests/seo-conversion-regression.cjs
 node tests/us-launch-regression.cjs
+node tests/flow-regression.cjs
+node tests/type-field-regression.cjs
+node tests/search-regression.cjs
 ```
 
-They exercise local previews and block external traffic. GitHub Actions validates static pages, JavaScript syntax, build safeguards, and the release artifact before deployment; pull requests validate without deployment.
+They exercise local previews and block external traffic. GitHub Actions validates static pages, JavaScript syntax, build safeguards, and the release artifact before deployment; pull requests validate without deployment. GitHub's machine has no extra Python packages, so it skips the six archive tests that need `requirements-maintainer.txt`. Run the suite locally with those packages installed before pushing.
 
-The Python suite also checks search metadata uniqueness, ordinary-link reachability, commercial page schema and enquiry routes, sitemap/article date consistency, visible FAQ/schema parity, contextual incoming links, and reciprocal US/India alternates. See [SEO-GROWTH.md](SEO-GROWTH.md) for the search-intent map, Search Console setup, real inbox checks, and lead measurement. It is operational documentation, not a public asset. No rankings or enquiry volume are guaranteed.
+The Python suite also checks search metadata uniqueness, ordinary-link reachability, commercial page schema and enquiry routes, sitemap/article date consistency, visible FAQ/schema parity, contextual incoming links, and reciprocal US/India alternates. The search-intent map, Search Console setup, real inbox checks and lead measurement are in `SEO-GROWTH.md`, a local working file that Git ignores. No rankings or enquiry volume are guaranteed.
 
 ### Refreshing the first-party research archive
 
@@ -112,6 +131,24 @@ python3 scripts/import_medium_archive.py --feed /path/to/hetroublehacker-medium.
 ```
 
 The default command must match `tests/fixtures/medium-import-manifest.json`; it cannot silently replace the expected text or image hashes. If Medium changes an article, inspect the text, embeds, image count, and canonical first. Only then refresh the lock deliberately with `--update-manifest`. Medium tracking pixels and RSS-only publication footers are excluded. The two unavailable legacy embed records are explicit in the importer, and the Dependency Confusion Gist is restored as visible code.
+
+To change wording, links, covers or related reading without a new feed capture, edit the reviewed tables in the importer and run:
+
+```bash
+python3 scripts/import_medium_archive.py --refresh-existing-copy
+```
+
+Never edit an article body by hand: its text hash is locked, so the next refresh will stop. The importer also looks after the links. `LINK_TARGETS` sends readers to an archived copy when the original page has gone. Links inside code blocks become plain text. A link whose text shows a different address becomes plain text. `EDITED_IMAGES` lists screenshots that were edited after the import; a new import keeps the local version.
+
+### Images, fonts and embeds
+
+These rules keep pages light. `tests/test_page_delivery.py` checks each one.
+
+- **Images:** articles and archive cards offer WebP copies through `<picture>`. The original JPEG and PNG files stay unchanged for social cards and the import manifest. After adding or replacing an image, run `python3 scripts/responsive_images.py`, add the new files to `PUBLIC_FILES`, and use `--check` to confirm the copies fit. The importer writes the markup for the ten historical articles; field notes and archive cards carry it by hand.
+- **Covers on the first screen:** the ten archive articles open with their cover visible, so it loads with high priority. Everything further down the page stays lazy.
+- **Fonts:** pages preload an ASCII-only core font, and the full Latin files load only when a page shows another character. Declare `@font-face` only in `styles.css`. A second declaration replaces the character ranges and downloads both files.
+- **Embeds:** Giphy and YouTube media in the archive starts as a local placeholder. Embedly is contacted only after a reader selects it. The privacy notice describes this, so change both together.
+- **PDF export:** the scope planner loads its PDF library when someone asks for a PDF. The library's address and integrity hash sit on the `scope-pdf.js` tag in `scope-builder.html`.
 
 ## Shared interaction design
 
@@ -143,7 +180,7 @@ After removing visible controls and pointer/click effects, targeted browser chec
 
 ## Publishing
 
-Set GitHub Pages source to **GitHub Actions** before pushing. Publish the generated artifact, never the repository root. A local build verifies the artifact; confirm the Actions deployment separately after pushing.
+Set GitHub Pages source to **GitHub Actions** before pushing. Publish the generated artifact, never the repository root. With **Deploy from a branch**, GitHub publishes the whole repository on every push, without running the checks. A local build verifies the artifact; confirm the Actions deployment separately after pushing.
 
 Use HTTPS and appropriate response headers in production. The preview demonstrates defensive headers; the production host must provide them. Confirm the configured origin, form delivery, and externally shared business claims before publishing.
 

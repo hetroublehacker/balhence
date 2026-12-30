@@ -1,0 +1,55 @@
+/* Shown inside an article embed until the reader chooses to load it. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: #1b1b24;
+  background: #f0eeec;
+  font: 16px/1.4 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+
+a {
+  box-sizing: border-box;
+  display: grid;
+  gap: 6px;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: 16px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+a::before {
+  width: 0;
+  height: 0;
+  margin: 0 0 8px 5px;
+  border-block: 13px solid transparent;
+  border-left: 21px solid #7457e8;
+  content: "";
+}
+
+a:hover,
+a:focus-visible {
+  background: #e6e0f5;
+}
+
+a:focus-visible {
+  outline: 3px solid #7457e8;
+  outline-offset: -3px;
+}
+
+strong {
+  text-decoration: underline;
+  text-decoration-color: #9b8cff;
+  text-underline-offset: 4px;
+}
+
+span {
+  color: #5d5867;
+  font-size: 13px;
+}

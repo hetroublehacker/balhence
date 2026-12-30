@@ -175,8 +175,9 @@ async function main() {
       await page.evaluate(() => document.fonts.ready);
       const toc = page.getByRole("navigation", { name: "On this page", exact: true });
       await toc.getByRole("link").first().focus();
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
+      const position = await toc.getByRole("link").evaluateAll(links => links.findIndex(link => link.hash === "#compare"));
+      assert.ok(position > 0, "The guide should list its comparison section");
+      for (let step = 0; step < position; step++) await page.keyboard.press("Tab");
       assert.equal(await toc.locator('a[href="#compare"]').evaluate(element => document.activeElement === element), true);
       await page.keyboard.press("Enter");
       await page.waitForURL("**#compare");

@@ -12,5 +12,14 @@ sources and SIL Open Font License notices:
 - https://github.com/google/fonts/tree/main/ofl/newsreader
 
 The corresponding OFL files are distributed with the public font assets.
-The subsets are supplied by Google Fonts, not modified locally. Keep code
-and HTTP examples in the existing system monospace stack.
+The `*-latin.woff2` subsets are supplied by Google Fonts and are not modified.
+
+The `*-core.woff2` files are made from them by `scripts/build_fonts.py`. They
+hold printable ASCII and the bullets, hyphens and ellipses that browsers insert,
+which is everything a published page needs. Newsreader is also limited to the
+400-600 weights the stylesheet uses. Browsers load a Latin file only when a page
+shows one of its other characters, such as an accented name typed into a form.
+Neither license declares a Reserved Font Name, so modified copies may keep the
+original name under the same license.
+
+Keep code and HTTP examples in the existing system monospace stack.

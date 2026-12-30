@@ -5,7 +5,8 @@ The generated pages preserve the technical content and original publication meta
 Platform tracking pixels and RSS-only publication footer sentences are excluded. A
 reviewed, deterministic editorial layer fixes obvious copy errors and platform-native
 calls to action while retaining a hash of the imported source text. Images uploaded
-with the stories are copied locally; third-party embeds remain lazy-loaded.
+with the stories are copied locally and offered as smaller WebP copies. Third-party
+embeds stay in place but contact their host only after a reader selects them.
 """
 
 from __future__ import annotations
@@ -31,12 +32,33 @@ try:
 except ImportError as error:  # pragma: no cover - maintainer-only utility
     raise SystemExit("Beautiful Soup 4, html5lib, and Pillow are required for the archive importer") from error
 
+try:
+    from scripts import responsive_images
+except ImportError:  # running this file directly
+    import responsive_images
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FEED = "https://medium.com/feed/@hetroublehacker"
 CONTENT_NAMESPACE = "http://purl.org/rss/1.0/modules/content/"
 DC_NAMESPACE = "http://purl.org/dc/elements/1.1/"
 LOCAL_MODIFIED = "2026-11-17"
+SOUP = BeautifulSoup("", "html.parser")
+
+# Links in the original articles whose page has gone or moved. The visible
+# wording is reviewed separately in EDITORIAL_TEXT_REPLACEMENTS.
+LINK_TARGETS = {
+    "https://blog.innerht.ml/overflow-trilogy/":
+        "https://web.archive.org/web/20230530122017/https://blog.innerht.ml/overflow-trilogy/",
+    # This domain lapsed and now shows a parking page.
+    "https://community.turgensec.com/finding-hidden-api-keys-how-to-use-them/":
+        "https://web.archive.org/web/20230921095150/https://community.turgensec.com/finding-hidden-api-keys-how-to-use-them/",
+    "https://github.com/gwen001/pentest-tools/blob/master/smuggler.py":
+        "https://web.archive.org/web/20260925054326/https://github.com/gwen001/pentest-tools/blob/master/smuggler.py",
+    "https://github.com/xyele/secretx":
+        "https://web.archive.org/web/20191230002435/https://github.com/xyele/secretx",
+    "https://github.com/stedolan/jq": "https://github.com/jqlang/jq",
+}
 
 ASCII_PHRASE_REPLACEMENTS = (
     ("someorg\u200a\u2014\u200aconcurrency=50\u200a\u2014\u200atoken=", "someorg --concurrency=50 --token="),
@@ -289,6 +311,70 @@ ARCHIVE_COVERS = {
     ),
 }
 
+# Where a reader is likely to go next. Each entry is (path, link text, reason).
+RELATED_READING = {
+    "272b46f66907": (
+        ("/glossary#term-dependency-confusion", "Dependency confusion, defined", "The short version, with the testing question to ask."),
+        ("/research/bug-bounty-with-bash", "Bug bounty with Bash", "The scripting habits behind this kind of search."),
+        ("/secure-code-review", "Secure code review", "Checks build configuration and dependency sources from the inside."),
+    ),
+    "1900aeef79f6": (
+        ("/research/tale-of-my-first-xss", "Tale of my first XSS", "Parameter discovery and validation on a live program."),
+        ("/glossary#term-open-redirect", "Open redirect, defined", "What it is, and when it matters."),
+        ("/insights/what-good-pentest-report-includes", "Pentest report checklist", "How a finding like this should be written up for engineers."),
+    ),
+    "b963bffb36cd": (
+        ("/research/automating-burp-idor", "Automating Burp to find IDORs", "A repeatable workflow for the authorization cases above."),
+        ("/insights/draft-write-authorization", "The draft you could change but could not read", "A later field note on write access without read access."),
+        ("/insights/session-authority-boundary", "When two browsers inherited one cart", "Session handling examined with two controlled accounts."),
+    ),
+    "27f622bc47c0": (
+        ("/research/cve-2020-28726", "My first CVE: CVE-2020-28726", "From HTML injection to an open redirect proof of impact."),
+        ("/research/crlf-injection-playbook", "CRLF injection playbook", "Another route from reflected input to script execution."),
+        ("/glossary#term-xss", "Cross-site scripting, defined", "The three common forms in plain language."),
+    ),
+    "7080e48df8b4": (
+        ("/research/crlf-injection-playbook", "CRLF injection playbook", "The same line-ending characters, used against response headers."),
+        ("/insights/private-response-cache-boundary", "When the cache forgot who a response belonged to", "Another disagreement between a front end and its origin."),
+        ("/glossary#term-http-request-smuggling", "HTTP request smuggling, defined", "A short definition to share with your team."),
+    ),
+    "58d3a9946225": (
+        ("/insights/server-owned-validation-rules", "When a validation helper became a data query", "The same lesson in a more recent field note."),
+        ("/insights/evidence-gated-workflows", "Submitted is not the same as verified", "What happens when a required step is enforced only in the interface."),
+        ("/glossary#term-business-logic-flaw", "Business logic flaw, defined", "Why scanners tend to miss this class."),
+    ),
+    "472c67f1cb46": (
+        ("/research/http-request-smuggling-plain-english", "HTTP request smuggling in plain English", "How two servers can read one request differently."),
+        ("/glossary#term-crlf-injection", "CRLF injection, defined", "The short version for a report or ticket."),
+        ("/insights/private-response-cache-boundary", "When the cache forgot who a response belonged to", "Why header and cache behavior deserve a direct test."),
+    ),
+    "438596ff72f5": (
+        ("/research/find-secret-api-keys", "Find secret API keys", "Search patterns for the assets this recon turns up."),
+        ("/research/dependency-confusion", "How I approached dependency confusion", "The same scripting style applied to package names."),
+        ("/glossary#term-subdomain-takeover", "Subdomain takeover, defined", "What a dangling record exposes, and how to close it."),
+    ),
+    "22cdcc829976": (
+        ("/research/bug-bounty-with-bash", "Bug bounty with Bash", "Collect the files worth searching."),
+        ("/glossary#term-secrets-exposure", "Secrets exposure, defined", "What counts as a secret, and what to rotate first."),
+        ("/secure-code-review", "Secure code review", "Finds credentials and unsafe defaults before release."),
+    ),
+    "2b3dbe9fa0b8": (
+        ("/insights/mixed-batch-authorization", "The one good ID that authorized the whole batch", "An IDOR that single-object replay would not catch."),
+        ("/insights/async-export-authorization", "The export job that crossed a tenant boundary", "Authorization that is checked in the request but not in the worker."),
+        ("/glossary#term-idor", "IDOR, defined", "The short version, with the related API terms."),
+    ),
+}
+
+# Medium offers two heading levels and authors sometimes skip one. Bodies are
+# re-leveled so every page reads as h1, h2, h3. Text never changes here.
+HEADING_TAGS = ("h2", "h3", "h4", "h5", "h6")
+PAGE_IDS = frozenset({"archive-author-title", "main-content", "primary-menu", "related-reading", "research-article"})
+UNLISTED_HEADINGS = frozenset({"the end", "table of contents"})
+EMBED_PROVIDER_LABELS = {
+    "Giphy": "Load the Giphy animation",
+    "YouTube": "Load the YouTube video",
+}
+
 ALLOWED_SOURCE_ATTRIBUTES = {
     "a": {"href"},
     "blockquote": set(),
@@ -409,6 +495,20 @@ REVIEWED_SOURCE_TEXT_SHA256 = {
 # links, screenshots, code, emphasis, and document structure byte-for-byte.
 EDITORIAL_TEXT_REPLACEMENTS = {
     "272b46f66907": (
+        ("https://www.npmjs.com/package/azuretestpackage", "the azuretestpackage page on npm"),
+        ("https://github.com/tomnomnom/hacks/tree/master/webpaste", "tomnomnom/hacks on GitHub"),
+        ("https://github.com/stedolan/jq", "jqlang/jq on GitHub"),
+        ("https://github.com/projectdiscovery/httpx", "projectdiscovery/httpx on GitHub"),
+        ("https://medium.com/@alex.birsan/dependency-confusion-4a5d60fec610", "Alex Birsan: Dependency Confusion"),
+        (
+            "https://dhiyaneshgeek.github.io/web/security/2021/09/04/dependency-confusion/",
+            "Geek Freak: Dependency Confusion",
+        ),
+        ("https://www.youtube.com/watch?v=P13xrz0EgNw", "Hacking Simplified: Dependency Confusion, part 1 (video)"),
+        ("https://www.youtube.com/watch?v=4ggqsJeSu04", "Hacking Simplified: Dependency Confusion, part 2 (video)"),
+        ("https://github.com/gabrie30/ghorg", "gabrie30/ghorg on GitHub"),
+        ("# What is Dependency Confusion?", "What is Dependency Confusion?"),
+        ("#How to identify a vulnerable package?", "How to identify a vulnerable package?"),
         ("Hi People,", "Hi everyone,"),
         (
             "Hope you are doing good, I know I took a little longer to publish this blog, so apologies there.",
@@ -443,6 +543,7 @@ EDITORIAL_TEXT_REPLACEMENTS = {
         ),
     ),
     "1900aeef79f6": (
+        ("https://nvd.nist.gov/vuln/detail/CVE-2020-28726", "CVE-2020-28726 in the National Vulnerability Database"),
         (
             "In this blog post, I\u2019ll be sharing about how I was assigned my CVE :)",
             "In this article, I\u2019ll share how I was assigned my first CVE.",
@@ -578,6 +679,14 @@ EDITORIAL_TEXT_REPLACEMENTS = {
         ),
     ),
     "7080e48df8b4": (
+        ("gwen001/pentest-tools", "gwen001/pentest-tools: smuggler.py (archived copy)"),
+        ("# What is HTTP Request Smuggling?", "What is HTTP Request Smuggling?"),
+        ("# Core Concept", "Core Concept"),
+        ("# How this Issue is caused? (Laymen-term)", "How is this issue caused? (In layman's terms)"),
+        ("# Understanding Transfer-Encoding", "Understanding Transfer-Encoding"),
+        ("#Understading Content-Length", "Understanding Content-Length"),
+        ("# Now, it\u2019s time to Understand the Actual Vulnerability.", "Now, it's time to understand the actual vulnerability"),
+        ("# Some Automation", "Some Automation"),
         (
             "Hello everyone, this is the topic in which I\u2019ve really struggled learning it. So I decided to understand it from the various blog post, videos and many more ways. Today, I\u2019m gonna write is down in Plain English and in the end will attach the references and some tools also ;)",
             "Hello everyone. HTTP request smuggling was a difficult topic for me to learn, so I worked through several articles, videos, and other resources. In this article, I\u2019ll explain it in plain English and finish with references and tools. ;)",
@@ -619,6 +728,7 @@ EDITORIAL_TEXT_REPLACEMENTS = {
             "Now analyse the request: content-length is 4 Because it\u2019s the length of 5c (plus CRLF character) which is hex-number of 92 decimal number and After that, there is some data which is going to be our junk data which will get left unprocessed, and the back-end server will treat these as being the start of the next request in the sequence.",
             "Now analyze the request: Content-Length is 4 because it covers 5c plus the CRLF characters; 5c is the hexadecimal representation of decimal 92. The remaining junk data is left unprocessed, and the back-end server treats it as the start of the next request in the sequence.",
         ),
+        ("https://portswigger.net", "PortSwigger"),
         (
             "Before ending it here, I\u2019m gonna share some amazing blog post and some HackerOne reports about the HTTP request smuggling Vulnerability.",
             "Before finishing, I\u2019ll share several useful articles and HackerOne reports about HTTP request smuggling.",
@@ -669,6 +779,7 @@ EDITORIAL_TEXT_REPLACEMENTS = {
         ("That\u2019s all for this blog. Hope you liked it.", "That\u2019s the full case study. I hope it was useful."),
     ),
     "472c67f1cb46": (
+        ("Overflow Trilogy", "Overflow Trilogy (archived copy)"),
         ("Hello Guys,", "Hello everyone."),
         (
             "Just a Rough analysis of bugs Disclosed Publicly about CRLF injection",
@@ -714,6 +825,12 @@ EDITORIAL_TEXT_REPLACEMENTS = {
     ),
     "438596ff72f5": (
         (
+            "https://raw.githubusercontent.com/tomnomnom/dotfiles/master/scripts/acao",
+            "tomnomnom's acao script on GitHub",
+        ),
+        ("Tables of Content:", "Table of Contents"),
+        ("sort &amp; uniq", "sort & uniq"),
+        (
             "Adding Bash to my bug bounty was the best thing I ever did during my learning process!",
             "Adding Bash to my bug bounty workflow was one of the most useful steps in my learning process.",
         ),
@@ -748,6 +865,13 @@ EDITORIAL_TEXT_REPLACEMENTS = {
         ),
     ),
     "22cdcc829976": (
+        ("https://github.com/momenbasel/keyFinder.git", "momenbasel/keyFinder on GitHub"),
+        ("https://github.com/streaak/keyhacks", "streaak/keyhacks on GitHub"),
+        (
+            "https://community.turgensec.com/finding-hidden-api-keys-how-to-use-them/",
+            "TurgenSec: Finding hidden API keys and how to use them (archived copy)",
+        ),
+        ("xyele/secretx", "xyele/secretx (archived copy)"),
         (
             "Hello everyone, it may be just another blog on how to find API keys, but here I\u2019ll try to give every Information about finding the secret API keys and how to use them to authenticate.",
             "Hello everyone. This article explains how I look for exposed API keys and validate whether they can be used for authentication.",
@@ -791,6 +915,10 @@ EDITORIAL_TEXT_REPLACEMENTS = {
         ),
     ),
     "2b3dbe9fa0b8": (
+        (
+            "https://www.youtube.com/watch?v=3K1-a7dnA60&t=357s",
+            "STOK's Burp Suite video on automating IDOR tests with Autorize and AutoRepeater",
+        ),
         (
             "Hello hunters, In this blog, I will help you setup-up Autozie and Autorepeater to find IDORs with the help of Burp Suite, but first a little detail about What is IDOR?",
             "Hello hunters. In this article, I\u2019ll show you how to set up Autorize and AutoRepeater for IDOR testing in Burp Suite. First, let\u2019s define IDOR.",
@@ -897,7 +1025,8 @@ def apply_editorial_refresh(soup, post: Post, source_hash: str | None = None):
 
     for old, new in EDITORIAL_TEXT_REPLACEMENTS[post.post_id]:
         text_nodes = [node for node in soup.find_all(string=True) if node.parent.name not in {"script", "style"}]
-        old_matches = [node for node in text_nodes if normalized_string(node) == old]
+        old_forms = {old, normalized_string(ascii_copy(old))}
+        old_matches = [node for node in text_nodes if normalized_string(node) in old_forms]
         new_matches = [node for node in text_nodes if normalized_string(node) == new]
         ascii_new = normalized_string(ascii_copy(new))
         ascii_matches = [node for node in text_nodes if normalized_string(node) == ascii_new]
@@ -978,6 +1107,15 @@ def image_extension(url: str, content_type: str) -> str:
     }.get(content_type.split(";", 1)[0].lower(), ".img")
 
 
+# These screenshots were edited after the import. A new import keeps the local file.
+EDITED_IMAGES = frozenset({
+    "272b46f66907-05.png",
+    "2b3dbe9fa0b8-03.png",
+    "2b3dbe9fa0b8-04.png",
+    "58d3a9946225-02.png",
+})
+
+
 def copy_image(url: str, post: Post, number: int) -> tuple[str, int, int]:
     # RSS uses resized /max/N/ variants. Medium's stable CDN also exposes the
     # uploaded original at the same path without that transform.
@@ -998,7 +1136,10 @@ def copy_image(url: str, post: Post, number: int) -> tuple[str, int, int]:
     relative = f"assets/research/{post.post_id}-{number:02d}{extension}"
     destination = ROOT / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(payload)
+    if destination.name in EDITED_IMAGES and destination.is_file():
+        payload = destination.read_bytes()
+    else:
+        destination.write_bytes(payload)
     with Image.open(io.BytesIO(payload)) as image:
         width, height = image.size
     return f"/{relative}", width, height
@@ -1088,6 +1229,139 @@ def sanitize_body(raw: str, post: Post):
     return soup, source_hash, editorial_images
 
 
+def slug(value: str) -> str:
+    words = ascii_copy(value).lower().replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", words).strip("-")[:60].strip("-")
+
+
+def present_headings(body) -> None:
+    """Give the body a gap-free outline with stable anchors."""
+    headings = []
+    for heading in body.find_all(HEADING_TAGS):
+        if normalized_text(heading).endswith(" on Twitter"):
+            # Titles of quoted link cards, not sections of the article.
+            heading.name = "p"
+            heading["class"] = "embed-source"
+            continue
+        headings.append(heading)
+    if not headings:
+        return
+    top = min(int(heading.name[1]) for heading in headings)
+    previous = 1
+    used = set(PAGE_IDS)
+    for heading in headings:
+        level = min(2 + int(heading.name[1]) - top, previous + 1)
+        heading.name = f"h{level}"
+        previous = level
+        identifier = base = slug(normalized_text(heading)) or "section"
+        number = 2
+        while identifier in used:
+            identifier = f"{base}-{number}"
+            number += 1
+        used.add(identifier)
+        heading["id"] = identifier
+
+
+def defer_embed(iframe) -> None:
+    """Contact Embedly and the media host only after the reader asks for it.
+
+    The placeholder is a first-party document inside the frame. Its single link
+    opens the embed in the same frame, so no script is involved.
+    """
+    source = iframe.get("src", "")
+    if not source:
+        return
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(source).query)
+    provider = query.get("display_name", [query.get("schema", ["Embedded"])[0].title()])[0]
+    try:
+        label = EMBED_PROVIDER_LABELS[provider]
+    except KeyError as error:
+        raise RuntimeError(f"Unreviewed embed provider: {provider}") from error
+    del iframe["src"]
+    iframe["srcdoc"] = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f"<title>{escaped(label)}</title>"
+        '<link rel="stylesheet" href="/embed.css?v=20261229a"></head>'
+        f'<body><a href="{escaped(source)}"><strong>{escaped(label)}</strong>'
+        f"<span>Connects to Embedly and {escaped(provider)}</span></a></body></html>"
+    )
+
+
+def names_another_site(link) -> bool:
+    """True when the visible address and the link's own address disagree."""
+    shown = re.match(r"https?://([^/?#\s]+)", link.get_text().strip(), flags=re.I)
+    actual = urllib.parse.urlsplit(link.get("href", "")).hostname
+    return bool(shown and actual and shown.group(1).lower() != actual.lower())
+
+
+def tidy_links(body) -> None:
+    """Repair dead targets and drop links that should only ever be text."""
+    for link in body.find_all("a", href=True):
+        # Commands and request examples are there to be copied, not followed.
+        # A link must go to the address it shows, or it becomes plain text.
+        if link.find_parent("pre") or names_another_site(link):
+            link.unwrap()
+        else:
+            link["href"] = LINK_TARGETS.get(link["href"], link["href"])
+    # Join the text left behind so the check below reads it as a browser would.
+    body.smooth()
+
+
+def present_body(body):
+    """Apply markup-only improvements. The reviewed text must stay identical."""
+    before = text_hash(body)
+    present_headings(body)
+    tidy_links(body)
+    for iframe in body.find_all("iframe"):
+        defer_embed(iframe)
+    for image in body.find_all("img"):
+        responsive_images.wrap(SOUP, image, responsive_images.ARTICLE_SIZES)
+    if text_hash(body) != before:
+        raise RuntimeError("Presentation changes altered the reviewed article text")
+    return body
+
+
+def article_toc(body) -> str:
+    entries = [
+        (heading.name, heading["id"], normalized_text(heading).rstrip(".:?!") + ("?" if normalized_text(heading).endswith("?") else ""))
+        for heading in body.find_all(["h2", "h3"])
+        if heading.get("id") and normalized_text(heading).rstrip(".:").lower() not in UNLISTED_HEADINGS
+    ]
+    if sum(name == "h2" for name, _, _ in entries) >= 4:
+        entries = [entry for entry in entries if entry[0] == "h2"]
+    links = "".join(f'<a href="#{identifier}">{escaped(label)}</a>' for _, identifier, label in entries)
+    return (
+        '<nav class="article-toc" aria-label="Article details"><strong>In this article</strong>'
+        f'<a href="#research-article">Introduction</a>{links}<a href="#related-reading">Related reading</a></nav>'
+    )
+
+
+def cover_figure(post: Post) -> str:
+    source, _, width, height, _, alt, caption = social_image_metadata(post)
+    # The cover is on screen when the page opens, so it must not load lazily.
+    image = (
+        f'<img src="{escaped(source)}" width="{width}" height="{height}" '
+        f'fetchpriority="high" decoding="async" alt="{escaped(alt)}">'
+    )
+    image = responsive_images.picture_html(image, source, responsive_images.ARTICLE_SIZES)
+    return f'<figure class="research-cover-figure" data-archive-cover>{image}<figcaption>{escaped(caption)}</figcaption></figure>'
+
+
+def related_reading(post: Post) -> str:
+    items = "".join(
+        f'<li><a href="{escaped(path)}">{escaped(label)}</a><span>{escaped(reason)}</span></li>'
+        for path, label, reason in RELATED_READING[post.post_id]
+    )
+    return f'<nav class="article-related" aria-labelledby="related-reading"><h2 id="related-reading">Related reading</h2><ul>{items}</ul></nav>'
+
+
+def replace_block(source: str, pattern: str, replacement: str, label: str) -> str:
+    source, count = re.subn(pattern, lambda _: replacement, source, flags=re.S)
+    if count != 1:
+        raise RuntimeError(f"Expected one {label}, found {count}")
+    return source
+
+
 def words_and_minutes(node) -> tuple[int, int]:
     words = len(re.findall(r"\b[\w'-]+\b", normalized_text(node), flags=re.UNICODE))
     return words, max(1, round(words / 200))
@@ -1123,7 +1397,7 @@ def social_image_metadata(post: Post) -> tuple[str, str, int, int, str, str, str
 
 def page_html(post: Post, title: str, creator: str, categories: list[str], body, body_hash: str, minutes: int) -> str:
     local_url = f"https://balhence.com{post.public_path}"
-    cover_source, og_image, og_image_width, og_image_height, og_image_type, og_image_alt, cover_caption = social_image_metadata(post)
+    _, og_image, og_image_width, og_image_height, og_image_type, og_image_alt, _ = social_image_metadata(post)
     description = post.description
     tags = " / ".join(categories)
     structured = {
@@ -1236,10 +1510,11 @@ def page_html(post: Post, title: str, creator: str, categories: list[str], body,
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=20261204a">
+  <link rel="preload" href="/vendor/fonts/bricolage-grotesque-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261229a">
   <link rel="stylesheet" href="/motion.css?v=20260930b">
   <link rel="stylesheet" href="/flow.css?v=20261001b">
-  <link rel="stylesheet" href="/type-field.css?v=20261001f">
+  <link rel="stylesheet" href="/type-field.css?v=20261229a">
   <script async src="/type-field.js?v=20261116a"></script>
   <script type="application/ld+json">
 {json_script(structured)}
@@ -1247,19 +1522,20 @@ def page_html(post: Post, title: str, creator: str, categories: list[str], body,
 </head>
 <body data-page="insights" class="research-archive-post archive-article">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header" data-site-header><nav class="container nav-shell" aria-label="Primary navigation"><a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><div class="nav-menu" id="primary-menu" data-menu><ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li><li><a href="/penetration-testing-india">Services for India teams</a></li><li><a href="/penetration-testing-services-usa">Services for US teams</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul><a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a></div><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button></nav></header>
+  <header class="site-header" data-site-header><nav class="container nav-shell" aria-label="Primary navigation"><a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><div class="nav-menu" id="primary-menu" data-menu><ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li><li><a href="/penetration-testing-india">Services for India teams</a></li><li><a href="/penetration-testing-services-usa">Services for US teams</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul><a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a></div><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button></nav></header>
 
   <main id="main-content">
     <article>
       <header class="article-hero archive-article-hero"><div class="container-narrow"><nav class="article-byline" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blogs#bug-bounty-archive">Bug Bounty Archive</a><span aria-hidden="true">/</span><span aria-current="page">{escaped(title)}</span></nav><span class="eyebrow">Bug bounty archive / Original research</span><h1>{escaped(title)}</h1><p class="article-deck">Practical security research by Aditya Soni / HeTroubleHacker.</p><div class="article-byline"><span>By Aditya Soni / HeTroubleHacker</span><span>Published <time datetime="{post.published}">{date_label(post.published)}</time></span><span>{minutes} min read</span></div></div></header>
 
       <div class="article-body"><div class="container article-layout">
-        <nav class="article-toc" aria-label="Article details"><strong>In this article</strong><a href="#research-article">Read the research</a><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></nav>
+        {article_toc(body)}
         <div class="article-content archive-article-content research-article-content">
-          <figure class="research-cover-figure" data-archive-cover><img src="{escaped(cover_source)}" width="{og_image_width}" height="{og_image_height}" loading="lazy" decoding="async" alt="{escaped(og_image_alt)}"><figcaption>{escaped(cover_caption)}</figcaption></figure>
+          {cover_figure(post)}
           <div class="research-article-body" id="research-article" data-research-post-id="{post.post_id}" data-research-text-sha256="{body_hash}">
 {str(body)}
           </div>
+          {related_reading(post)}
           <aside class="research-author-note" aria-labelledby="archive-author-title"><span class="eyebrow">About the author</span><h2 id="archive-author-title">Aditya Soni / HeTroubleHacker</h2><p>Aditya is a product security professional and independent security researcher focused on web and API security, penetration testing, vulnerability validation, and responsible disclosure.</p><div class="button-row"><a class="btn btn-secondary" href="/blogs#bug-bounty-archive">Bug bounty archive</a></div></aside>
           <div class="article-cta"><span class="eyebrow">Continue reading</span><h2>From research to a scoped assessment.</h2><p>Explore {escaped(post.related_label)} or browse the full Bug Bounty Archive for more evidence-focused research.</p><div class="button-row"><a class="btn btn-primary" href="{escaped(post.related_url)}">{escaped(post.related_label)}</a><a class="btn btn-quiet" href="/blogs#bug-bounty-archive">Bug bounty archive</a></div></div>
           <p class="research-topic-line"><strong>Research topics:</strong> {escaped(tags)}</p>
@@ -1268,8 +1544,8 @@ def page_html(post: Post, title: str, creator: str, categories: list[str], body,
     </article>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p></div><div class="footer-column"><h2>Explore</h2><ul class="footer-links"><li><a href="/services">Services</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/penetration-testing-india">India services</a></li><li><a href="/penetration-testing-services-usa">US services</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-column"><h2>Proof &amp; trust</h2><ul class="footer-links"><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/privacy">Privacy</a></li></ul></div><div class="footer-column"><h2>Contact</h2><ul class="footer-links"><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li><li>Remote engagements for India and US teams</li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
-  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261204a"></script><script src="/motion.js?v=20261001b"></script><script src="/flow.js?v=20261001b"></script>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for teams in India and the US.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li></ul></div><div class="footer-column"><h2>Compliance &amp; regions</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/penetration-testing-india">India services</a></li><li><a href="/penetration-testing-services-usa">US services</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261229a"></script><script src="/motion.js?v=20261001b"></script><script src="/flow.js?v=20261001b"></script>
   <script src="/article-engagement.js?v=20261116a"></script>
 </body>
 </html>
@@ -1319,6 +1595,10 @@ def refresh_existing_copy() -> None:
 
         original_contents = body.decode_contents()
         body, edited_hash = apply_editorial_refresh(body, post)
+        body = present_body(body)
+        # Parse the result once more so attribute order and void elements match
+        # what the next refresh will read back from this file.
+        body = BeautifulSoup(f"<div>{body.decode_contents()}</div>", "html5lib").body.div
         edited_contents = body.decode_contents()
         if source.count(original_contents) != 1:
             raise RuntimeError(f"Could not isolate the generated article body in {post.output}")
@@ -1332,6 +1612,19 @@ def refresh_existing_copy() -> None:
             f'data-research-text-sha256="{edited_hash}"',
             1,
         )
+        source = replace_block(
+            source, r'<nav class="article-toc".*?</nav>', article_toc(body), "table of contents")
+        source = replace_block(
+            source, r'<figure class="research-cover-figure" data-archive-cover>.*?</figure>',
+            cover_figure(post), "archive cover")
+        author_note = '<aside class="research-author-note"'
+        if 'class="article-related"' in source:
+            source = replace_block(
+                source, r'<nav class="article-related".*?</nav>', related_reading(post), "related reading list")
+        elif source.count(author_note) == 1:
+            source = source.replace(author_note, f"{related_reading(post)}\n          {author_note}")
+        else:
+            raise RuntimeError(f"Could not place related reading in {post.output}")
         source, meta_updates = re.subn(
             r'(<meta property="article:modified_time" content=")[^"]+("\s*/?>)',
             rf'\g<1>{LOCAL_MODIFIED}\g<2>',
@@ -1402,6 +1695,9 @@ def main() -> None:
         raw = item.findtext(f"{{{CONTENT_NAMESPACE}}}encoded", "")
         body, source_hash, image_count = sanitize_body(raw, post)
         body, body_hash = apply_editorial_refresh(body, post, source_hash)
+        # Copies are created for new images before the markup looks for them.
+        responsive_images.build()
+        body = present_body(body)
         words, minutes = words_and_minutes(body)
         output = ROOT / post.output
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -1594,8 +1594,12 @@ html:not(.js) .sb-step {
     padding-top: calc(var(--header-height) + 64px);
   }
 
-  html:not(.js) .sb-hero {
-    padding-top: 64px;
+  /* Without scripting the header is not fixed, so the hero needs less room.
+     Testing for a class here made the page jump when the script added it. */
+  @media (scripting: none) {
+    .sb-hero {
+      padding-top: 64px;
+    }
   }
 
   .sb-hero h1 {

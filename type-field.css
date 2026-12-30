@@ -1,11 +1,5 @@
-/* Native canvas layout. System monospace keeps animation independent of fonts. */
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/vendor/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
+/* Native canvas layout. System monospace keeps animation independent of fonts.
+   Font faces live in styles.css; repeating one here would undo its ranges. */
 .type-field-host { position: relative; isolation: isolate; overflow: clip; }
 .type-field-host > .container,
 .type-field-host > .container-narrow,

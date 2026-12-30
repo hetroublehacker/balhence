@@ -37,6 +37,20 @@
       accent: "A human proves the finding.",
       subtitle: "Scope. Recon. Hypotheses. Evidence. Reporting. Re-test.",
     }),
+    choose: Object.freeze({
+      tag: "Choosing a pentest company",
+      eyebrow: "Buyer guide / provider choice",
+      headline: "12 questions to ask any",
+      accent: "penetration testing company.",
+      subtitle: "People. Method. Safety. Evidence. Follow-up. Price.",
+    }),
+    mcp: Object.freeze({
+      tag: "MCP server security testing",
+      eyebrow: "AI security / practical checklist",
+      headline: "14 security checks for every",
+      accent: "MCP server you run.",
+      subtitle: "Tokens. Permissions. Results. Transport. Caches. Local servers.",
+    }),
   });
 
   const variant = variants[new URLSearchParams(window.location.search).get("variant")];

@@ -243,6 +243,8 @@
       finalized = true;
       setFinalActions(true);
       printButton.hidden = true;
+      // Fetch the PDF library now, so the download button responds at once.
+      if (window.BalhenceScopePdf) window.BalhenceScopePdf.load().catch(() => {});
       const transferReady = persistSessionBrief(currentBrief, currentResult);
       saveStateNow();
       announce(transferReady
@@ -279,6 +281,7 @@
         if (!window.BalhenceScopePdf || typeof window.BalhenceScopePdf.download !== "function") {
           throw new Error("PDF generator unavailable");
         }
+        await window.BalhenceScopePdf.load();
         window.BalhenceScopePdf.download(currentBriefModel);
         announce("Formatted scope brief PDF downloaded.");
         track("scope_brief_pdf_downloaded", { recommendation: currentResult.key });

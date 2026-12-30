@@ -1,6 +1,30 @@
 (function () {
   "use strict";
 
+  // The PDF library is useful only once a brief exists, so it is not loaded with
+  // the page. Its address and integrity hash stay in the HTML beside this script.
+  const library = document.currentScript ? { ...document.currentScript.dataset } : {};
+  let loading = null;
+
+  function load() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    if (!loading) {
+      loading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = library.pdfLibrary;
+        script.integrity = library.pdfIntegrity;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          loading = null; // allow another attempt after a dropped connection
+          script.remove();
+          reject(new Error("The local PDF library did not load."));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return loading;
+  }
+
   const PAGE = Object.freeze({ width: 210, height: 297, margin: 16, contentBottom: 276 });
   const COLORS = Object.freeze({
     night: [8, 13, 31],
@@ -432,5 +456,5 @@
     return { blob, filename };
   }
 
-  window.BalhenceScopePdf = Object.freeze({ create, download });
+  window.BalhenceScopePdf = Object.freeze({ create, download, load });
 })();

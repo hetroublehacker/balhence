@@ -8,7 +8,7 @@
     "source_modified": "2022-01-31T17:10:25Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "8b1672b05081d56b7bbd832b8a8c98a42ac26b28dc9a92415042534004fa8785",
-    "text_sha256": "c6b364cd5a643b2d00e8b64d3247dde9a25b3e34eca19391340564461619ab8c",
+    "text_sha256": "bcf554f2b13702ee8c727fd64068688c82295a2751aa5dbf62e432d3362cd2eb",
     "images": 11,
     "image_assets": [
       {
@@ -33,8 +33,8 @@
       },
       {
         "path": "assets/research/272b46f66907-05.png",
-        "sha256": "99f1591e86740f99f41a16024f057e18e156103bab3b4f692c7f1ce0bd8c6b27",
-        "bytes": 32421
+        "sha256": "9cdc287dfe8ff32f6bf8d6da37c89db439d3e1b265198e23440f6a45006bc4af",
+        "bytes": 32558
       },
       {
         "path": "assets/research/272b46f66907-06.png",
@@ -67,7 +67,7 @@
         "bytes": 16682
       }
     ],
-    "words": 1065
+    "words": 1049
   },
   {
     "path": "research/cve-2020-28726.html",
@@ -78,7 +78,7 @@
     "source_modified": "2020-12-09T12:39:26Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "75d4444f1de04dafd6c2c73da89706e4c917e58456aebc8d88a2c30518370bdb",
-    "text_sha256": "53ce5e3798cef79139465009aa9b4c579c648e7ecf3acb552813a3322db7d30b",
+    "text_sha256": "29e8352bdea1f9796af16bfce134f87300a591ddd7b85cf2197dbb7ce1f28ce7",
     "images": 2,
     "image_assets": [
       {
@@ -92,7 +92,7 @@
         "bytes": 210669
       }
     ],
-    "words": 321
+    "words": 320
   },
   {
     "path": "research/first-bounty-target.html",
@@ -163,7 +163,7 @@
     "source_modified": "2020-04-13T20:06:28Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "5dc4f846a943a58310e7eb2e35f62d325dbbadb7e3e2649b873ab086e02c78d7",
-    "text_sha256": "17514f3f0c645f0ed5cced221a55206af15305609374561f2432ab6328d8b593",
+    "text_sha256": "3185b2d5feff94a74057cfa61a51755271f7caedbe73ddce2688e1986562bc4e",
     "images": 6,
     "image_assets": [
       {
@@ -197,7 +197,7 @@
         "bytes": 42599
       }
     ],
-    "words": 967
+    "words": 971
   },
   {
     "path": "research/inspect-element-bounty.html",
@@ -218,8 +218,8 @@
       },
       {
         "path": "assets/research/58d3a9946225-02.png",
-        "sha256": "19aeaf80050426b9f7498cda42b467e5550c21f3cc6ee7e901d3ad7ca6e35fdb",
-        "bytes": 35728
+        "sha256": "7b8a4ac02df2fd7a4226ed732346caf7f87a1adf9cd695a6f6c87ff80ac635f8",
+        "bytes": 27409
       },
       {
         "path": "assets/research/58d3a9946225-03.png",
@@ -243,7 +243,7 @@
     "source_modified": "2020-01-12T11:07:45Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "42719cbd604846fe970f9f0dee162f3b216933c2540000a5d827c255953fa69a",
-    "text_sha256": "26fcaa1da82fbca9b1989511246c2cf89a1b22b36b8980bc84dde25719b6dde0",
+    "text_sha256": "25fc405131faadf64bf2bb34bd4189b9dbddc47f7b2aa1fb83cca7027245fb39",
     "images": 5,
     "image_assets": [
       {
@@ -272,7 +272,7 @@
         "bytes": 21022
       }
     ],
-    "words": 707
+    "words": 709
   },
   {
     "path": "research/bug-bounty-with-bash.html",
@@ -283,7 +283,7 @@
     "source_modified": "2020-01-05T22:16:21Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "8446fd9dd30f97469ff29a5400e423e4d29ece163631ad13b5223d6352c8c79d",
-    "text_sha256": "35edda1340485935146dd7e5c47307f65af54de9f4e3d4eff8887f229c325838",
+    "text_sha256": "7a3f6d274d54d8f4c08ebe8611dcf9e535f6a6b371b021411b1fc99b307307c5",
     "images": 2,
     "image_assets": [
       {
@@ -297,7 +297,7 @@
         "bytes": 233198
       }
     ],
-    "words": 623
+    "words": 618
   },
   {
     "path": "research/find-secret-api-keys.html",
@@ -308,7 +308,7 @@
     "source_modified": "2019-12-22T15:48:34Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "d247a26a9d6260710f1bd2ebd38f590f244da1168ebcfa663811f90eb5a7c93b",
-    "text_sha256": "2edb81333ddbc298be46a35e747aa7c341da403a0076af475c443d027c987adc",
+    "text_sha256": "2d9e2b79dacd53017a2e79ee45c934f20dce16c827251ee736f04324aae57cb8",
     "images": 1,
     "image_assets": [
       {
@@ -317,7 +317,7 @@
         "bytes": 208392
       }
     ],
-    "words": 586
+    "words": 592
   },
   {
     "path": "research/automating-burp-idor.html",
@@ -328,7 +328,7 @@
     "source_modified": "2019-12-12T07:53:36Z",
     "local_modified": "2026-11-17",
     "source_text_sha256": "601959ce056f828ea5ae18b9ce792a82c833470918cf83e3eab915d818dad6cf",
-    "text_sha256": "4735c7324d5c33a77f23f29c3ac4d3b1950e2c9c2f4f39e2c17cfaa6e0476192",
+    "text_sha256": "5460d52a98b886a5796d2ae79873d3db896680f5da41ebd177db50b7cc236686",
     "images": 6,
     "image_assets": [
       {
@@ -343,13 +343,13 @@
       },
       {
         "path": "assets/research/2b3dbe9fa0b8-03.png",
-        "sha256": "d7b75bb264beeb354d5516825593a55649a8e2bb2d51d433413fe0e83ed6a3cc",
-        "bytes": 67677
+        "sha256": "4336d7797729833f9798dee75336a2f3ddc6817b2bccaf0fa56b7aec2ae0f8cd",
+        "bytes": 44627
       },
       {
         "path": "assets/research/2b3dbe9fa0b8-04.png",
-        "sha256": "ac21ed565dfa2fbb4d6c9a7231d2fd5e8e4d6e91303efb3f8eca203fe8dc1c52",
-        "bytes": 67209
+        "sha256": "90159b712e0097d1fa74428d8b6233321d9d222dc9ee69819c891b169fa78037",
+        "bytes": 45589
       },
       {
         "path": "assets/research/2b3dbe9fa0b8-05.png",
@@ -362,6 +362,6 @@
         "bytes": 14129
       }
     ],
-    "words": 579
+    "words": 582
   }
 ]

@@ -104,7 +104,7 @@ async function waitForMotionState(page, expected) {
     await page.locator("[data-consent-decline]").click();
     await page.waitForTimeout(1300);
     assert.equal(await page.locator("h1").count(), 1);
-    assert.equal(await page.locator("main > section").count(), 8);
+    assert.equal(await page.locator("main > section").count(), 10);
     const fonts = await page.evaluate(() => ({
       body: getComputedStyle(document.body).fontFamily,
       accent: getComputedStyle(document.querySelector(".hero-line-serif")).fontFamily,
@@ -273,7 +273,7 @@ async function waitForMotionState(page, expected) {
     await nojs.goto(origin);
     assert.equal(await nojs.locator("h1").isVisible(), true);
     assert.equal(await nojs.locator(".nav-menu").isVisible(), true);
-    assert.equal(await nojs.locator("main > section").count(), 8);
+    assert.equal(await nojs.locator("main > section").count(), 10);
     assert.equal(await nojs.locator(".security-fallback").isVisible(), true);
     await assertSystemLabels(nojs.locator(SECURITY_MAP));
     assert.equal(await nojs.locator(CANVAS).isVisible(), false);
@@ -285,7 +285,7 @@ async function waitForMotionState(page, expected) {
     await nojs.locator('main a.btn-primary[href*="source=home-hero"]').click();
     await nojs.waitForURL("**/contact?**");
     assert.equal(await nojs.locator("form[data-lead-form]").isVisible(), true);
-    pass("Without JavaScript the SVG, mobile navigation, five sections, and enquiry route remain usable");
+    pass("Without JavaScript the SVG, mobile navigation, ten sections, and enquiry route remain usable");
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     console.log(`${passed} experience checks passed; no uncaught errors or external requests.`);

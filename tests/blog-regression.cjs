@@ -67,6 +67,27 @@ const TOPICS = {
 };
 const PAGES = ["/blogs", ...ARTICLES.map(([route]) => route)];
 
+// The browser may choose a smaller copy of a 1200 x 630 cover. Whichever file it
+// picks must keep that shape and have at least as many pixels as it is shown at.
+async function expectSharpCover(cover, route) {
+  const loaded = await cover.evaluate(async image => {
+    await image.decode();
+    const file = new Image();
+    file.src = image.currentSrc;
+    await file.decode();
+    return {
+      name: new URL(image.currentSrc).pathname.split("/").pop(),
+      width: file.naturalWidth,
+      height: file.naturalHeight,
+      shown: image.getBoundingClientRect().width * devicePixelRatio,
+    };
+  });
+  const original = (await cover.getAttribute("src")).split("/").pop().replace(/\.jpg$/, "");
+  assert.ok(loaded.name.startsWith(original), `${route}: ${loaded.name} should be a copy of ${original}.jpg`);
+  assert.ok(Math.abs(loaded.width / loaded.height - 1200 / 630) < 0.01, `${route}: the cover keeps its shape`);
+  assert.ok(loaded.shown > 0 && loaded.width >= Math.min(1200, Math.floor(loaded.shown)), `${route}: ${loaded.width}px cover shown at ${loaded.shown}px`);
+}
+
 async function main() {
   const probe = net.createServer();
   await new Promise(resolve => probe.listen(0, "127.0.0.1", resolve));
@@ -84,9 +105,9 @@ async function main() {
   const errors = [];
   const external = [];
   const missing = [];
+  // Article embeds wait for the reader, so any request before a click is a failure.
   const blockExternal = route => {
     if (new URL(route.request().url()).origin === origin) return route.continue();
-    if (new URL(route.request().url()).hostname === "cdn.embedly.com") return route.abort();
     external.push(route.request().url());
     return route.abort();
   };
@@ -169,14 +190,7 @@ async function main() {
       assert.equal(await cover.getAttribute("loading"), "lazy");
       assert.equal(await cover.getAttribute("decoding"), "async");
       assert.ok((await cover.getAttribute("alt")).trim().length >= 30);
-      assert.deepEqual(
-        await cover.evaluate(image => ({
-          complete: image.complete,
-          naturalWidth: image.naturalWidth,
-          naturalHeight: image.naturalHeight,
-        })),
-        { complete: true, naturalWidth: 1200, naturalHeight: 630 },
-      );
+      await expectSharpCover(cover, route);
       assert.match(await page.locator(".research-article-body").innerText(), /Publication note:/);
       assert.equal(await page.locator('a[href="/about#researcher"]').count(), 0);
       assert.ok(await page.locator('a[href="/blogs#bug-bounty-archive"]').count() > 0, `${route} should link back to the collection`);
@@ -193,18 +207,12 @@ async function main() {
       assert.match(coverSource, /^\/assets\/research\/archive-[a-z0-9-]+-v2\.jpg$/);
       assert.equal(await cover.getAttribute("width"), "1200");
       assert.equal(await cover.getAttribute("height"), "630");
-      assert.equal(await cover.getAttribute("loading"), "lazy");
+      assert.equal(await cover.getAttribute("loading"), null, "The archive cover is on the first screen, so it must not wait to load");
+      assert.equal(await cover.getAttribute("fetchpriority"), "high");
       assert.equal(await cover.getAttribute("decoding"), "async");
       assert.ok((await cover.getAttribute("alt")).trim().length >= 30);
       assert.equal((await page.locator("[data-archive-cover] figcaption").innerText()).includes("archive edition"), true);
-      assert.deepEqual(
-        await cover.evaluate(image => ({
-          complete: image.complete,
-          naturalWidth: image.naturalWidth,
-          naturalHeight: image.naturalHeight,
-        })),
-        { complete: true, naturalWidth: 1200, naturalHeight: 630 },
-      );
+      await expectSharpCover(cover, route);
       assert.equal(
         await page.locator('meta[property="og:image"]').getAttribute("content"),
         `https://balhence.com${coverSource}`,
@@ -258,7 +266,10 @@ async function main() {
     pass("The standalone checkbox pentest page exposes its evidence table, social preview, and share controls");
 
     await page.goto(`${origin}/blog`);
-    assert.equal(await page.locator(".insight-card").count(), 5);
+    assert.equal(await page.locator(".insight-card").count(), 7);
+    for (const guide of ["how-to-choose-a-penetration-testing-company", "mcp-server-security-testing"]) {
+      assert.equal(await page.locator(`.insight-card[href="/insights/${guide}"]`).count(), 1, guide);
+    }
     const pciGuide = page.locator('main a[href="/insights/pci-dss-network-segmentation-testing"]');
     assert.equal(await pciGuide.count(), 1);
     await pciGuide.click();
@@ -353,6 +364,37 @@ async function main() {
     assert.ok(await nojs.locator(".research-story-figure").count() >= 1);
     assert.equal(await nojs.locator(".research-cover-figure img").count(), 1);
     pass(`Without JavaScript all ${ARTICLES.length} articles and navigation remain visible, filters stay hidden, and links work`);
+
+    const media = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
+    const asked = [];
+    let chosen = false;
+    await media.route("**/*", route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin) return route.continue();
+      (chosen ? asked : external).push(url.href);
+      return route.abort();
+    });
+    const reader = await media.newPage();
+    observe(reader);
+    const withEmbeds = [];
+    for (const [route] of ARTICLES) {
+      await reader.goto(`${origin}${route}`);
+      const frames = reader.locator("iframe[srcdoc]");
+      for (let index = 0; index < await frames.count(); index++) {
+        await frames.nth(index).scrollIntoViewIfNeeded();
+        const link = reader.frameLocator("iframe[srcdoc]").nth(index).getByRole("link");
+        await link.waitFor();
+        assert.match(await link.innerText(), /^Load the (Giphy animation|YouTube video)/);
+        withEmbeds.push(route);
+      }
+    }
+    assert.ok(withEmbeds.length > 0, "The archive should still offer its original media");
+    await reader.goto(`${origin}${withEmbeds[0]}`);
+    chosen = true;
+    await reader.frameLocator("iframe[srcdoc]").first().getByRole("link").click();
+    await reader.waitForTimeout(300);
+    assert.ok(asked.length > 0 && asked.every(url => new URL(url).hostname === "cdn.embedly.com"), `Unexpected requests: ${asked}`);
+    pass(`All ${withEmbeds.length} article embeds stay local until the reader selects one`);
 
     assert.deepEqual(errors, [], "The blog and articles should not throw JavaScript errors");
     assert.deepEqual(external, [], "The blog and articles should not request third-party resources");
