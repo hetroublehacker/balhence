@@ -9,30 +9,31 @@
     /* Source for the 1200x630 social cards. Open it through a local preview, add
        ?variant=<name> from og-generate.js for a guide's card, and capture #og-card.
        Fonts and colours come from styles.css. This page is never published. */
-    html, body { margin: 0; background: var(--paper-deep); }
+    html, body { margin: 0; }
     .card { position: relative; box-sizing: border-box; width: 1200px; height: 630px; padding: 54px 72px 0; overflow: hidden; color: var(--ink); background: var(--paper); font-family: var(--font-sans); }
     .top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 26px; border-bottom: 1px solid var(--ink); }
-    .brand { display: flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 600; letter-spacing: -0.02em; }
-    .brand img { display: block; width: 46px; height: 46px; }
+    /* The header logo, enlarged as one piece so its proportions never drift. */
+    .brand { zoom: 1.65; }
     .tag { color: var(--muted); font: 500 14px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-    .content { max-width: 1010px; margin-top: 52px; }
+    .content { margin-top: 50px; }
     .eyebrow { margin-bottom: 22px; color: var(--muted); font: 500 15px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-    .headline { margin: 0; color: var(--ink); font: 400 74px/1.05 var(--font-display); letter-spacing: -0.03em; }
-    /* The highlighter is a band inside each line, so two marked lines never touch. */
-    .headline [data-og-accent] { margin: 0 -0.07em; padding: 0 0.07em; background: linear-gradient(to bottom, transparent 15%, var(--mark) 15%, var(--mark) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .headline { margin: 0; color: var(--ink); font: 400 72px/1.05 var(--font-display); letter-spacing: -0.03em; }
+    /* The marked part always starts a line of its own, as it does in the site's hero. */
+    .headline [data-og-headline] { display: block; white-space: nowrap; }
+    .headline [data-og-accent] { display: block; width: fit-content; margin: 0.04em 0 0 -0.07em; padding: 0.04em 0.1em 0.02em 0.07em; color: var(--mark-ink); background: var(--mark); white-space: nowrap; }
     .sub { max-width: 880px; margin: 30px 0 0; color: var(--muted); font-size: 24px; line-height: 1.45; }
     .bottom { position: absolute; right: 72px; bottom: 42px; left: 72px; display: flex; align-items: center; justify-content: space-between; padding-top: 22px; color: var(--muted); border-top: 1px solid var(--line); font: 500 14px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
     .checks { display: flex; gap: 30px; }
-    .checks span::before { display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--ink); content: ""; }
+    .checks span::before { display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--mark); content: ""; }
     .domain { color: var(--ink); letter-spacing: 0.04em; text-transform: none; }
   </style>
 </head>
 <body>
   <div class="card" id="og-card">
-    <div class="top"><div class="brand"><img src="/logo.svg" alt="" width="46" height="46"><span>Balhence</span></div><span class="tag" data-og-tag>Penetration testing / Security research</span></div>
-    <div class="content"><div class="eyebrow" data-og-eyebrow>Researcher-led security testing</div><h1 class="headline"><span data-og-headline>Attackers have AI.</span> <span data-og-accent>You need proof.</span></h1><p class="sub" data-og-subtitle>Web applications, APIs, SaaS and AI systems. Written scope, reproducible evidence and an agreed re-test.</p></div>
+    <div class="top"><span class="brand"><span class="brand-mark">B/</span><span>Balhence</span></span><span class="tag" data-og-tag>Penetration testing / Security research</span></div>
+    <div class="content"><div class="eyebrow" data-og-eyebrow>Researcher-led security testing</div><h1 class="headline"><span data-og-headline>Penetration testing for the age of</span> <span data-og-accent>AI-driven attacks.</span></h1><p class="sub" data-og-subtitle>Web applications, APIs, SaaS and AI systems. Written scope, reproducible evidence and an agreed re-test.</p></div>
     <div class="bottom"><div class="checks"><span>AI-native workflows</span><span>Human-verified results</span><span>Clear outcomes</span></div><span class="domain">balhence.com</span></div>
   </div>
-  <script src="/og-generate.js?v=20261230a"></script>
+  <script src="/og-generate.js?v=20261230b"></script>
 </body>
 </html>

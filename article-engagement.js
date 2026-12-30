@@ -91,7 +91,7 @@
       script.dataset.reactionsEnabled = "1";
       script.dataset.emitMetadata = "0";
       script.dataset.inputPosition = "bottom";
-      script.dataset.theme = "preferred_color_scheme";
+      script.dataset.theme = "dark";
       script.dataset.lang = "en";
       script.dataset.loading = "lazy";
       script.addEventListener("load", () => {

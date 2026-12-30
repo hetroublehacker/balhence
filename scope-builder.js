@@ -1013,7 +1013,9 @@
     };
 
     const header = addElement(documentRoot, "header", "sb-print-header");
-    addElement(header, "p", "sb-print-brand", "Balhence / Draft planning brief");
+    const logo = addElement(header, "img", "sb-print-logo");
+    logo.src = "/logo-lockup.svg";
+    logo.alt = "Balhence";
     addElement(header, "h1", "", "Draft pentest scope brief");
     addElement(header, "p", "", `Generated ${model.generatedDisplay}`);
     addElement(header, "p", "", model.status);

@@ -256,16 +256,27 @@ class PageDeliveryTests(unittest.TestCase):
                     self.assertIn(cards[name], text)
 
     def test_text_colors_meet_the_aa_contrast_ratio(self):
-        root = re.search(r":root\s*{(.*?)}", read("styles.css"), re.DOTALL).group(1)
-        tokens = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{3,6});", root))
-        for text in ("ink", "ink-soft", "muted"):
-            for surface in ("white", "paper", "paper-deep"):
-                with self.subTest(text=text, surface=surface):
+        styles = read("styles.css")
+
+        def theme(selector: str) -> dict[str, str]:
+            block = re.search(rf"^{re.escape(selector)} {{(.*?)^}}", styles, re.DOTALL | re.MULTILINE).group(1)
+            return dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{3,6});", block))
+
+        dark = theme(":root")
+        light = {**dark, **theme(':root[data-theme="light"]')}
+        self.assertNotEqual(dark["paper"], light["paper"])
+        for name, tokens in (("dark", dark), ("light", light)):
+            pairs = [(text, surface) for text in ("ink", "ink-soft", "muted") for surface in ("card", "paper", "paper-deep")]
+            pairs += [("error-ink", "error-soft"), ("warn-ink", "paper-deep"), ("mark-ink", "mark"), ("mark", "night"), ("mark", "night-2")]
+            for text, surface in pairs:
+                with self.subTest(theme=name, text=text, surface=surface):
                     self.assertGreaterEqual(contrast(tokens[text], tokens[surface]), 4.5)
-        # Ink plates carry paper-coloured text and the highlighter; the highlighter carries ink.
-        for text, surface in (("paper", "night"), ("mark", "night"), ("mark-ink", "mark")):
-            with self.subTest(text=text, surface=surface):
-                self.assertGreaterEqual(contrast(tokens[text], tokens[surface]), 4.5)
+        # Ink plates carry white and grey text on either ink ground, in both themes.
+        for text in ("#ffffff", "#a9a9ad"):
+            for surface in ("night", "night-2"):
+                with self.subTest(text=text, surface=surface):
+                    self.assertGreaterEqual(contrast(text, dark[surface]), 4.5)
+        tokens = dark
         # The sample report sets its own small text on ink panels and on status tags.
         report = read("report-explorer.css")
         for report_color in ("#b6b6ba", "#d8d8d4", "#ecece8", "#f4f4f2"):

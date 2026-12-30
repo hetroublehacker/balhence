@@ -14,7 +14,8 @@ This directory is the main website. The existing nested `website/`, `website-too
 
 ## Experience
 
-- Ten-section homepage: introduction, four priced engagements, the private submission archive, application services, the operating model, a sample finding excerpt, compliance evidence, three field notes, six buyer questions, and a direct enquiry. Prices, timelines and re-test terms on it repeat `pricing.html`; change them there first. The homepage meta description, the cost answers on service pages and several guides repeat prices too, and `tests/test_page_delivery.py` names any page that drifts. The page's `h1` is the small label above the hero ("Penetration testing and security research"), which names the practice for search engines and screen readers; the two-line display claim under it is a paragraph (`.hero-display`), and each of its lines must fit on one row at every width. Beside it, a research record lists five published articles with their year and class. It repeats the archive cards on `/blogs`, and `tests/test_case_studies.py` fails if a title, a year or the total drifts. The header, mark, buttons and footer use the shared site styling.
+- Ten-section homepage: introduction, four priced engagements, the private submission archive, application services, the operating model, a sample finding excerpt, compliance evidence, three field notes, six buyer questions, and a direct enquiry. Prices, timelines and re-test terms on it repeat `pricing.html`; change them there first. The homepage meta description, the cost answers on service pages and several guides repeat prices too, and `tests/test_page_delivery.py` names any page that drifts. The page's `h1` is the display headline (`.hero-display`), "Penetration testing for the age of AI-driven attacks." It is set in three lines, each of which must fit on one row at every width, and the last carries the highlighter. The default social card repeats it. Beside it, a research record lists five published articles with their year and class. It repeats the archive cards on `/blogs`, and `tests/test_case_studies.py` fails if a title, a year or the total drifts. The header, mark, buttons and footer use the shared site styling.
+- Dark by default. The header switch (a labelled row in the phone menu) turns on a light theme, and only that choice is stored in the browser. `theme.js` loads before the stylesheet, so a stored choice never flashes the wrong theme. Print always uses the light colours.
 - Self-hosted type in three roles: Newsreader for headlines and article prose, IBM Plex Sans for text and controls, and IBM Plex Mono for labels, data and code. The stylesheet calls the two Plex families BH Sans and BH Mono (see `vendor/fonts/README.md`). Font licenses ship with the assets; the separate CTF keeps its terminal styling in the same palette.
 - Conversational service copy and a growing article library. Research stories preserve their observation limits and redactions; guides focus on practical decisions.
 - Twelve security capability areas, with cross-disciplinary and specialist enquiries routed to a tailored scope review. AI-native positioning retains human ownership, agreed data use, and explicit project boundaries.
@@ -40,6 +41,7 @@ The homepage uses CSS and the Web Animations API, without a canvas or an animati
 | --- | --- |
 | `index.html`, `home.css`, `home.js` | Homepage and its entrance motion |
 | `styles.css`, `app.js`, `config.js` | Shared design, navigation, forms, preferences |
+| `theme.js` | Applies a stored light theme before the first paint |
 | `scope-builder.*`, `scope-pdf.js` | Local planning and PDF export |
 | `report-viewer.html`, `report-explorer.*` | Sample report explorer |
 | `contact.html`, `contact-brief.*` | Enquiries and scope handoff |
@@ -54,22 +56,30 @@ The homepage uses CSS and the Web Animations API, without a canvas or an animati
 | `scripts/build_fonts.py` | Makes the small `*-core.woff2` font files (needs fontTools and Brotli) |
 | `embed.css` | Placeholder shown inside an article embed until a reader loads it |
 | `build_public.py`, `serve.py`, `verify_site.py` | Publication boundary and validation |
-| `favicon.svg`, `logo.svg`, `scripts/build-brand-icons.py` | Vector brand mark and PNG/ICO icon generation |
+| `favicon.svg`, `logo.svg`, `logo-lockup.svg`, `scripts/build-brand-icons.py` | Vector brand mark, the mark with its wordmark, and the script that builds them and the PNG/ICO icons |
 | `og-generate.html`, `og-generate.js` | Source page for the 1200x630 social cards (not published) |
 | `../website-tools/toolkit.py` | Local PDF and editable client-kit generation |
 
-The search favicon is the stable `/favicon.png` URL: a 96px opaque square with
-the B/slash mark inside the circular crop area. The website displays the matching
-square `logo.svg`; Organization schema uses the 512px `logo.png`. PNG app icons
-and the browser ICO share the same vector mark. Regenerate them with
-`python3 scripts/build-brand-icons.py` (requires Pillow and CairoSVG). Keep the
-favicon URL stable when updating its artwork so search crawlers can refresh it.
+### One logo everywhere
+
+The logo is the ink tile with the white B and yellow slash, beside the word Balhence. Every place that shows it uses one of these sources:
+
+| Where | Source |
+| --- | --- |
+| Header, footer and social cards | `.brand` and `.brand-mark` in `styles.css`, which show `logo.svg` |
+| Browser tab, home screen and Organization schema | `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `logo.png` |
+| Planner print brief and the CTF page | `logo-lockup.svg`, the mark and wordmark as outlines |
+| Planner PDF | The same outlines, copied into `scope-pdf.js` |
+
+On an ink surface the tile takes a thin light edge; on paper it needs none. `favicon.svg` is the master. After changing it, run `python3 scripts/build-brand-icons.py` (it needs `requirements-maintainer.txt`), copy the three outlines into `scope-pdf.js`, and capture the social cards again. `tests/test_brand.py` fails if any copy differs. The sample report and the one-pager in `collateral/` carry the same logo but are built separately.
+
+`/favicon.png` is a 96px opaque square with the mark inside the circular crop area. Keep its URL stable when updating the artwork so search crawlers can refresh it.
 
 ## Data and configuration
 
 Public company information, the Formspree endpoint, optional calendar URL, article-engagement settings, and analytics ID live in `config.js`. Never place secrets in the browser bundle.
 
-Planner answers are stored under `balhence_scope_builder_v1`. A completed brief uses `balhence_scope_brief_v1` in session storage, expires after two hours, and is submitted only with the contact form. Failed storage or handoff is reported with copy/PDF recovery; resetting the planner clears saved drafts.
+A light-theme choice is stored under `balhence_theme`; returning to dark removes it. Planner answers are stored under `balhence_scope_builder_v1`. A completed brief uses `balhence_scope_brief_v1` in session storage, expires after two hours, and is submitted only with the contact form. Failed storage or handoff is reported with copy/PDF recovery; resetting the planner clears saved drafts.
 
 Explicit service links preselect the matching enquiry category. Selecting a different service skips a saved web/API brief without deleting it, so the brief cannot silently override a specialist enquiry.
 
@@ -116,6 +126,7 @@ node tests/seo-conversion-regression.cjs
 node tests/launch-regression.cjs
 node tests/flow-regression.cjs
 node tests/search-regression.cjs
+node tests/theme-regression.cjs
 ```
 
 They exercise local previews and block external traffic. GitHub Actions validates static pages, JavaScript syntax, build safeguards, and the release artifact before deployment; pull requests validate without deployment. GitHub's machine has no extra Python packages, so it skips the six archive tests that need `requirements-maintainer.txt`. Run the suite locally with those packages installed before pushing.
@@ -163,17 +174,18 @@ GitHub Pages cannot send a server redirect, so a retired address keeps a small p
 
 ## Visual identity - 30 December 2026
 
-The site reads as an evidence file: white paper, black ink, hairline rules and one highlighter.
+The site reads as an evidence file: black ink ground, paper-coloured type, hairline rules and one highlighter. The light theme is the same page in reverse.
 
-- **Tokens:** every colour, font and measure is a custom property at the top of `styles.css`. `--paper`, `--paper-deep`, `--ink`, `--muted` and `--line` carry the page; `--mark` is the only accent. `--danger`, `--warning` and `--success` are reserved for severity and status and are never decoration.
-- **Highlighter:** `--mark` sits behind a key phrase, the current tab, step or contents entry, a search match and a primary button on hover. It always carries `--mark-ink` text. Do not add a second accent.
-- **Ink plates:** dark sections, the call to action, the footer, code and finding panels use `--night`. Inside one, `--accent-fg`, `--fg-muted`, `--rule` and the button tokens switch over, so components need no dark variant of their own.
+- **Tokens:** every colour, font and measure is a custom property at the top of `styles.css`. `:root` holds the dark theme and `:root[data-theme="light"]` the light one. `--paper`, `--paper-deep`, `--ink`, `--muted` and `--line` carry the page, so `--paper` is the page ground and is near-black by default; `--mark` is the only accent. `--danger`, `--warning` and `--success` are reserved for severity and status and are never decoration. Use a token for every colour, or the rule will be wrong in one theme.
+- **Highlighter:** `--mark` sits behind a key phrase, the current tab, step or contents entry, a search match, an open question and a hovered row or button. It always carries `--mark-ink` text. Do not add a second accent.
+- **Ink plates:** the call to action, the footer, code and finding panels look the same in both themes. Inside one, the surface tokens keep their light values and `--accent-fg`, `--fg-muted`, `--rule` and the button tokens switch over. On the dark page a plate also takes a hairline or a slightly raised ground, so its edge stays visible.
+- **Sheets:** a picture of a printed page, such as the sample report page, stays paper in both themes.
 - **Shapes:** corners are square, and there are no shadows, glows or decorative gradients. Groups of cards share one ruled grid instead of floating separately.
 - **Type:** Newsreader at weight 400 for `h1`, `h2` and research titles; the sans for `h3`, `h4`, text and controls; the mono, in capitals with letter spacing, for labels and metadata.
 - **Research covers:** archive thumbnails and article covers are shown in greyscale by CSS. The files keep their colour for social previews, and screenshots inside an article keep their colour.
-- **Brand files:** after changing `favicon.svg`, run `python3 scripts/build-brand-icons.py`. The social cards come from `og-generate.html`: open it through the local preview (add `?variant=` and a name from `og-generate.js` for a guide's card) and capture `#og-card` at 1200x630.
+- **Social cards:** they come from `og-generate.html`. Open it through the local preview (add `?variant=` and a name from `og-generate.js` for a guide's card) and capture `#og-card` at 1200x630.
 
-`tests/test_page_delivery.py` checks text contrast for the paper, ink plate, highlighter and status pairs.
+`tests/test_page_delivery.py` checks text contrast for the page, ink plate, highlighter and status pairs in both themes.
 
 ## Shared interaction design
 
@@ -215,4 +227,4 @@ Use HTTPS and appropriate response headers in production. The preview demonstrat
 
 GitHub Pages alone cannot configure the full response-header policy. Use a suitable host or reverse proxy for a response-header CSP, `frame-ancestors 'none'`, and `X-Frame-Options: DENY` on HTML. Allow same-origin framing for `sample-vapt-report.pdf`, which the report viewer embeds. Add HSTS only after HTTPS is stable, plus `X-Content-Type-Options: nosniff`, a restrictive `Permissions-Policy`, and an appropriate `Referrer-Policy`.
 
-Recovery material and pre-existing worktrees remain outside the public artifact. The migrated sample PDF uses the reviewed committed version.
+Recovery material and pre-existing worktrees remain outside the public artifact. The sample PDF is built outside this repository and committed after review.

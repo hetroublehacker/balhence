@@ -385,9 +385,9 @@
 .sb-form-error {
   margin: 24px 30px 0;
   padding: 13px 15px;
-  color: #54170f;
-  background: #ffe9e5;
-  border-left: 4px solid #b33a2d;
+  color: var(--error-ink);
+  background: var(--error-soft);
+  border-left: 4px solid var(--error-line);
   font-size: .88rem;
   font-weight: 600;
 }
@@ -549,7 +549,7 @@
   width: 10px;
   height: 10px;
   content: "";
-  background: var(--ink);
+  background: var(--mark-ink);
   clip-path: polygon(7% 43%, 35% 70%, 86% 12%, 97% 23%, 36% 93%, 0 55%);
 }
 
@@ -605,12 +605,12 @@
 }
 
 .sb-select-field select[aria-invalid="true"] {
-  border-color: #b33a2d;
+  border-color: var(--error-line);
   box-shadow: 0 0 0 3px rgba(179, 58, 45, 0.12);
 }
 
 .sb-choice input[aria-invalid="true"] + .sb-choice-content {
-  border-color: #b33a2d;
+  border-color: var(--error-line);
   box-shadow: 0 0 0 3px rgba(179, 58, 45, 0.1);
 }
 
@@ -728,13 +728,13 @@
   width: 10px;
   height: 10px;
   content: "";
-  background: var(--ink);
+  background: var(--mark-ink);
   clip-path: polygon(7% 43%, 35% 70%, 86% 12%, 97% 23%, 36% 93%, 0 55%);
 }
 
 .sb-field-error {
   margin: 9px 0 0 !important;
-  color: #a12d22 !important;
+  color: var(--error-ink) !important;
   font-size: .84rem !important;
   font-weight: 600;
 }
@@ -1522,6 +1522,12 @@ html.motion-reduced .sb-map-evidence {
     display: none !important;
   }
 
+  /* A finished brief prints without the page sections around it. */
+  body[data-page="scope"]:has(.sb-print-document) #project-routing,
+  body[data-page="scope"]:has(.sb-print-document) .launch-section {
+    display: none !important;
+  }
+
   body[data-page="scope"] .sb-builder-section {
     padding: 0;
     background: #ffffff;
@@ -1556,6 +1562,13 @@ html.motion-reduced .sb-map-evidence {
     border-top: 3px solid #9b9b9b;
     border-bottom: 1px solid #c5c5c5;
     print-color-adjust: exact;
+  }
+
+  body[data-page="scope"] .sb-print-logo {
+    display: block;
+    width: auto;
+    height: 9mm;
+    margin: 0 0 8mm;
   }
 
   body[data-page="scope"] .sb-print-brand {

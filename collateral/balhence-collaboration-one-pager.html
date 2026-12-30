@@ -7,76 +7,80 @@
   <meta name="description" content="A one-page introduction guide for consultants and agencies whose clients need security testing.">
   <title>Balhence | Consultant and agency introductions</title>
   <style>
+    /* Same logo, fonts and colours as the website. Print to PDF from Chromium with
+       background graphics on; the sheet is one US Letter page. */
     @font-face {
-      font-family: "Bricolage Grotesque";
-      src: url("../vendor/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-      font-style: normal;
+      font-family: "Newsreader";
+      src: url("../vendor/fonts/newsreader-core.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "BH Sans";
+      src: url("../vendor/fonts/bh-sans-core.woff2") format("woff2");
       font-weight: 400 700;
     }
     @font-face {
-      font-family: "Newsreader";
-      src: url("../vendor/fonts/newsreader-italic-latin.woff2") format("woff2");
-      font-style: italic;
-      font-weight: 400 600;
+      font-family: "BH Mono";
+      src: url("../vendor/fonts/bh-mono-500-core.woff2") format("woff2");
+      font-weight: 500;
     }
     :root {
       color-scheme: light;
-      --night: #0c0c12;
-      --night-soft: #17131f;
-      --paper: #faf9f7;
-      --ink: #1b1b24;
-      --muted: #5c5964;
-      --line: #e5e1e8;
-      --accent: #9b8cff;
-      --mint: #5eead4;
+      --night: #0b0b0c;
+      --paper: #ffffff;
+      --tint: #f4f4f1;
+      --ink: #0b0b0c;
+      --ink-soft: #2b2b2e;
+      --muted: #5c5c60;
+      --muted-dark: #b4b4b8;
+      --line: #d8d8d3;
+      --mark: #f6ef3a;
+      --mono: "BH Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --display: "Newsreader", Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { background: #dcd9e2; }
-    body { margin: 0; color: var(--ink); font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+    html { background: #dcdcd8; }
+    body { margin: 0; color: var(--ink); font-family: "BH Sans", Arial, sans-serif; }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .sheet { width: 8.5in; height: 11in; margin: 24px auto; overflow: hidden; background: var(--paper); box-shadow: 0 24px 80px rgba(15, 11, 25, .19); }
-    .hero { position: relative; height: 312px; padding: 34px 49px 37px; overflow: hidden; color: #f4f3fb; background: var(--night); }
-    .hero::before { position: absolute; width: 415px; height: 415px; top: -188px; right: -149px; border: 1px solid rgba(155, 140, 255, .28); border-radius: 50%; box-shadow: 0 0 0 48px rgba(155, 140, 255, .045), 0 0 0 100px rgba(155, 140, 255, .035); content: ""; }
-    .hero::after { position: absolute; right: 64px; bottom: -58px; width: 255px; height: 255px; border: 1px solid rgba(94, 234, 212, .17); border-radius: 50%; content: ""; }
-    .hero > * { position: relative; z-index: 1; }
+    .sheet { width: 8.5in; height: 11in; margin: 24px auto; overflow: hidden; background: var(--paper); box-shadow: 0 24px 80px rgba(0, 0, 0, .19); }
+    .hero { height: 312px; padding: 34px 49px 0; color: #ffffff; background: var(--night); }
     .masthead { display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 700; letter-spacing: -.045em; }
-    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; color: var(--night); background: var(--accent); border-radius: 8px; font-size: 14px; font-weight: 700; letter-spacing: -.09em; }
-    .document-type, .eyebrow, .section-label, .item-number, .channel, .footnote { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .document-type { color: #aeb1c0; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 28px 0 13px; color: var(--mint); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .eyebrow::before { display: block; width: 24px; height: 2px; background: var(--accent); content: ""; }
-    h1 { max-width: 700px; margin: 0; font-size: 43px; font-weight: 550; letter-spacing: -.055em; line-height: 1.06; }
-    h1 em { display: block; color: #c4baff; font-family: "Newsreader", Georgia, serif; font-size: 1.05em; font-weight: 400; letter-spacing: -.035em; }
-    .hero-lead { max-width: 680px; margin: 16px 0 0; color: #c7cbd7; font-size: 14.6px; line-height: 1.5; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 18.8px; font-weight: 600; letter-spacing: -.012em; }
+    .brand-mark { display: block; width: 31px; height: 31px; overflow: hidden; color: transparent; background: var(--night) url("../logo.svg") center / cover no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); font-size: 0; }
+    .document-type, .eyebrow, .section-label, .item-number, .channel, .format-number { font-family: var(--mono); font-weight: 500; text-transform: uppercase; }
+    .document-type { color: var(--muted-dark); font-size: 10px; letter-spacing: .1em; }
+    .eyebrow { margin: 28px 0 9px; color: var(--muted-dark); font-size: 10.5px; letter-spacing: .1em; }
+    h1 { margin: 0; font-family: var(--display); font-size: 46px; font-weight: 400; letter-spacing: -.03em; line-height: 1.04; }
+    h1 em { display: block; width: fit-content; margin: 2px 0 0 -3px; padding: 1px 6px 2px 3px; color: var(--ink); background: var(--mark); font-style: normal; }
+    .hero-lead { max-width: 676px; margin: 17px 0 0; color: #d3d3cf; font-size: 14px; line-height: 1.5; }
     .content { padding: 28px 49px 0; }
     .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; }
-    .section-label { margin: 0 0 16px; color: #5946a8; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h2 { margin: 0 0 14px; font-size: 23px; font-weight: 600; letter-spacing: -.045em; line-height: 1.17; }
-    .signal-list, .promise-list { margin: 0; padding: 0; list-style: none; }
-    .signal-list li, .promise-list li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.2px; line-height: 1.43; }
-    .item-number { padding-top: 2px; color: #7562c2; font-size: 10px; font-weight: 700; }
-    .promise-list .item-number { color: #167a6a; }
-    .collaboration { margin-top: 20px; padding-top: 21px; border-top: 1px solid #d9d5de; }
-    .collaboration-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 17px; }
-    .collaboration-head .section-label { margin-bottom: 8px; }
+    .section-label { margin: 0 0 12px; color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+    h2 { margin: 0 0 14px; font-family: var(--display); font-size: 25px; font-weight: 400; letter-spacing: -.02em; line-height: 1.12; }
+    .signal-list, .promise-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+    .signal-list li, .promise-list li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 13.2px; line-height: 1.43; }
+    .item-number { padding-top: 2px; color: var(--muted); font-size: 10px; }
+    .collaboration { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ink); }
+    .collaboration-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 15px; }
+    .collaboration-head .section-label { margin-bottom: 7px; }
     .collaboration-head h2 { margin-bottom: 0; }
-    .collaboration-head p { max-width: 300px; margin: 0 0 2px; color: var(--muted); font-size: 11.5px; line-height: 1.42; text-align: right; }
-    .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .format { min-height: 116px; padding: 16px 16px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-    .format b { display: block; margin-bottom: 9px; color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
-    .format p { margin: 0; color: var(--muted); font-size: 11.8px; line-height: 1.42; }
-    .format-number { display: block; margin-bottom: 13px; color: #7457e8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
-    .closing { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; margin: 18px 49px 0; padding: 18px 22px; color: #f4f3fb; background: var(--night-soft); border-radius: 14px; }
-    .closing h2 { margin: 0 0 6px; color: #f4f3fb; font-size: 22px; }
-    .closing p { margin: 0; color: #bec2d0; font-size: 11.7px; line-height: 1.45; }
+    .collaboration-head > p { max-width: 290px; margin: 0 0 3px; color: var(--muted); font-size: 11.5px; line-height: 1.42; text-align: right; text-wrap: balance; }
+    .formats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-top-color: var(--ink); }
+    .format { min-height: 116px; padding: 15px 16px 14px; }
+    .format + .format { border-left: 1px solid var(--line); }
+    .format b { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+    .format p { margin: 0; color: var(--muted); font-size: 11.8px; line-height: 1.45; }
+    .format-number { display: block; margin-bottom: 12px; color: var(--muted); font-size: 9.5px; letter-spacing: .08em; }
+    .closing { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; margin: 20px 49px 0; padding: 18px 22px 19px; color: #ffffff; background: var(--night); }
+    .closing h2 { margin: 0 0 6px; font-size: 24px; }
+    .closing p { margin: 0; color: var(--muted-dark); font-size: 11.7px; line-height: 1.45; }
     .contact-block { text-align: right; }
-    .channel { display: block; margin-bottom: 8px; color: var(--mint); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .contact-block a { display: block; color: #f4f3fb; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .contact-block .domain { margin-top: 6px; color: #bcb1ff; font-size: 11px; font-weight: 600; }
-    .footer { display: flex; justify-content: space-between; gap: 30px; margin: 10px 49px 0; padding-top: 8px; border-top: 1px solid #ddd9e1; }
-    .footer p { max-width: 410px; margin: 0; color: #686471; font-size: 10px; line-height: 1.35; }
-    .footer a { color: #51409c; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .channel { display: block; margin-bottom: 8px; color: var(--mark); font-size: 9.5px; letter-spacing: .1em; }
+    .contact-block a { display: block; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .contact-block .domain { margin-top: 6px; color: var(--muted-dark); font-size: 11.5px; font-weight: 400; }
+    .footer { display: flex; justify-content: space-between; gap: 30px; margin: 12px 49px 0; }
+    .footer p { max-width: 410px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .footer a { font-size: 10.5px; font-weight: 600; white-space: nowrap; }
     @page { size: letter; margin: 0; }
     @media print {
       html { background: #fff; }
@@ -133,7 +137,7 @@
 
     <section class="closing" aria-labelledby="closing-title">
       <div><h2 id="closing-title">Let's discuss an introduction.</h2><p>Tell us the clients you advise and the testing requests you see. No client name is needed to start.</p></div>
-      <div class="contact-block"><span class="channel">Contact Balhence</span><a href="mailto:contact@balhence.com?subject=Client%20introduction">contact@balhence.com</a><a class="domain" href="https://balhence.com/services">balhence.com/services.html</a></div>
+      <div class="contact-block"><span class="channel">Contact Balhence</span><a href="mailto:contact@balhence.com?subject=Client%20introduction">contact@balhence.com</a><a class="domain" href="https://balhence.com/services">balhence.com/services</a></div>
     </section>
     <footer class="footer"><p>Testing starts only after a written agreement, defined scope and authorization. Your role in the introduction is agreed in advance.</p><a href="https://balhence.com/report-viewer">View the fictional sample report &rarr;</a></footer>
   </main>

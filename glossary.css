@@ -2,7 +2,7 @@
    in glossary.js is an enhancement and the page reads fully without it. */
 .glossary-page .page-hero .article-byline {
   margin: 26px 0 0;
-  color: #3d3d3d;
+  color: var(--ink-soft);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
@@ -76,7 +76,7 @@
   min-height: 40px;
   padding: 0 16px;
   color: var(--ink);
-  background: #e8e8e8;
+  background: var(--paper-deep);
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
@@ -85,7 +85,7 @@
 }
 
 .glossary-clear:hover {
-  background: #d8d8d8;
+  background: var(--line);
 }
 
 .glossary-status {
@@ -166,7 +166,7 @@
 
 .glossary-term dd p {
   margin: 0;
-  color: #484848;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.68;
 }
@@ -180,15 +180,15 @@
 
 .glossary-related span {
   margin-right: 6px;
-  color: #676767;
+  color: var(--muted);
   font: 500 0.64rem / 1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .glossary-related a {
-  color: #494949;
-  text-decoration-color: #c0c0c0;
+  color: var(--ink-soft);
+  text-decoration-color: var(--line);
   text-underline-offset: 0.22em;
 }
 
@@ -200,7 +200,7 @@
 .glossary-term:target {
   margin-inline: -18px;
   padding-inline: 18px;
-  background: #f2f2f2;
+  background: var(--paper-deep);
   border-radius: var(--radius);
   border-bottom-color: transparent;
   box-shadow: inset 3px 0 0 var(--accent-fg);

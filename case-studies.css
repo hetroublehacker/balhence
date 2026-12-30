@@ -179,7 +179,7 @@
   cursor: pointer;
 }
 
-.case-reset:hover { background: var(--mark); text-decoration-color: transparent; }
+.case-reset:hover { background: var(--mark); text-decoration-color: transparent; color: var(--mark-ink); }
 
 .case-filter-list {
   display: flex;

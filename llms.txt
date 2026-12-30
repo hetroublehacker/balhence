@@ -82,6 +82,6 @@ Contact: contact@balhence.com or https://balhence.com/contact
 - [About Balhence](https://balhence.com/about): Balhence is a researcher-led offensive security company built around human-validated testing, public research and evidence product teams can use.
 - [Request a security scoping call](https://balhence.com/book-a-call): Request a 30 or 60 minute security scoping call with Balhence. Share your preferred times, time zone and testing goal; we confirm the slot by email.
 - [Scope a penetration test](https://balhence.com/contact): Scope a penetration test or scheduled validation plan for web, API, SaaS, AI, cloud or compliance needs. Engagements are delivered remotely.
-- [Penetration testing and security research](https://balhence.com/): Human-led penetration testing for web apps, APIs, SaaS and AI. Published prices from $1,500, findings your engineers can reproduce and a bounded re-test.
+- [Penetration testing for the age of AI-driven attacks](https://balhence.com/): Human-led penetration testing for web apps, APIs, SaaS and AI. Published prices from $1,500, findings your engineers can reproduce and a bounded re-test.
 - [Privacy notice](https://balhence.com/privacy): How Balhence handles website enquiries, locally stored scope drafts, session handoffs, optional analytics, retention, and privacy requests.
 - [How Balhence handles testing and client data](https://balhence.com/trust): How Balhence handles authorization, testing safety, client data, AI use, evidence, finding review, re-tests and responsible disclosure.

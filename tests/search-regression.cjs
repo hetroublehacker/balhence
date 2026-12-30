@@ -94,8 +94,8 @@ async function main() {
     assert.equal(await trigger.evaluate(node => node.tagName), "BUTTON");
     assert.equal(await trigger.getAttribute("aria-label"), "Search the site");
     assert.equal(await trigger.getAttribute("aria-haspopup"), "dialog");
-    assert.equal(await page.locator(".nav-menu > .btn-primary").evaluate(node => node.previousElementSibling.matches("[data-search-open]")), true,
-      "Search sits between the links and the call button");
+    assert.deepEqual(await page.locator(".nav-menu").evaluate(menu => ["ul", "[data-search-open]", "[data-theme-switch]", ".btn-primary"].map(part => [...menu.children].findIndex(node => node.matches(part)))), [0, 1, 2, 3],
+      "The links come first, then search, the theme switch and the call button");
     assert.equal(requested.includes("/search.js"), false);
     assert.equal(requested.includes("/search-index.json"), false);
     assert.equal(await page.locator(DIALOG).count(), 0);

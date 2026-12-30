@@ -125,16 +125,23 @@
   --font-reading: var(--font-display);
   --font-body: var(--font-sans);
 
-  /* Paper, ink and one highlighter. Status colours live with their components. */
-  --paper: #ffffff;
-  --paper-deep: #f4f4f1;
-  --white: #ffffff;
-  --ink: #0b0b0c;
-  --text: var(--ink);
-  --ink-soft: #2b2b2e;
-  --muted: #5c5c60;
-  --line: #d8d8d3;
-  --line-strong: #0b0b0c;
+  /* Dark is the default: an ink ground, paper-coloured type and one highlighter.
+     Status colours live with their components. */
+  color-scheme: dark;
+  --paper: #0b0b0c;
+  --paper-deep: #151517;
+  --card: #0b0b0c;
+  --ink: #f4f4f2;
+  --ink-soft: #d3d3cf;
+  --muted: #a9a9ad;
+  --line: rgba(255, 255, 255, 0.18);
+  --field: #131315;
+  --field-line: rgba(255, 255, 255, 0.32);
+  --error-ink: #ff9d91;
+  --error-soft: #2a1512;
+  --error-line: #d0675c;
+  --warn-ink: #f0c66e;
+  --warn-line: #8a7025;
   --line-dark: rgba(255, 255, 255, 0.18);
   --night: #0b0b0c;
   --night-2: #161618;
@@ -143,12 +150,6 @@
   --danger: #ff7d6e;
   --warning: #ffc56e;
   --success: #42d8bd;
-
-  /* These follow the surface: ink on paper, highlighter on an ink plate. */
-  --accent-fg: var(--ink);
-  --fg-muted: var(--muted);
-  --rule: var(--line);
-  --rule-strong: var(--ink);
 
   --radius-sm: 0px;
   --radius: 0px;
@@ -159,9 +160,47 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Ink plates. Components read these tokens, so the same button or label works
-   on paper and on a plate without a rule for each place it appears. */
+/* Components read these tokens, so the same button or label works on any
+   surface without a rule for each place it appears. */
 :root {
+  --accent-fg: var(--mark);
+  --fg-muted: #a9a9ad;
+  --rule: var(--line-dark);
+  --rule-strong: #ffffff;
+  --btn-bg: var(--mark);
+  --btn-fg: var(--mark-ink);
+  --btn-line: var(--mark);
+  --btn-hover-bg: #ffffff;
+  --btn-hover-fg: var(--mark-ink);
+  --btn-hover-line: #ffffff;
+  --btn2-fg: #ffffff;
+  --btn2-line: rgba(255, 255, 255, 0.46);
+  --btn2-hover-bg: #ffffff;
+  --btn2-hover-fg: var(--mark-ink);
+}
+
+/* Light: the paper version. The switch in the header sets data-theme and
+   theme.js applies a stored choice before the first paint. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-deep: #f4f4f1;
+  --card: #ffffff;
+  --ink: #0b0b0c;
+  --ink-soft: #2b2b2e;
+  --muted: #5c5c60;
+  --line: #d8d8d3;
+  --field: #fcfcfc;
+  --field-line: #d5d5d5;
+  --error-ink: #a12d22;
+  --error-soft: #ffe9e5;
+  --error-line: #b33a2d;
+  --warn-ink: #76590a;
+  --warn-line: #e2cb74;
+  --accent-fg: var(--ink);
+  --fg-muted: var(--muted);
+  --rule: var(--line);
+  --rule-strong: var(--ink);
   --btn-bg: var(--ink);
   --btn-fg: var(--paper);
   --btn-line: var(--ink);
@@ -174,6 +213,7 @@
   --btn2-hover-fg: var(--paper);
 }
 
+/* Ink plates on a paper page. */
 .section-dark,
 .site-footer,
 .cta-panel,
@@ -197,12 +237,132 @@
   --btn-fg: var(--mark-ink);
   --btn-line: var(--mark);
   --btn-hover-bg: #ffffff;
-  --btn-hover-fg: var(--ink);
+  --btn-hover-fg: var(--mark-ink);
   --btn-hover-line: #ffffff;
   --btn2-fg: #ffffff;
   --btn2-line: rgba(255, 255, 255, 0.46);
   --btn2-hover-bg: #ffffff;
-  --btn2-hover-fg: var(--ink);
+  --btn2-hover-fg: var(--mark-ink);
+}
+
+/* A plate looks the same in both themes: inside it the surface tokens keep
+   their paper values, whatever the page around it uses. */
+.section-dark,
+.site-footer,
+.cta-panel,
+.article-cta,
+.transparency-panel,
+.consent-banner,
+.service-card.primary,
+.package-card.featured,
+.insight-card-featured,
+.specialist-price-card.is-custom,
+.availability-note,
+.ai-guardrail,
+.finding-window,
+.proof-strip,
+.plate,
+.evidence-block,
+.offer-shell,
+.article-engagement,
+.research-article-body pre,
+.code-sample pre,
+.pricing-badge,
+.code-copy,
+.home-archive-proof,
+.finding-preview,
+.audit-feature,
+.home-closing,
+.case-card-media,
+.decision-card,
+.code-heading,
+.request-code,
+.sb-safety-note,
+.sb-noscript,
+.sb-summary {
+  --paper: #ffffff;
+  --paper-deep: #f4f4f1;
+  --card: #ffffff;
+  --ink: #0b0b0c;
+  --ink-soft: #2b2b2e;
+  --muted: #5c5c60;
+  --line: #d8d8d3;
+  --field: #fcfcfc;
+  --field-line: #d5d5d5;
+  --error-ink: #a12d22;
+  --error-soft: #ffe9e5;
+  --error-line: #b33a2d;
+  --warn-ink: #76590a;
+  --warn-line: #e2cb74;
+}
+
+/* A sheet is a picture of a printed page, so it stays paper in both themes. */
+.report-page {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-deep: #f4f4f1;
+  --card: #ffffff;
+  --ink: #0b0b0c;
+  --ink-soft: #2b2b2e;
+  --muted: #5c5c60;
+  --line: #d8d8d3;
+  --field: #fcfcfc;
+  --field-line: #d5d5d5;
+  --error-ink: #a12d22;
+  --error-soft: #ffe9e5;
+  --error-line: #b33a2d;
+  --warn-ink: #76590a;
+  --warn-line: #e2cb74;
+  --accent-fg: var(--ink);
+  --fg-muted: var(--muted);
+  --rule: var(--line);
+  --rule-strong: var(--ink);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-line: var(--ink);
+  --btn-hover-bg: var(--mark);
+  --btn-hover-fg: var(--mark-ink);
+  --btn-hover-line: var(--ink);
+  --btn2-fg: var(--ink);
+  --btn2-line: var(--ink);
+  --btn2-hover-bg: var(--ink);
+  --btn2-hover-fg: var(--paper);
+}
+
+/* Paper is for printing. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  --paper: #ffffff;
+    --paper-deep: #f4f4f1;
+    --card: #ffffff;
+    --ink: #0b0b0c;
+    --ink-soft: #2b2b2e;
+    --muted: #5c5c60;
+    --line: #d8d8d3;
+    --field: #fcfcfc;
+    --field-line: #d5d5d5;
+    --error-ink: #a12d22;
+    --error-soft: #ffe9e5;
+    --error-line: #b33a2d;
+    --warn-ink: #76590a;
+    --warn-line: #e2cb74;
+  --accent-fg: var(--ink);
+    --fg-muted: var(--muted);
+    --rule: var(--line);
+    --rule-strong: var(--ink);
+    --btn-bg: var(--ink);
+    --btn-fg: var(--paper);
+    --btn-line: var(--ink);
+    --btn-hover-bg: var(--mark);
+    --btn-hover-fg: var(--mark-ink);
+    --btn-hover-line: var(--ink);
+    --btn2-fg: var(--ink);
+    --btn2-line: var(--ink);
+    --btn2-hover-bg: var(--ink);
+    --btn2-hover-fg: var(--paper);
+  }
 }
 
 *,
@@ -659,8 +819,9 @@ p {
   flex: 0 0 28px;
   overflow: hidden;
   color: transparent;
-  background: var(--ink) url("/logo.svg?v=20261230a") center / cover no-repeat;
+  background: var(--night) url("/logo.svg?v=20261230a") center / cover no-repeat;
   font-size: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
 .nav-menu {
@@ -1620,6 +1781,7 @@ p {
 .faq-item[open] summary::after {
   background: var(--mark);
   content: "-";
+  color: var(--mark-ink);
 }
 
 .faq-item p {
@@ -1740,10 +1902,6 @@ p {
   color: #c9c9c6;
 }
 
-.site-footer .brand-mark {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
-}
-
 @media (max-width: 1180px) {
   .footer-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1801,7 +1959,7 @@ p {
   min-height: 510px;
   flex-direction: column;
   padding: 32px;
-  background: var(--white);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -2378,7 +2536,7 @@ p {
 
 .article-content p,
 .article-content li {
-  color: #26262a;
+  color: var(--ink-soft);
   font-family: var(--font-reading);
   font-size: 1.25rem;
   line-height: 1.62;
@@ -2426,7 +2584,7 @@ p {
 .article-checklist {
   margin: 32px 0;
   padding: 26px;
-  background: #fcfcfc;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -2465,7 +2623,7 @@ p {
   padding: clamp(24px, 4vw, 36px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:#fcfcfc;
+  background: var(--card);
 }
 
 .article-share .eyebrow {
@@ -2522,7 +2680,7 @@ p {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--card);
   box-shadow: none;
 }
 
@@ -2555,8 +2713,8 @@ p {
 .article-share-option:hover,
 .article-share-option:focus-visible {
   color: var(--ink);
-  background: #f5f5f5;
-  border-color: #919191;
+  background: var(--paper-deep);
+  border-color: var(--muted);
 }
 
 .article-share-badge {
@@ -2762,7 +2920,7 @@ p {
   gap: 14px;
   align-items: stretch;
   padding: 22px;
-  background: #f7f7f7;
+  background: var(--paper-deep);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
@@ -2776,7 +2934,7 @@ p {
 .research-story-figure .story-step {
   min-width: 0;
   padding: 18px;
-  background: #ffffff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -2963,7 +3121,7 @@ p {
   flex-direction: column;
   padding: 28px;
   color: var(--ink);
-  background: var(--white);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   text-decoration: none;
@@ -2971,7 +3129,7 @@ p {
 }
 
 .research-archive-card:hover {
-  border-color: #ababab;
+  border-color: var(--muted);
   box-shadow: none;
   transform: none;
 }
@@ -3063,7 +3221,7 @@ p {
 
 .lead-form-shell {
   padding: clamp(28px, 5vw, 52px);
-  background: var(--white);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: none;
@@ -3073,8 +3231,8 @@ p {
   margin: 0 0 24px;
   padding: 14px 16px;
   color: var(--muted);
-  background: #f3f3f3;
-  border: 1px solid #d5d5d5;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   font-size: 0.82rem;
   line-height: 1.55;
@@ -3087,9 +3245,9 @@ p {
 .call-boundary-note {
   margin: 0 0 30px;
   padding: 18px 20px;
-  background: #f7f7f7;
-  border: 1px solid #d6d6d6;
-  border-left: 4px solid #909090;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
   border-radius: var(--radius-sm);
 }
 
@@ -3135,8 +3293,8 @@ p {
   min-height: 52px;
   padding: 12px 14px;
   color: var(--ink);
-  background: #fcfcfc;
-  border: 1px solid #d5d5d5;
+  background: var(--field);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-sm);
   outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
@@ -3150,8 +3308,8 @@ p {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  background: var(--white);
-  border-color: #828282;
+  background: var(--card);
+  border-color: var(--muted);
   box-shadow: 0 0 0 4px rgba(212, 212, 212, 0.16);
 }
 
@@ -3212,21 +3370,21 @@ p {
 }
 
 .form-status.is-success {
-  color: #353535;
-  background: #f0f0f0;
-  border: 1px solid #cecece;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
 }
 
 .form-status.is-error {
-  color: #66241f;
-  background: #efefef;
-  border: 1px solid #f0b1aa;
+  color: var(--error-ink);
+  background: var(--error-soft);
+  border: 1px solid var(--error-line);
 }
 
 /* Legal / utility */
 .legal-page {
   padding: calc(var(--header-height) + 70px) 0 100px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .legal-page h1 {
@@ -3248,7 +3406,7 @@ p {
 
 .legal-page p,
 .legal-page li {
-  color: #4c4c4c;
+  color: var(--ink-soft);
 }
 
 .not-found {
@@ -3256,7 +3414,7 @@ p {
   min-height: 100svh;
   place-items: center;
   padding: calc(var(--header-height) + 50px) 20px 60px;
-  color: #0d0d0d;
+  color: var(--ink);
   text-align: center;
   background: var(--paper);
 }
@@ -3271,13 +3429,13 @@ p {
 
 .not-found h1 {
   margin-bottom: 18px;
-  color: #0d0d0d;
+  color: var(--ink);
 }
 
 .not-found p {
   max-width: 520px;
   margin: 0 auto 28px;
-  color: #3d3d3d;
+  color: var(--ink-soft);
 }
 
 .not-found-links {
@@ -3295,13 +3453,13 @@ p {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #272727;
+  color: var(--ink-soft);
   font-size: 0.88rem;
   text-underline-offset: 0.25em;
 }
 
 .not-found-links a:hover {
-  color: #0d0d0d;
+  color: var(--ink);
 }
 
 .viewer-shell {
@@ -4132,27 +4290,27 @@ p {
 }
 
 .availability-status.is-live {
-  color: #585858;
-  background: #f3f3f3;
-  border-color: #cecece;
+  color: var(--muted);
+  background: var(--paper-deep);
+  border-color: var(--line);
 }
 
 .availability-status.is-scoped {
-  color: #76590a;
-  background: #f7f7f7;
-  border-color: #e2cb74;
+  color: var(--warn-ink);
+  background: var(--paper-deep);
+  border-color: var(--warn-line);
 }
 
 .availability-status.is-pilot {
-  color: #4e4e4e;
-  background: #eeeeee;
-  border-color: #c1c1c1;
+  color: var(--muted);
+  background: var(--paper-deep);
+  border-color: var(--line);
 }
 
 .availability-status.is-planned {
-  color: #696969;
-  background: #f2f2f2;
-  border-color: #d0d0d0;
+  color: var(--muted);
+  background: var(--paper-deep);
+  border-color: var(--line);
 }
 
 .validation-loop {
@@ -4283,7 +4441,7 @@ p {
   .nav-links { gap: 18px; }
 }
 @media (max-width: 960px) {
-  .nav-solutions > summary { font-size: 1.4rem; padding: 9px 0; }
+  .nav-solutions > summary { font-size: 1.1rem; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .solutions-links { position: static; width: 100%; max-height: none; padding: 8px 16px; margin-block: 8px; box-shadow: none; }
   .nav-links .solutions-links a { font-size: 1rem; padding: 9px 0; }
   .launch-page .page-hero h1 { overflow-wrap: break-word; }
@@ -4296,7 +4454,7 @@ p {
 
 .pricing-hero .article-byline {
   margin-top: 18px;
-  color: #3d3d3d;
+  color: var(--ink-soft);
   font-size: .69rem;
 }
 
@@ -4366,7 +4524,7 @@ p {
 .pricing-card .plain-list li {
   position: relative;
   padding-left: 20px;
-  color: var(--text);
+  color: var(--ink);
   font-size: .9rem;
   line-height: 1.5;
 }
@@ -4463,7 +4621,7 @@ p {
 
 .specialist-price-card a {
   margin-top: auto;
-  color: var(--accent-fg);
+  color: var(--ink);
   font-size: .86rem;
   font-weight: 600;
 }
@@ -4640,6 +4798,96 @@ p {
   padding-inline: 2px;
 }
 
+/* Theme switch. app.js adds it beside the search control: an icon in the header
+   bar, a labelled row in the phone menu. */
+.theme-switch {
+  display: inline-flex;
+  width: 40px;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: -18px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.theme-switch:hover,
+.theme-switch:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.theme-glyph {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  overflow: hidden;
+  border: 1.7px solid currentColor;
+  border-radius: 50%;
+}
+
+.theme-glyph::before {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: currentColor;
+  content: "";
+}
+
+.theme-switch-label,
+.theme-switch-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .theme-switch {
+    width: 100%;
+    min-height: 54px;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding: 0 18px;
+    color: var(--ink);
+    border-color: var(--ink);
+    font-size: 0.86rem;
+  }
+
+  .theme-switch-label,
+  .theme-switch-state {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .theme-switch-state {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .nav-menu > .nav-search + .theme-switch,
+  .nav-menu > .theme-switch + .btn {
+    margin-top: -10px;
+  }
+}
+
 @media (max-width: 1239px) and (min-width: 961px) {
   .nav-search {
     width: 40px;
@@ -4752,7 +5000,7 @@ p {
   padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: #b9b9b4 transparent;
+  scrollbar-color: var(--muted) transparent;
   scrollbar-width: thin;
 }
 
@@ -5282,4 +5530,55 @@ pre code {
 /* Imported articles sometimes wrap a whole heading in bold. Headings keep one weight. */
 .article-content :is(h2, h3, h4) :is(strong, b) {
   font-weight: inherit;
+}
+
+/* On paper an ink plate stands out by itself. On the dark page it needs an edge:
+   cards take a hairline, code sits on a slightly raised ground, and a full-width
+   band is raised unless a tinted band already touches it. */
+@media screen {
+  :root:not([data-theme="light"]) :is(.cta-panel, .article-cta, .insight-card-featured, .decision-card, .finding-window, .finding-preview, .sb-safety-note) {
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  :root:not([data-theme="light"]) :is(.sb-summary, .package-card.featured, .specialist-price-card.is-custom) {
+    border-color: var(--line-dark);
+  }
+
+  :root:not([data-theme="light"]) :is(.package-card.featured, .service-card.primary) {
+    background: var(--night-2);
+  }
+
+  :root:not([data-theme="light"]) :is(.research-article-body pre, .code-sample pre) {
+    background: var(--night-2);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  :root:not([data-theme="light"]) :is(.section-dark, .home-archive-proof) {
+    background: var(--night-2);
+  }
+
+  :root:not([data-theme="light"]) .section-tint + .section-dark {
+    background: var(--night);
+  }
+
+  :root:not([data-theme="light"]) .section-dark:has(+ .section-tint) {
+    background: var(--night);
+  }
+
+  :root:not([data-theme="light"]) .site-footer {
+    box-shadow: inset 0 1px 0 var(--line-dark);
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 961px) {
+  .theme-switch {
+    margin-left: -10px;
+  }
+}
+
+/* The footer draws the line here on the dark page. */
+@media screen {
+  :root:not([data-theme="light"]) main > .launch-section:last-child {
+    border-bottom-color: transparent;
+  }
 }

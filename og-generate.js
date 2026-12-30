@@ -44,6 +44,13 @@
       accent: "penetration testing company.",
       subtitle: "People. Method. Safety. Evidence. Follow-up. Price.",
     }),
+    checkbox: Object.freeze({
+      tag: "Compliance checkbox pentest",
+      eyebrow: "Buyer guide / compliance",
+      headline: "The compliance checkbox pentest:",
+      accent: "what it misses.",
+      subtitle: "Scope. Evidence. Warning signs. Questions to ask. Follow-up.",
+    }),
     mcp: Object.freeze({
       tag: "MCP server security testing",
       eyebrow: "AI security / practical checklist",

@@ -9,7 +9,9 @@
   <meta name="description" content="How Balhence handles website enquiries, locally stored scope drafts, session handoffs, optional analytics, retention, and privacy requests.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://balhence.com/privacy">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Balhence">
   <meta property="og:title" content="Website Enquiry &amp; Analytics Privacy Notice | Balhence">
@@ -35,7 +37,7 @@
       "name": "Website Enquiry & Analytics Privacy Notice",
       "url": "https://balhence.com/privacy",
       "description": "How Balhence handles website enquiries, locally stored scope drafts, session handoffs, optional analytics, retention, and privacy requests.",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://balhence.com/#website" },
       "breadcrumb": {
@@ -49,9 +51,9 @@
   </script>
   <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261230a">
+  <link rel="stylesheet" href="/styles.css?v=20261230b">
   <link rel="stylesheet" href="/motion.css?v=20261230a">
-  <link rel="stylesheet" href="/flow.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
 </head>
 <body data-page="privacy" data-analytics="off">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -60,7 +62,7 @@
     <section class="page-hero privacy-hero" aria-labelledby="privacy-title"><div class="container-narrow">
       <span class="eyebrow">Website privacy</span>
       <h1 id="privacy-title">Privacy notice</h1>
-      <p class="legal-updated">Last updated: 29 December 2026</p>
+      <p class="legal-updated">Last updated: 30 December 2026</p>
       <p>This page explains what happens to information you share on this website, including enquiries and optional analytics. Information shared during a penetration test is covered by a separate, signed client agreement.</p>
     </div></section>
     <section class="legal-page legal-body"><article class="container-narrow">
@@ -71,6 +73,9 @@
       <h2>Scope planner storage</h2>
       <p>The scope planner runs in your browser. It saves draft answers on your device under <code>balhence_scope_builder_v1</code> so you can come back to them. Using it does not send your answers to Balhence. If you continue to the contact page, your generated brief passes through session storage under <code>balhence_scope_brief_v1</code> and expires after two hours. It is sent only if you submit the contact form.</p>
       <p>To remove saved answers, use the planner's reset control or clear this site's browser storage. Storage belongs to the browser profile, not a user account. Avoid sensitive planning on a shared device, and never enter credentials, tokens, customer records, or confidential architecture.</p>
+
+      <h2>Theme choice</h2>
+      <p>This site is dark by default. If you switch to the light theme, your browser saves that choice on your device under <code>balhence_theme</code> so the next page keeps it. Switching back to dark removes it. The choice is not sent to Balhence.</p>
 
       <h2>How the information is used</h2>
       <p>We use enquiry details to reply, check whether the project fits, prepare for scoping, and write a proposal if you request one. We also keep a record of the conversation and use information to protect the form from abuse. We don't sell it or use it to build advertising profiles.</p>
@@ -90,7 +95,6 @@
       <p>Some historical research articles include a Giphy animation or a YouTube video through Embedly. Each one starts as a placeholder stored on this site. No request goes to Embedly, Giphy or YouTube until you select the placeholder, for example &quot;Load the YouTube video.&quot; After that choice, those providers may receive network, browser, device, and cookie information under their own privacy terms.</p>
 
       <h2>Analytics choice</h2>
-      <p>The animated backgrounds follow your device's reduced-motion preference. They stop when their area is offscreen or the page is hidden. The site does not save an animation preference.</p>
       <p>Google Analytics is configured on eligible informational pages to understand page visits and clicks on links such as pentest enquiries and sample reports. An enquiry-link click is not proof that a form was submitted. Analytics is not loaded on the scope planner, contact form, call-request form, or this privacy page. On eligible pages, its script is not loaded unless you choose &quot;Accept&quot; in the analytics notice. Your choice is stored in your browser as <code>balhence_analytics_consent</code>. Choosing &quot;Decline&quot; prevents the analytics script from loading.</p>
       <p>Use Analytics preferences below or in the footer to change your choice at any time. Declining stops further analytics collection and removes this site's analytics cookies without deleting your planner answers. If analytics is accepted, Google processes usage information under its own terms and privacy controls.</p>
       <p><button class="btn btn-secondary btn-small" type="button" data-analytics-preferences>Analytics preferences</button></p>
@@ -112,7 +116,7 @@
     </article></section>
   </main>
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
-  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261229a"></script><script src="/motion.js?v=20261230a"></script>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230b"></script><script src="/motion.js?v=20261230a"></script>
   <script src="/flow.js?v=20261001b"></script>
 </body>
 </html>

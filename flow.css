@@ -144,7 +144,7 @@
 .table-scroll-hint[hidden] { display: none; }
 .article-content .table-scroll-hint { font-family: var(--font-mono); font-size: .72rem; margin: 22px 0 10px; }
 .table-scroll-hint:not([hidden]) + .scope-table-wrap { margin-top: 0; }
-.scope-table-wrap.has-table-overflow { scrollbar-width: thin; scrollbar-color: #7c7c80 #ecece8; }
+.scope-table-wrap.has-table-overflow { scrollbar-width: thin; scrollbar-color: var(--muted) var(--paper-deep); }
 .scope-table-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* Controls and focused content must never wait for entrance effects. */

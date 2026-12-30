@@ -3,7 +3,7 @@
 
   const config = window.BALHENCE_CONFIG || {};
   // Cache key for the on-demand search script and its generated index.
-  const SEARCH_ASSET_VERSION = "20261229a";
+  const SEARCH_ASSET_VERSION = "20261230b";
   let analyticsEnabled = false;
   let closeNavigation = () => {};
 
@@ -37,6 +37,7 @@
     initSolutionsNavigation();
     initNavigation();
     initSiteSearch();
+    initThemeSwitch();
     initSearchTargets();
     initHeader();
     initReveals();
@@ -268,6 +269,59 @@
       const active = document.activeElement;
       open(active instanceof HTMLElement && active !== document.body ? active : null);
     });
+  }
+
+  // Dark is the default theme. theme.js applies a stored light choice before
+  // the first paint; this adds the switch, keeps the choice on this device and
+  // follows a change made in another open tab. Only the light choice is stored.
+  function initThemeSwitch() {
+    const menu = document.querySelector("[data-menu]");
+    if (!menu) return;
+    const storageKey = "balhence_theme";
+    const root = document.documentElement;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "theme-switch";
+    button.dataset.themeSwitch = "";
+    const glyph = document.createElement("i");
+    glyph.className = "theme-glyph";
+    glyph.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.className = "theme-switch-label";
+    label.textContent = "Light theme";
+    const state = document.createElement("span");
+    state.className = "theme-switch-state";
+    state.setAttribute("aria-hidden", "true");
+    button.append(glyph, label, state);
+
+    const apply = (light) => {
+      if (light) root.setAttribute("data-theme", "light");
+      else root.removeAttribute("data-theme");
+      button.setAttribute("aria-pressed", String(light));
+      state.textContent = light ? "On" : "Off";
+      const scheme = document.querySelector('meta[name="color-scheme"]');
+      if (scheme) scheme.setAttribute("content", light ? "light" : "dark");
+      const color = document.querySelector('meta[name="theme-color"]');
+      if (color) color.setAttribute("content", light ? "#ffffff" : "#0b0b0c");
+    };
+    const stored = () => {
+      try { return localStorage.getItem(storageKey) === "light"; } catch (error) { return false; }
+    };
+
+    apply(root.getAttribute("data-theme") === "light");
+    button.addEventListener("click", () => {
+      const light = root.getAttribute("data-theme") !== "light";
+      apply(light);
+      try {
+        if (light) localStorage.setItem(storageKey, "light");
+        else localStorage.removeItem(storageKey);
+      } catch (error) { /* The choice still holds for this page. */ }
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === storageKey || event.key === null) apply(stored());
+    });
+    menu.insertBefore(button, menu.querySelector(":scope > .btn"));
   }
 
   // Complete a search for a frequently asked question: open the matching

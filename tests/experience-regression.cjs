@@ -100,13 +100,13 @@ async function runningAnimations(page) {
     assert.equal(await page.locator("main > section").count(), 10);
     const fonts = await page.evaluate(() => ({
       body: getComputedStyle(document.body).fontFamily,
-      accent: getComputedStyle(document.querySelector(".hero-display")).fontFamily,
-      label: getComputedStyle(document.querySelector("h1")).fontFamily,
+      headline: getComputedStyle(document.querySelector("h1")).fontFamily,
+      label: getComputedStyle(document.querySelector(".home-kicker")).fontFamily,
       loaded: [...document.fonts].filter(font => font.status === "loaded").map(font => font.family.replace(/["']/g, "")),
     }));
     assert.match(fonts.body, /BH Sans/);
-    assert.match(fonts.accent, /Newsreader/);
-    assert.match(fonts.label, /BH Mono/, "The h1 is the small label above the display line");
+    assert.match(fonts.headline, /Newsreader/);
+    assert.match(fonts.label, /BH Mono/);
     for (const family of ["BH Sans", "BH Mono", "Newsreader"]) assert.ok(fonts.loaded.includes(family), `${family} should load`);
     pass("The homepage loads its local text, label and headline fonts");
 
@@ -191,7 +191,7 @@ async function runningAnimations(page) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Homepage overflows at ${width}px`);
       assert.equal(await page.locator("h1").isVisible(), true);
       // Each display line sits in a clipping box for its entrance and never wraps, so a line wider than the box loses letters without any sideways scroll.
-      assert.equal(await page.locator(".hero-display .hero-line").count(), 2);
+      assert.equal(await page.locator("h1.hero-display .hero-line").count(), 3);
       const cutLines = await page.locator(".hero-display .hero-line").evaluateAll(lines => lines.filter(line => {
         const box = line.getBoundingClientRect(), text = line.firstElementChild.getBoundingClientRect();
         return text.right > box.right + 0.5 || text.left < box.left - 0.5;

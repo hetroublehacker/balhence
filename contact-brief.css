@@ -18,9 +18,9 @@
 .scope-brief-handoff {
   margin-bottom: 28px;
   padding: clamp(20px, 4vw, 30px);
-  border: 1px solid rgba(112, 112, 112, 0.24);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:#f9f9f9;
+  background: var(--paper-deep);
   box-shadow: none;
 }
 
@@ -31,7 +31,7 @@
 .scope-brief-kicker {
   display: block;
   margin-bottom: 9px;
-  color: #616161;
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
@@ -61,18 +61,18 @@
   min-height: 36px;
   padding: 8px 12px;
   align-items: center;
-  border: 1px solid rgba(112, 112, 112, 0.2);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: #616161;
-  background: rgba(255, 255, 255, 0.74);
+  color: var(--muted);
+  background: var(--card);
   font-size: 0.78rem;
   font-weight: 600;
 }
 
 .scope-brief-review {
-  border: 1px solid rgba(112, 112, 112, 0.17);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: var(--card);
 }
 
 .scope-brief-review summary {
@@ -88,9 +88,9 @@
   margin: 0;
   padding: 18px;
   overflow: auto;
-  border-top: 1px solid rgba(112, 112, 112, 0.14);
-  color: #292929;
-  background: #fafafa;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  background: var(--card);
   font: 0.76rem/1.68 var(--font-mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -109,23 +109,23 @@
 
 .scope-brief-actions .btn-quiet {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.78);
-  border-color: #ababab;
+  background: var(--card);
+  border-color: var(--muted);
 }
 
 .scope-brief-actions .btn-quiet:hover {
-  color: #f7f7f7;
-  background: var(--night);
+  color: var(--paper);
+  background: var(--ink);
   border-color: var(--night);
 }
 
 .scope-transfer-notice {
   margin: 0 0 22px;
   padding: 14px 16px;
-  border: 1px solid #d5a944;
+  border: 1px solid var(--warn-line);
   border-radius: var(--radius);
-  color: #614810;
-  background: #f8f8f8;
+  color: var(--warn-ink);
+  background: var(--paper-deep);
   font-size: 0.88rem;
 }
 
