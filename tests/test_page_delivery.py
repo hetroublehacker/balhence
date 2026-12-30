@@ -15,9 +15,12 @@ import re
 import unittest
 from urllib.parse import urlsplit
 
-from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, SOURCE_ROOT
+from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, REDIRECTS, SOURCE_ROOT
 
-HTML_PAGES = tuple(relative for relative in PUBLIC_FILES if relative.endswith(".html"))
+# Retired addresses load nothing and only forward, so the delivery rules do not apply to them.
+HTML_PAGES = tuple(
+    relative for relative in PUBLIC_FILES if relative.endswith(".html") and relative not in REDIRECTS
+)
 STYLESHEETS = tuple(relative for relative in PUBLIC_FILES if relative.endswith(".css"))
 PRICE = re.compile(r"\$\d{1,3}(?:,\d{3})+|\$\d{3,}")
 
@@ -157,6 +160,18 @@ class PageDeliveryTests(unittest.TestCase):
             with self.subTest(page=relative):
                 self.assertTrue(set(map(local_file, preloads)) <= set(files), "A preloaded font is never used")
 
+    def test_retired_text_ring_animation_is_neither_loaded_nor_published(self):
+        # The 30 December 2026 redesign dropped the animated text ring from every page.
+        for relative in ("type-field.css", "type-field.js", "vendor/threeui/LICENSE.txt"):
+            with self.subTest(file=relative):
+                self.assertNotIn(relative, PUBLIC_FILE_SET)
+        for relative in HTML_PAGES:
+            with self.subTest(page=relative):
+                self.assertNotIn("type-field", read(relative))
+        for relative in STYLESHEETS:
+            with self.subTest(stylesheet=relative):
+                self.assertNotIn("type-field", read(relative))
+
     def test_webp_copies_exist_at_the_width_they_advertise(self):
         checked = set()
         for relative, page in self.pages.items():
@@ -247,12 +262,23 @@ class PageDeliveryTests(unittest.TestCase):
             for surface in ("white", "paper", "paper-deep"):
                 with self.subTest(text=text, surface=surface):
                     self.assertGreaterEqual(contrast(tokens[text], tokens[surface]), 4.5)
-        # The sample report sets its own small text on a dark panel.
+        # Ink plates carry paper-coloured text and the highlighter; the highlighter carries ink.
+        for text, surface in (("paper", "night"), ("mark", "night"), ("mark-ink", "mark")):
+            with self.subTest(text=text, surface=surface):
+                self.assertGreaterEqual(contrast(tokens[text], tokens[surface]), 4.5)
+        # The sample report sets its own small text on ink panels and on status tags.
         report = read("report-explorer.css")
-        for selector_color in ("#b9adff", "#aab6cc"):
-            with self.subTest(report_color=selector_color):
-                self.assertIn(f"color: {selector_color};", report)
-                self.assertGreaterEqual(contrast(selector_color, tokens["night"]), 4.5)
+        for report_color in ("#b6b6ba", "#d8d8d4", "#ecece8", "#f4f4f2"):
+            with self.subTest(report_color=report_color):
+                self.assertIn(f"color: {report_color};", report)
+                self.assertGreaterEqual(contrast(report_color, tokens["night"]), 4.5)
+        for tag_color, surface in (
+            ("#06281c", "success"), ("#2b130d", "danger"), ("#2b130d", "warning"), ("#2b1c05", "warning"),
+        ):
+            with self.subTest(tag_color=tag_color, surface=surface):
+                self.assertIn(f"color: {tag_color};", report)
+                self.assertIn(f"background: var(--{surface});", report)
+                self.assertGreaterEqual(contrast(tag_color, tokens[surface]), 4.5)
 
 
 if __name__ == "__main__":

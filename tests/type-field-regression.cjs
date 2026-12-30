@@ -78,6 +78,12 @@ async function expectMoving(page) {
 }
 
 async function main() {
+  // The typography field was retired from every page in the 30 December 2026 redesign.
+  // Its source and bundle stay in the repository, so these checks apply only while a page loads it.
+  if (!/<script\b[^>]*src="\/type-field\.js/.test(readFileSync(path.join(ROOT, "index.html"), "utf8"))) {
+    console.log("No page loads the typography field (retired 30 December 2026); nothing to check.");
+    return;
+  }
   const port = await availablePort();
   const origin = `http://127.0.0.1:${port}`;
   const server = spawn(process.platform === "win32" ? "python" : "python3", ["serve.py", "--port", String(port)], { cwd: ROOT, stdio: "ignore" });

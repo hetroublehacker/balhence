@@ -1,6 +1,6 @@
 # Balhence
 
-A minimal, animated website for AI-native cybersecurity, research, and security engineering. Static HTML, CSS, and JavaScript; no application framework or runtime package installation.
+A minimal, editorial website for AI-native cybersecurity, research, and security engineering. Static HTML, CSS, and JavaScript; no application framework or runtime package installation.
 
 ## Preview
 
@@ -14,12 +14,12 @@ This directory is the main website. The existing nested `website/`, `website-too
 
 ## Experience
 
-- Ten-section homepage: introduction, four priced engagements, the private submission archive, application services, the operating model, a sample finding excerpt, compliance evidence, three field notes, six buyer questions, and a direct enquiry. Prices, timelines and re-test terms on it repeat `pricing.html`; change them there first. The homepage meta description, the cost answers on service pages and several guides repeat prices too, and `tests/test_page_delivery.py` names any page that drifts. An illustrative security map connects applications, cloud, AI, data, identity, and code through an access-and-trust review. Animated route traces and pointer highlighting add motion without live scanning or invented results. The dark hero, logo, lavender buttons, and footer use the shared site styling.
-- Self-hosted Bricolage Grotesque throughout the shared site, paired with Newsreader for article prose and editorial accents. Code and HTTP remain monospace. Font licenses ship with the assets; the separate CTF keeps its terminal styling.
+- Ten-section homepage: introduction, four priced engagements, the private submission archive, application services, the operating model, a sample finding excerpt, compliance evidence, three field notes, six buyer questions, and a direct enquiry. Prices, timelines and re-test terms on it repeat `pricing.html`; change them there first. The homepage meta description, the cost answers on service pages and several guides repeat prices too, and `tests/test_page_delivery.py` names any page that drifts. The page's `h1` is the small label above the hero ("Penetration testing and security research"), which names the practice for search engines and screen readers; the two-line display claim under it is a paragraph (`.hero-display`), and each of its lines must fit on one row at every width. Beside it, a research record lists five published articles with their year and class. It repeats the archive cards on `/blogs`, and `tests/test_case_studies.py` fails if a title, a year or the total drifts. The header, mark, buttons and footer use the shared site styling.
+- Self-hosted type in three roles: Newsreader for headlines and article prose, IBM Plex Sans for text and controls, and IBM Plex Mono for labels, data and code. The stylesheet calls the two Plex families BH Sans and BH Mono (see `vendor/fonts/README.md`). Font licenses ship with the assets; the separate CTF keeps its terminal styling in the same palette.
 - Conversational service copy and a growing article library. Research stories preserve their observation limits and redactions; guides focus on practical decisions.
 - Twelve security capability areas, with cross-disciplinary and specialist enquiries routed to a tailored scope review. AI-native positioning retains human ownership, agreed data use, and explicit project boundaries.
 - A dedicated Bug Bounty Archive at `/blogs` with first-person anonymized field notes, ten reviewed historical articles, distinct editorial covers, and local search/topic filters. Existing preparation and procurement guides remain at `/blog`.
-- Animation stops while the map is offscreen or the tab is hidden, draws at a maximum of 30fps, and caps pixel density. Reduced-motion, slow-device, save-data, and static fallback paths keep the experience optional. No information depends on motion or pointer input.
+- Motion is limited to a reading-progress line and a short entrance as content scrolls into view. Reduced-motion, slow-device and save-data preferences turn it off. No information depends on motion or pointer input.
 - Security project routing plus a six-step web/API scope planner with local draft resume, PDF export, and a reviewed handoff to the contact form. The estimator does not price or estimate specialist work.
 - Interactive synthetic report with executive, technical, remediation, and re-test views.
 - Accessible mobile navigation, editable analytics preferences, and enquiry timeout/retry handling.
@@ -28,16 +28,17 @@ This directory is the main website. The existing nested `website/`, `website-too
 - An Atom feed of guides and research at `/feed.xml`, and a plain-text guide to the public pages at `/llms.txt`.
 - Copy buttons on article code samples, and a 404 page with search and popular destinations.
 - One shared footer on every page except the standalone 404 and CTF pages.
-- Seven US launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing, PTaaS, and remote services for US companies. An ISO 27001 page completes the compliance set. A keyboard-accessible Solutions disclosure, contextual links, service-specific intake, and reciprocal US/India language links connect the pages.
+- Six launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing and PTaaS. An ISO 27001 page completes the compliance set. A keyboard-accessible Solutions disclosure, contextual links and service-specific intake connect the pages.
+- The site names no country as its market. The two country landing pages were retired on 30 December 2026 and their addresses forward to `/services` (see "Retiring a page"). Every page uses `lang="en"`, and no page declares a country edition or a one-country service area. Prices stay in USD.
 - Search-focused service pages for web, API, SaaS, mobile, cloud, network and AI/LLM testing and secure code review, with direct proposal requests, contextual research links, and a lower-friction enquiry form. The broader AI-native capability map remains available.
 
-The homepage uses Canvas 2D, CSS and the Web Animations API, without an animation library. Font files are served locally; third-party runtime resources load only after eligible analytics consent, an explicit discussion opt-in, a form submission, or a reader's choice to load a historical media embed. Supporting pages retain the existing progressive motion layer.
+The homepage uses CSS and the Web Animations API, without a canvas or an animation library. Font files are served locally; third-party runtime resources load only after eligible analytics consent, an explicit discussion opt-in, a form submission, or a reader's choice to load a historical media embed. Supporting pages retain the existing progressive motion layer.
 
 ## Main files
 
 | Files | Purpose |
 | --- | --- |
-| `index.html`, `home.css`, `home.js` | Homepage and animation |
+| `index.html`, `home.css`, `home.js` | Homepage and its entrance motion |
 | `styles.css`, `app.js`, `config.js` | Shared design, navigation, forms, preferences |
 | `scope-builder.*`, `scope-pdf.js` | Local planning and PDF export |
 | `report-viewer.html`, `report-explorer.*` | Sample report explorer |
@@ -48,17 +49,18 @@ The homepage uses Canvas 2D, CSS and the Web Animations API, without an animatio
 | `blogs.html`, `case-studies.*`, field-note articles in `insights/` | First-person redacted stories, progressive filtering, and defensive lessons |
 | `glossary.html`, `glossary.css`, `glossary.js` | Glossary page and its local filter |
 | `search.js`, `search-index.json` | Site search dialog (loaded on demand by `app.js`) and its generated index |
-| `scripts/build_site_data.py` | Generates `search-index.json`, `feed.xml` and `llms.txt` from the published pages |
+| `scripts/build_site_data.py` | Generates `search-index.json`, `feed.xml` and `llms.txt` from the published pages, and the forwarding page for each retired address |
 | `scripts/responsive_images.py` | Makes the WebP copies of article images and covers (needs Pillow) |
 | `scripts/build_fonts.py` | Makes the small `*-core.woff2` font files (needs fontTools and Brotli) |
 | `embed.css` | Placeholder shown inside an article embed until a reader loads it |
 | `build_public.py`, `serve.py`, `verify_site.py` | Publication boundary and validation |
 | `favicon.svg`, `logo.svg`, `scripts/build-brand-icons.py` | Vector brand mark and PNG/ICO icon generation |
+| `og-generate.html`, `og-generate.js` | Source page for the 1200x630 social cards (not published) |
 | `../website-tools/toolkit.py` | Local PDF and editable client-kit generation |
 
 The search favicon is the stable `/favicon.png` URL: a 96px opaque square with
 the B/slash mark inside the circular crop area. The website displays the matching
-circular `logo.svg`; Organization schema uses the 512px `logo.png`. PNG app icons
+square `logo.svg`; Organization schema uses the 512px `logo.png`. PNG app icons
 and the browser ICO share the same vector mark. Regenerate them with
 `python3 scripts/build-brand-icons.py` (requires Pillow and CairoSVG). Keep the
 favicon URL stable when updating its artwork so search crawlers can refresh it.
@@ -90,7 +92,7 @@ python3 verify_site.py --root _site --artifact --preview
 python3 serve.py --directory _site --port 8000
 ```
 
-`search-index.json`, `feed.xml` and `llms.txt` are generated from the published HTML and committed. Run `python3 scripts/build_site_data.py` after changing a title, description, heading, FAQ, glossary term or the set of published pages; `--check` reports stale files without writing, and the unit tests fail until they are regenerated. When `search.js` or the index format changes, bump `SEARCH_ASSET_VERSION` in `app.js`.
+`search-index.json`, `feed.xml`, `llms.txt` and the forwarding pages for retired addresses are generated and committed. Run `python3 scripts/build_site_data.py` after changing a title, description, heading, FAQ, glossary term, the set of published pages or the list of retired addresses; `--check` reports stale files without writing, and the unit tests fail until they are regenerated. When `search.js` or the index format changes, bump `SEARCH_ASSET_VERSION` in `app.js`.
 
 The footer is identical on every page that has one, including the research importer's template in `scripts/import_medium_archive.py`. Change all copies together; `tests/test_site_data.py` fails if they drift.
 
@@ -111,15 +113,14 @@ node tests/capability-regression.cjs
 node tests/blog-regression.cjs
 node tests/engagement-booking-regression.cjs
 node tests/seo-conversion-regression.cjs
-node tests/us-launch-regression.cjs
+node tests/launch-regression.cjs
 node tests/flow-regression.cjs
-node tests/type-field-regression.cjs
 node tests/search-regression.cjs
 ```
 
 They exercise local previews and block external traffic. GitHub Actions validates static pages, JavaScript syntax, build safeguards, and the release artifact before deployment; pull requests validate without deployment. GitHub's machine has no extra Python packages, so it skips the six archive tests that need `requirements-maintainer.txt`. Run the suite locally with those packages installed before pushing.
 
-The Python suite also checks search metadata uniqueness, ordinary-link reachability, commercial page schema and enquiry routes, sitemap/article date consistency, visible FAQ/schema parity, contextual incoming links, and reciprocal US/India alternates. The search-intent map, Search Console setup, real inbox checks and lead measurement are in `SEO-GROWTH.md`, a local working file that Git ignores. No rankings or enquiry volume are guaranteed.
+The Python suite also checks search metadata uniqueness, ordinary-link reachability, commercial page schema and enquiry routes, sitemap/article date consistency, visible FAQ/schema parity, contextual incoming links, one language tag with no country targeting, and the retired addresses. The search-intent map, Search Console setup, real inbox checks and lead measurement are in `SEO-GROWTH.md`, a local working file that Git ignores. No rankings or enquiry volume are guaranteed.
 
 ### Refreshing the first-party research archive
 
@@ -146,11 +147,37 @@ These rules keep pages light. `tests/test_page_delivery.py` checks each one.
 
 - **Images:** articles and archive cards offer WebP copies through `<picture>`. The original JPEG and PNG files stay unchanged for social cards and the import manifest. After adding or replacing an image, run `python3 scripts/responsive_images.py`, add the new files to `PUBLIC_FILES`, and use `--check` to confirm the copies fit. The importer writes the markup for the ten historical articles; field notes and archive cards carry it by hand.
 - **Covers on the first screen:** the ten archive articles open with their cover visible, so it loads with high priority. Everything further down the page stays lazy.
-- **Fonts:** pages preload an ASCII-only core font, and the full Latin files load only when a page shows another character. Declare `@font-face` only in `styles.css`. A second declaration replaces the character ranges and downloads both files.
+- **Fonts:** pages preload the ASCII-only core files for the headline and text faces, and the full Latin files load only when a page shows another character. Declare `@font-face` only in `styles.css`. A second declaration replaces the character ranges and downloads both files. `python3 scripts/build_fonts.py` rebuilds the core files and gives the same bytes each time.
 - **Embeds:** Giphy and YouTube media in the archive starts as a local placeholder. Embedly is contacted only after a reader selects it. The privacy notice describes this, so change both together.
 - **PDF export:** the scope planner loads its PDF library when someone asks for a PDF. The library's address and integrity hash sit on the `scope-pdf.js` tag in `scope-builder.html`.
 
+### Retiring a page
+
+GitHub Pages cannot send a server redirect, so a retired address keeps a small page that forwards at once.
+
+1. Remove every link to the page, its sitemap entry and any schema that names it.
+2. Add `"old-page.html": "new-page.html"` to `REDIRECTS` in `build_public.py`. Keep the old file in `PUBLIC_FILES`.
+3. Run `python3 scripts/build_site_data.py`. It replaces the old file with a `noindex` page that carries an instant refresh and a canonical link to the new address, and loads nothing else.
+
+`verify_site.py` then fails on any link to the retired address, on a forwarding page that does not match its entry, and on a refresh anywhere else.
+
+## Visual identity - 30 December 2026
+
+The site reads as an evidence file: white paper, black ink, hairline rules and one highlighter.
+
+- **Tokens:** every colour, font and measure is a custom property at the top of `styles.css`. `--paper`, `--paper-deep`, `--ink`, `--muted` and `--line` carry the page; `--mark` is the only accent. `--danger`, `--warning` and `--success` are reserved for severity and status and are never decoration.
+- **Highlighter:** `--mark` sits behind a key phrase, the current tab, step or contents entry, a search match and a primary button on hover. It always carries `--mark-ink` text. Do not add a second accent.
+- **Ink plates:** dark sections, the call to action, the footer, code and finding panels use `--night`. Inside one, `--accent-fg`, `--fg-muted`, `--rule` and the button tokens switch over, so components need no dark variant of their own.
+- **Shapes:** corners are square, and there are no shadows, glows or decorative gradients. Groups of cards share one ruled grid instead of floating separately.
+- **Type:** Newsreader at weight 400 for `h1`, `h2` and research titles; the sans for `h3`, `h4`, text and controls; the mono, in capitals with letter spacing, for labels and metadata.
+- **Research covers:** archive thumbnails and article covers are shown in greyscale by CSS. The files keep their colour for social previews, and screenshots inside an article keep their colour.
+- **Brand files:** after changing `favicon.svg`, run `python3 scripts/build-brand-icons.py`. The social cards come from `og-generate.html`: open it through the local preview (add `?variant=` and a name from `og-generate.js` for a guide's card) and capture `#og-card` at 1200x630.
+
+`tests/test_page_delivery.py` checks text contrast for the paper, ink plate, highlighter and status pairs.
+
 ## Shared interaction design
+
+The notes below record earlier releases. The 30 December 2026 identity replaced the homepage illustration and the styling they describe. The section tracking in `flow.js` and the arrow feedback on buttons remain from that adaptation.
 
 The 30 September UI update adapts ThreeUI Community patterns to the site's static HTML. The public artifact includes the MIT notice at `vendor/threeui-community-LICENSE.txt`; source provenance and the pinned revision are recorded in `vendor/README.md`.
 
@@ -165,6 +192,8 @@ Native links, navigation, tables and forms work without JavaScript. `tests/flow-
 30 September release verification: 45 Python checks and 70 browser checks passed. All 36 public pages were reviewed at 390px and 1440px, including visible headings, section targets and table containment. That build contained 84 files; source and artifact validation both checked 2,325 URL references. No test sent an enquiry.
 
 ### Typography background - 1 October 2026
+
+**Retired on 30 December 2026.** No page loads `type-field.css` or `type-field.js`, and neither file is published; `tests/test_page_delivery.py` fails if a page loads them again. The source, bundle, build script, CI step and `tests/type-field-regression.cjs` are still in the repository, and that suite reports that there is nothing to check. The rest of this section describes the animation as it was.
 
 All public pages load `type-field.css` and `type-field.js`. The native canvas adapter in `src/animation/mount.ts` uses the verified local [ThreeUI Typography Vortex](https://threeui.com/text-animation/typography-vortex) renderer. The rotating phrase names Balhence, penetration testing, web and API security, SaaS, cloud, identity, and AI/LLM security. Viewports up to 600px use the static CSS treatment to avoid decorative canvas work and layout instability on mobile. Source hashes and MIT provenance are recorded in `vendor/threeui/SOURCE.txt` and checked during every animation build.
 

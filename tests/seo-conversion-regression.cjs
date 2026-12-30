@@ -16,7 +16,6 @@ const CONSENT = "balhence_analytics_consent";
 const BUYER_ROUTES = [
   ["/soc-2-penetration-testing", "soc2-pentest", "soc2"],
   ["/ai-llm-penetration-testing", "ai-pentest", "ai"],
-  ["/penetration-testing-services-usa", "usa-pentest", "web-api"],
   ["/compliance-penetration-testing", "compliance-pentest", "compliance"],
   ["/pci-dss-penetration-testing", "pci-pentest", "pci"],
   ["/hipaa-penetration-testing", "hipaa-pentest", "hipaa"],
@@ -31,7 +30,6 @@ const BUYER_ROUTES = [
   ["/pricing", "pricing"],
 
   ["/", "home-hero"],
-  ["/penetration-testing-india", "india-pentest"],
   ["/web-application-penetration-testing", "web-pentest"],
   ["/api-penetration-testing", "api-pentest"],
   ["/saas-penetration-testing", "saas-pentest"],
@@ -39,7 +37,6 @@ const BUYER_ROUTES = [
 const SOURCES = [
   "soc2-pentest",
   "ai-pentest",
-  "usa-pentest",
   "compliance-pentest",
   "pci-pentest",
   "hipaa-pentest",
@@ -57,7 +54,7 @@ const SOURCES = [
   "ptaas-vs-annual-penetration-test",
 
   "home-nav", "home-hero", "home-faq", "home-closing", "pricing",
-  "web-pentest", "api-pentest", "saas-pentest", "india-pentest", "services",
+  "web-pentest", "api-pentest", "saas-pentest", "services",
   "pentest-guides", "field-notes", "scope-planner", "sample-report",
   "draft-write-authorization", "session-authority-boundary",
   "private-response-cache-boundary", "server-owned-validation-rules",

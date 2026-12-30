@@ -16,18 +16,19 @@ import struct
 from urllib.parse import parse_qs, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, SOURCE_ROOT, public_path
+from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, REDIRECTS, SOURCE_ROOT, public_path
 from verify_site import Document, ORIGIN, canonical_url, local_target, strict_json
 
 
-COMMERCIAL_PAGES = (
-    "penetration-testing-india.html",
+# The first three service pages predate the contextual-link rule that the later ones must meet.
+ORIGINAL_SERVICE_PAGES = (
     "web-application-penetration-testing.html",
     "api-penetration-testing.html",
     "saas-penetration-testing.html",
+)
+COMMERCIAL_PAGES = ORIGINAL_SERVICE_PAGES + (
     "soc-2-penetration-testing.html",
     "ai-llm-penetration-testing.html",
-    "penetration-testing-services-usa.html",
     "compliance-penetration-testing.html",
     "pci-dss-penetration-testing.html",
     "hipaa-penetration-testing.html",
@@ -242,7 +243,9 @@ class SearchAndConversionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.documents = {
             relative: SearchDocument((SOURCE_ROOT / relative).read_text(encoding="utf-8"))
-            for relative in PUBLIC_FILES if relative.endswith(".html")
+            for relative in PUBLIC_FILES
+            # Retired addresses only forward; they have their own test below.
+            if relative.endswith(".html") and relative not in REDIRECTS
         }
         cls.sitemap_entries = ET.parse(SOURCE_ROOT / "sitemap.xml").findall(
             f"{SITEMAP_NAMESPACE}url"
@@ -355,7 +358,7 @@ class SearchAndConversionTests(unittest.TestCase):
                 ), "Commercial page needs a readable sample-report link in its content")
 
     def test_launch_pages_have_contextual_incoming_links_and_scope_routes(self):
-        for relative in COMMERCIAL_PAGES[4:]:
+        for relative in COMMERCIAL_PAGES[len(ORIGINAL_SERVICE_PAGES):]:
             with self.subTest(page=relative):
                 incoming = {
                     source for source, document in self.documents.items()
@@ -517,19 +520,53 @@ class SearchAndConversionTests(unittest.TestCase):
                 ]
                 self.assertEqual(described, rendered)
 
-    def test_country_alternates_are_reciprocal_and_self_canonical(self):
-        expected = {
-            "en-US": f"{ORIGIN}/penetration-testing-services-usa",
-            "en-IN": f"{ORIGIN}/penetration-testing-india",
-        }
-        for relative, document in self.documents.items():
-            alternates = LaunchMarkup((SOURCE_ROOT / relative).read_text(encoding="utf-8")).alternates
-            if relative not in ("penetration-testing-services-usa.html", "penetration-testing-india.html"):
-                self.assertEqual(alternates, {}, relative)
-                continue
+    def test_pages_use_one_language_tag_and_target_no_single_country(self):
+        # The country landing pages were retired on 30 December 2026. No page claims a
+        # country edition, a regional language variant or a one-country service area.
+        for relative in self.documents:
+            source = (SOURCE_ROOT / relative).read_text(encoding="utf-8")
             with self.subTest(page=relative):
-                self.assertEqual(alternates, expected)
-                self.assertEqual(document.canonicals, [canonical_url(relative)])
+                self.assertEqual(LaunchMarkup(source).alternates, {})
+                self.assertRegex(source, r'<html lang="en"[ >]')
+                self.assertNotRegex(source, r'"inLanguage":\s*"en-')
+                self.assertNotRegex(source, r'"@type":\s*"Country"')
+
+    def test_retired_addresses_forward_and_nothing_points_to_them(self):
+        self.assertEqual(
+            REDIRECTS,
+            {
+                "penetration-testing-india.html": "services.html",
+                "penetration-testing-services-usa.html": "services.html",
+            },
+        )
+        derived = {
+            name: (SOURCE_ROOT / name).read_text(encoding="utf-8")
+            for name in ("search-index.json", "feed.xml", "llms.txt", "sitemap.xml")
+        }
+        for retired, target in REDIRECTS.items():
+            with self.subTest(page=retired):
+                self.assertIn(retired, PUBLIC_FILE_SET, "The old address must keep answering")
+                source = (SOURCE_ROOT / retired).read_text(encoding="utf-8")
+                document = SearchDocument(source)
+                self.assertFalse(document.indexable)
+                self.assertEqual(document.refreshes, [f"0; url={public_path(target)}"])
+                self.assertEqual(document.canonicals, [canonical_url(target)])
+                self.assertEqual(
+                    [linked_path(retired, anchor) for anchor in document.anchors], [target],
+                    "The page offers one ordinary link for browsers that block the refresh",
+                )
+                # It forwards without waiting for a stylesheet, script, font or image.
+                for loaded in ("<script", "<img", 'rel="stylesheet"', 'rel="preload"'):
+                    self.assertNotIn(loaded, source)
+                self.assertTrue(self.documents[target].indexable)
+                self.assertNotIn(canonical_url(retired), self.sitemap)
+                for name, content in derived.items():
+                    self.assertNotIn(public_path(retired), content, name)
+                for relative, page in self.documents.items():
+                    self.assertNotIn(
+                        retired, {linked_path(relative, anchor) for anchor in page.anchors},
+                        f"{relative} links to a retired address",
+                    )
 
     def test_homepage_has_direct_pentest_intake_and_broad_service_routes(self):
         anchors = [anchor for anchor in self.documents["index.html"].anchors if anchor.in_main]
@@ -567,8 +604,6 @@ class SearchAndConversionTests(unittest.TestCase):
                 "secure-code-review.html",
                 "iso-27001-penetration-testing.html",
                 "penetration-testing-as-a-service.html",
-                "penetration-testing-india.html",
-                "penetration-testing-services-usa.html",
                 "about.html",
                 "pricing.html",
                 "blogs.html",

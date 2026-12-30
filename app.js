@@ -11,7 +11,7 @@
   // Fixed editorial labels, not arbitrary query text or visitor identifiers.
   const enquirySources = new Set([
     "home-nav", "home-hero", "home-faq", "home-closing", "pricing",
-    "web-pentest", "api-pentest", "saas-pentest", "india-pentest", "services",
+    "web-pentest", "api-pentest", "saas-pentest", "services",
     "cloud-pentest", "network-pentest", "mobile-pentest", "code-review", "iso27001-pentest",
     "pentest-guides", "field-notes", "scope-planner", "sample-report",
     "draft-write-authorization", "session-authority-boundary",
@@ -20,7 +20,7 @@
     "what-good-pentest-report-includes", "saas-vapt-readiness-checklist",
     "web-api-pentest-cost-scope-guide", "ai-native-penetration-testing-human-validated",
     "soc2-pentest", "pci-pentest", "hipaa-pentest", "compliance-pentest",
-    "ai-pentest", "ptaas-pentest", "usa-pentest",
+    "ai-pentest", "ptaas-pentest",
     "does-soc-2-require-penetration-testing", "how-to-plan-llm-security-testing",
     "pci-segmentation-guide", "ptaas-vs-annual-penetration-test",
     "how-to-choose-a-penetration-testing-company", "mcp-server-security-testing",

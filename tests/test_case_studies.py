@@ -242,6 +242,53 @@ class CaseStudyPublicationTests(unittest.TestCase):
                 self.assertEqual(page.links.count(public_path(article)), 1)
         self.assertIn("/blog", page.links)
 
+    def test_homepage_research_record_matches_the_archive(self):
+        """The hero lists published work, so each row must repeat its archive card exactly."""
+        flat = lambda markup: " ".join(unescape(re.sub(r"<[^>]+>", " ", markup)).split())
+        published_year = lambda article: int(re.search(
+            r'"datePublished"\s*:\s*"(\d{4})', (SOURCE_ROOT / article).read_text(encoding="utf-8")
+        ).group(1))
+        cards = {}
+        for card in re.findall(
+            r'<article class="case-card".*?</article>',
+            (SOURCE_ROOT / "blogs.html").read_text(encoding="utf-8"),
+            flags=re.DOTALL,
+        ):
+            topic = re.search(r'<span class="case-topic">(.*?)</span>\s*<span>', card, flags=re.DOTALL).group(1)
+            cards[re.search(r'class="case-card-link" href="([^"]+)"', card).group(1)] = {
+                "label": flat(re.sub(r'<span class="case-file">.*?</span>', "", topic)),
+                "title": flat(re.search(r"<h3[^>]*>(.*?)</h3>", card, flags=re.DOTALL).group(1)),
+            }
+        self.assertEqual(len(cards), len(ARCHIVE))
+
+        home = (SOURCE_ROOT / "index.html").read_text(encoding="utf-8")
+        records = re.findall(r'<aside class="research-record".*?</aside>', home, flags=re.DOTALL)
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        years = sorted(published_year(article) for article in ARCHIVE)
+        self.assertIn(f"<span>{len(ARCHIVE)} published / {years[0]}-{years[-1]}</span>", record)
+        self.assertIn(f'<a href="/blogs">Read all {len(ARCHIVE)} in the archive</a>', record)
+        rows = re.findall(
+            r'<li><a href="([^"]+)"[^>]*><span class="record-year">(\d{4})</span>'
+            r'<span class="record-class">(.*?)</span><span class="record-title"><span>(.*?)</span></span>',
+            record,
+        )
+        self.assertEqual(len(rows), record.count("<li>"))
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(len({href for href, *_ in rows}), 5)
+        for href, year, label, title in rows:
+            with self.subTest(record=href):
+                target = local_target("index.html", href)
+                self.assertIsNotNone(target)
+                self.assertIn(target[0], ARCHIVE)
+                self.assertEqual({"label": flat(label), "title": flat(title)}, cards[href])
+                self.assertEqual(int(year), published_year(target[0]))
+        self.assertEqual(
+            [int(year) for _, year, *_ in rows],
+            sorted((int(year) for _, year, *_ in rows), reverse=True),
+            "Newest work comes first",
+        )
+
     def test_every_archive_card_uses_its_articles_social_thumbnail(self):
         hub = ArchiveCardDocument((SOURCE_ROOT / "blogs.html").read_text(encoding="utf-8"))
         self.assertEqual(len(hub.cards), len(ARCHIVE))

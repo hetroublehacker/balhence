@@ -1,8 +1,8 @@
 # Balhence
 
-> Balhence provides researcher-led penetration testing for web applications, APIs, SaaS products and AI systems. Engagements have a written scope, human-validated findings, reproducible evidence and an agreed re-test. Delivery is remote for teams in India and the United States.
+> Balhence provides researcher-led penetration testing for web applications, APIs, SaaS products and AI systems. Engagements have a written scope, human-validated findings, reproducible evidence and an agreed re-test. Delivery is remote.
 
-Balhence tests only with written authorization. Published prices are starting prices in US dollars;
+Balhence tests only with written authorization. Published prices are starting prices in USD;
 the final scope and fixed price are agreed in writing before testing. The sample report and the field
 notes use fictional or anonymized examples, not client data.
 
@@ -20,11 +20,9 @@ Contact: contact@balhence.com or https://balhence.com/contact
 - [PCI DSS penetration testing](https://balhence.com/pci-dss-penetration-testing): PCI DSS v4.0.1 penetration testing for requirement 11.4: internal, external and segmentation coverage, human-verified findings and agreed remediation retesting.
 - [Network penetration testing](https://balhence.com/network-penetration-testing): Network penetration testing for external exposure, internal networks and segmentation. Agreed safety limits, human-verified findings and practical remediation.
 - [Penetration testing as a service (PTaaS)](https://balhence.com/penetration-testing-as-a-service): Penetration testing as a service with a baseline assessment, scheduled change-based cycles, human-verified findings and agreed retests as your product develops.
-- [Penetration testing services for US companies](https://balhence.com/penetration-testing-services-usa): Penetration testing for US teams: web apps, APIs, SaaS, cloud and AI. Remote delivery, agreed business-hours overlap, human-verified findings and clear reports.
 - [SOC 2 penetration testing](https://balhence.com/soc-2-penetration-testing): SOC 2 penetration testing scoped to your system boundary. Get manual testing, human-verified findings, a clear report and agreed retest evidence for your audit.
 - [Human-validated attack-path assurance for SaaS and AI products](https://balhence.com/attack-path-validation): Human-validated attack-path assurance for SaaS, web APIs and AI agents. Start with a baseline pentest, then plan scheduled cycles or apply as a design partner.
 - [API penetration testing](https://balhence.com/api-penetration-testing): Manual API penetration testing for REST and GraphQL: authorization, data exposure, tokens and resource limits. Human-verified findings and clear remediation.
-- [Penetration testing in India](https://balhence.com/penetration-testing-india): Remote penetration testing for teams in India: web, API, SaaS, cloud, network and AI security. Human-verified findings, clear scope and practical reports.
 - [SaaS penetration testing](https://balhence.com/saas-penetration-testing): SaaS penetration testing for tenant isolation, SSO, workspaces and integrations. Human-verified findings and evidence for SOC 2 and customer security reviews.
 - [Penetration testing for web, API, SaaS and AI products](https://balhence.com/services): Explore penetration testing for web apps, APIs, SaaS, cloud, identity and AI. Human-verified findings, compliance evidence and proposals scoped to your systems.
 - [Web application penetration testing](https://balhence.com/web-application-penetration-testing): Manual web application penetration testing for access control, business logic and authentication. Human-verified findings, practical fixes and agreed retests.
@@ -83,7 +81,7 @@ Contact: contact@balhence.com or https://balhence.com/contact
 
 - [About Balhence](https://balhence.com/about): Balhence is a researcher-led offensive security company built around human-validated testing, public research and evidence product teams can use.
 - [Request a security scoping call](https://balhence.com/book-a-call): Request a 30 or 60 minute security scoping call with Balhence. Share your preferred times, time zone and testing goal; we confirm the slot by email.
-- [Scope a penetration test](https://balhence.com/contact): Scope a penetration test or scheduled validation plan for web, API, SaaS, AI, cloud or compliance needs. Remote delivery for India and US teams.
-- [Human-validated penetration testing](https://balhence.com/): Human-led penetration testing for web apps, APIs, SaaS and AI. Published prices from $1,500, findings your engineers can reproduce and a bounded re-test.
+- [Scope a penetration test](https://balhence.com/contact): Scope a penetration test or scheduled validation plan for web, API, SaaS, AI, cloud or compliance needs. Engagements are delivered remotely.
+- [Penetration testing and security research](https://balhence.com/): Human-led penetration testing for web apps, APIs, SaaS and AI. Published prices from $1,500, findings your engineers can reproduce and a bounded re-test.
 - [Privacy notice](https://balhence.com/privacy): How Balhence handles website enquiries, locally stored scope drafts, session handoffs, optional analytics, retention, and privacy requests.
 - [How Balhence handles testing and client data](https://balhence.com/trust): How Balhence handles authorization, testing safety, client data, AI use, evidence, finding review, re-tests and responsible disclosure.

@@ -145,7 +145,8 @@ async function main() {
     pass("A reviewed HTTPS calendar can be enabled later without changing the page, while the empty production value remains dormant");
 
     const manifest = execFileSync(process.platform === "win32" ? "python" : "python3", [
-      "-c", "import json; from build_public import PUBLIC_FILES; print(json.dumps(PUBLIC_FILES))",
+      // Retired addresses only forward, so they carry no header, footer or article markup.
+      "-c", "import json; from build_public import PUBLIC_FILES, REDIRECTS; print(json.dumps([name for name in PUBLIC_FILES if name not in REDIRECTS]))",
     ], { cwd: ROOT, encoding: "utf8" });
     const publicHtmlFiles = JSON.parse(manifest)
       .filter(name => name.endsWith(".html"))

@@ -230,7 +230,7 @@ async function main() {
 
     await check("Homepage and Services retain motion without exposing playback controls", { reducedMotion: "no-preference" }, async page => {
       await page.goto(origin);
-      await page.waitForFunction(() => document.querySelector("[data-security-map]").dataset.motionState === "running");
+      await page.waitForFunction(() => document.documentElement.classList.contains("home-motion"));
       assert.equal(await page.locator(MOTION_CONTROLS).count(), 0);
       await page.locator('.section-intro a[href="/services#capabilities"]').click();
       await page.waitForURL("**/services#capabilities");
@@ -241,14 +241,14 @@ async function main() {
       assert.equal(await page.locator(MOTION_CONTROLS).count(), 0);
       assert.equal(await page.evaluate(() => localStorage.getItem("balhence_motion_paused")), null);
       await page.goto(origin);
-      await page.waitForFunction(() => document.querySelector("[data-security-map]").dataset.motionState === "running");
+      await page.waitForFunction(() => document.documentElement.classList.contains("home-motion"));
     });
 
     await check("Device reduced-motion changes keep homepage and service flows usable", { reducedMotion: "no-preference" }, async page => {
       await page.goto(origin);
-      await page.waitForFunction(() => document.querySelector("[data-security-map]").dataset.motionState === "running");
+      await page.waitForFunction(() => document.documentElement.classList.contains("home-motion"));
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.waitForFunction(() => document.querySelector("[data-security-map]").dataset.motionState === "static");
+      await page.waitForFunction(() => !document.documentElement.classList.contains("home-motion"));
       assert.equal(await page.locator("html").evaluate(element => getComputedStyle(element).scrollBehavior), "auto");
       await page.goto(`${origin}/services`);
       assert.equal(await page.locator("html").evaluate(element => element.classList.contains("motion-capable")), false);

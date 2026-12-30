@@ -78,3 +78,7 @@ When updating either animation dependency:
 - Local implementation: `flow.css`, `flow.js`, and the existing `home.css`, `home.js`, `app.js`, `motion.css`, `motion.js` layers. `flow.css` and `flow.js` preserve source attribution comments.
 
 This adaptation uses the public Community edition. It does not install the React package or load ThreeUI, React, remote catalog previews, or new WebGL libraries at runtime. Existing local fonts, the original security illustration, and native HTML controls provide the rendered content.
+
+The 30 December 2026 redesign replaced the framed security illustration, the contextual cards and the visual styling of that adaptation. Two things remain and keep their attribution comments: the section tracking in `flow.js` and the arrow feedback on buttons in `flow.css`.
+
+The files under `threeui/` are the reference source for the typography background, which no page has loaded since the same redesign. They, `type-field.js` and `type-field.css` are no longer part of the public build.

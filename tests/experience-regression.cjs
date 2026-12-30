@@ -7,10 +7,9 @@ const path = require("node:path");
 const net = require("node:net");
 const { chromium } = require("playwright");
 
-const SECURITY_MAP = "[data-security-map]";
-const CANVAS = "[data-security-canvas]";
+const RECORD = ".research-record";
+const RECORD_LINKS = ".research-record .record-list a[href]";
 const MOTION_CONTROLS = "[data-motion-toggle], [data-motion-preference], [data-type-field-toggle]";
-const SYSTEM_LABELS = ["Applications", "Cloud", "AI systems", "Data", "Identity", "Code"];
 
 async function headerStyleTokens(page) {
   return page.evaluate(() => {
@@ -27,39 +26,33 @@ async function headerStyleTokens(page) {
   });
 }
 
-async function assertSystemLabels(locator) {
-  const labels = locator.locator("[data-system-label]");
-  assert.deepEqual((await labels.evaluateAll(nodes => nodes.map(node => node.dataset.systemLabel))).sort(), [...SYSTEM_LABELS].sort());
-  for (const label of SYSTEM_LABELS) {
-    const element = locator.locator(`[data-system-label="${label}"]`);
-    assert.equal((await element.textContent()).trim(), label);
-    assert.equal(await element.isVisible(), true, `${label} should remain visible`);
+// The hero lists published work. Every entry must lead to a real article whose
+// title matches, and the stated total must equal the archive's own count.
+async function assertResearchRecord(page, origin) {
+  const record = page.locator(RECORD);
+  assert.equal(await record.isVisible(), true);
+  assert.equal((await record.locator("#record-title").textContent()).trim(), "Research record");
+  const entries = await page.locator(RECORD_LINKS).evaluateAll(links => links.map(link => ({
+    href: link.getAttribute("href"),
+    title: link.querySelector(".record-title").textContent.replace(/\s+/g, " ").trim(),
+  })));
+  assert.equal(entries.length, 5);
+  assert.equal(new Set(entries.map(entry => entry.href)).size, 5, "Each entry links to a different article");
+  for (const entry of entries) {
+    const response = await page.request.get(`${origin}${entry.href}`);
+    assert.equal(response.status(), 200, `${entry.href} should exist`);
+    const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(await response.text())[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    assert.equal(heading.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&"), entry.title, `${entry.href} title`);
   }
+  const archive = await (await page.request.get(`${origin}/blogs`)).text();
+  const published = (archive.match(/<article\b[^>]*class="[^"]*\bcase-card\b/g) || []).length;
+  assert.ok(published >= 5);
+  assert.match(await record.locator(".record-head > span").last().textContent(), new RegExp(`^${published} published\\b`));
+  assert.match(await record.locator(".record-foot a").textContent(), new RegExp(`\\b${published}\\b`));
 }
 
-// Compare the actual rendered pixels, not merely a running-state attribute.
-async function canvasFingerprint(page) {
-  return page.locator(CANVAS).evaluate(canvas => {
-    const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
-    let hash = 2166136261;
-    let painted = 0;
-    for (let index = 0; index < pixels.length; index += 4) {
-      const alpha = pixels[index + 3];
-      painted += Number(alpha > 0);
-      hash = Math.imul(hash ^ pixels[index], 16777619) >>> 0;
-      hash = Math.imul(hash ^ pixels[index + 1], 16777619) >>> 0;
-      hash = Math.imul(hash ^ pixels[index + 2], 16777619) >>> 0;
-      hash = Math.imul(hash ^ alpha, 16777619) >>> 0;
-    }
-    return { width: canvas.width, height: canvas.height, painted, hash };
-  });
-}
-
-async function waitForMotionState(page, expected) {
-  await page.waitForFunction(
-    state => document.querySelector("[data-security-map]").dataset.motionState === state,
-    expected, { polling: 50, timeout: 3000 },
-  );
+async function runningAnimations(page) {
+  return page.evaluate(() => document.getAnimations().filter(animation => animation.playState === "running").length);
 }
 
 (async () => {
@@ -107,16 +100,17 @@ async function waitForMotionState(page, expected) {
     assert.equal(await page.locator("main > section").count(), 10);
     const fonts = await page.evaluate(() => ({
       body: getComputedStyle(document.body).fontFamily,
-      accent: getComputedStyle(document.querySelector(".hero-line-serif")).fontFamily,
+      accent: getComputedStyle(document.querySelector(".hero-display")).fontFamily,
+      label: getComputedStyle(document.querySelector("h1")).fontFamily,
       loaded: [...document.fonts].filter(font => font.status === "loaded").map(font => font.family.replace(/["']/g, "")),
     }));
-    assert.match(fonts.body, /Bricolage Grotesque/);
+    assert.match(fonts.body, /BH Sans/);
     assert.match(fonts.accent, /Newsreader/);
-    assert.ok(fonts.loaded.includes("Bricolage Grotesque"));
-    assert.ok(fonts.loaded.includes("Newsreader"));
-    pass("The expanded homepage loads its local sans and editorial serif fonts");
+    assert.match(fonts.label, /BH Mono/, "The h1 is the small label above the display line");
+    for (const family of ["BH Sans", "BH Mono", "Newsreader"]) assert.ok(fonts.loaded.includes(family), `${family} should load`);
+    pass("The homepage loads its local text, label and headline fonts");
 
-    await assertSystemLabels(page.locator(SECURITY_MAP));
+    await assertResearchRecord(page, origin);
     const homeHeader = await headerStyleTokens(page);
     const styleContext = await createContext({ reducedMotion: "reduce" });
     const stylePage = await styleContext.newPage();
@@ -124,41 +118,43 @@ async function waitForMotionState(page, expected) {
     await stylePage.evaluate(() => document.fonts.ready);
     assert.deepEqual(homeHeader, await headerStyleTokens(stylePage), "Homepage branding and primary header CTA must match the service-page design");
     await styleContext.close();
-    pass("Six security systems are labeled and the homepage header matches the rest of the site");
+    pass("The research record links five real articles and the homepage header matches the rest of the site");
 
     assert.equal(await page.locator("html").evaluate(el => el.classList.contains("home-motion")), true);
-    assert.equal(await page.locator(SECURITY_MAP).getAttribute("data-motion-state"), "running");
-    assert.equal(await page.locator(CANVAS).isVisible(), true);
-    assert.equal(await page.locator(".security-fallback").isVisible(), false);
-    const firstFrame = await canvasFingerprint(page);
-    assert.ok(firstFrame.painted > 1000, "The canvas should contain visible security-system routes");
-    await page.waitForTimeout(800);
-    assert.notDeepEqual(await canvasFingerprint(page), firstFrame, "Running animation must change rendered pixels");
-    assert.deepEqual(external, []);
-    pass("The security-system map renders and changes over time without third-party requests");
-
-    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-    await waitForMotionState(page, "static");
-    assert.equal(await page.locator(SECURITY_MAP).getAttribute("data-motion-state"), "static");
-    const offscreenFrame = await canvasFingerprint(page);
-    await page.waitForTimeout(900);
-    assert.deepEqual(await canvasFingerprint(page), offscreenFrame, "Offscreen canvas must stop drawing");
-    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await waitForMotionState(page, "running");
-    await page.waitForTimeout(500);
-    assert.equal(await page.locator(SECURITY_MAP).getAttribute("data-motion-state"), "running");
-    assert.notDeepEqual(await canvasFingerprint(page), offscreenFrame);
-    pass("The security-system map stops offscreen and resumes when it returns to view");
-
+    assert.equal(await page.locator("canvas").count(), 0, "The homepage draws no canvas");
     assert.equal(await page.locator(MOTION_CONTROLS).count(), 0);
-    await page.reload();
-    await page.evaluate(() => document.fonts.ready);
-    await waitForMotionState(page, "running");
-    const reloadedFrame = await canvasFingerprint(page);
-    await page.waitForTimeout(800);
-    assert.notDeepEqual(await canvasFingerprint(page), reloadedFrame);
     assert.equal(await page.evaluate(() => localStorage.getItem("balhence_motion_paused")), null);
-    pass("The map keeps animating after reload without motion buttons or saved playback state");
+    assert.deepEqual(external, []);
+    pass("The homepage has no canvas, motion buttons, saved playback state or third-party requests");
+
+    // Sections rise into place once as they scroll into view, and always end fully visible.
+    const revealContext = await createContext({ reducedMotion: "no-preference" });
+    await revealContext.addInitScript(() => {
+      if (location.protocol !== "http:") return; // Initial about:blank has no storage origin.
+      localStorage.setItem("balhence_analytics_consent", "declined");
+    });
+    const revealPage = await revealContext.newPage();
+    await revealPage.goto(origin);
+    await revealPage.evaluate(() => document.fonts.ready);
+    await revealPage.waitForTimeout(700);
+    const revealTargets = await revealPage.locator("[data-home-reveal]").count();
+    assert.ok(revealTargets > 10);
+    const lowerTarget = revealPage.locator(".home-questions [data-home-reveal]").first();
+    await lowerTarget.scrollIntoViewIfNeeded();
+    await revealPage.waitForFunction(() => document.getAnimations().some(animation => animation.playState === "running"), null, { timeout: 3000 });
+    await revealPage.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== "running"), null, { timeout: 3000 });
+    const height = await revealPage.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 700) {
+      await revealPage.evaluate(top => scrollTo({ top, behavior: "instant" }), y);
+      await revealPage.waitForTimeout(60);
+    }
+    await revealPage.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== "running"), null, { timeout: 3000 });
+    assert.deepEqual(await revealPage.locator("[data-home-reveal]").evaluateAll(nodes => nodes.filter(node => {
+      const style = getComputedStyle(node);
+      return style.opacity !== "1" || style.transform !== "none";
+    }).length), 0, "Every revealed block ends fully visible and in place");
+    await revealContext.close();
+    pass("Homepage sections reveal once on scroll and end fully visible");
 
     // Native device preferences still control motion after removal of site controls.
     const mediaContext = await createContext({ reducedMotion: "no-preference" });
@@ -169,69 +165,45 @@ async function waitForMotionState(page, expected) {
     const mediaPage = await mediaContext.newPage();
     await mediaPage.goto(origin);
     await mediaPage.evaluate(() => document.fonts.ready);
+    assert.equal(await mediaPage.locator("html").evaluate(el => el.classList.contains("home-motion")), true);
     await mediaPage.emulateMedia({ reducedMotion: "reduce" });
-    await waitForMotionState(mediaPage, "static");
-    assert.equal(await mediaPage.locator("html").evaluate(el => el.classList.contains("home-motion")), false);
-    assert.equal(await mediaPage.locator(SECURITY_MAP).getAttribute("data-motion-state"), "static");
-    const reducedFrame = await canvasFingerprint(mediaPage);
-    await mediaPage.waitForTimeout(350);
-    assert.deepEqual(await canvasFingerprint(mediaPage), reducedFrame);
+    await mediaPage.waitForFunction(() => !document.documentElement.classList.contains("home-motion"), null, { timeout: 3000 });
+    assert.equal(await runningAnimations(mediaPage), 0);
+    await mediaPage.locator(".home-questions").scrollIntoViewIfNeeded();
+    await mediaPage.waitForTimeout(250);
+    assert.equal(await runningAnimations(mediaPage), 0, "Reduced motion must not start reveal animations");
     await mediaPage.reload();
     await mediaPage.evaluate(() => document.fonts.ready);
     assert.equal(await mediaPage.locator(MOTION_CONTROLS).count(), 0);
-    assert.equal(await mediaPage.locator(SECURITY_MAP).getAttribute("data-motion-state"), "static");
+    assert.equal(await mediaPage.locator("html").evaluate(el => el.classList.contains("home-motion")), false);
+    assert.equal(await mediaPage.locator("html").evaluate(el => el.classList.contains("home-intro")), false);
     assert.equal(await mediaPage.locator(".hero-line > span").first().evaluate(el => getComputedStyle(el).transform), "none");
+    assert.equal(await runningAnimations(mediaPage), 0);
     await mediaPage.emulateMedia({ reducedMotion: "no-preference" });
-    await mediaPage.waitForFunction(() => document.querySelector("[data-security-map]").dataset.motionState === "running", null, { timeout: 5000 });
-    const resumedFrame = await canvasFingerprint(mediaPage);
-    await mediaPage.waitForTimeout(350);
-    assert.notDeepEqual(await canvasFingerprint(mediaPage), resumedFrame);
+    await mediaPage.waitForFunction(() => document.documentElement.classList.contains("home-motion"), null, { timeout: 3000 });
     await mediaContext.close();
-    pass("Reduced-motion preference keeps the map still on load and freezes or resumes it during a visit");
+    pass("Reduced-motion preference keeps the homepage still on load and during a visit, and motion returns with the preference");
 
-    const pointerContext = await createContext();
-    const pointerPage = await pointerContext.newPage();
-    await pointerPage.clock.install();
-    // A constant frame timestamp freezes autonomous route pulses without replacing
-    // pointer listeners or drawing. Pixel changes now require pointer input.
-    await pointerPage.addInitScript(() => {
-      const request = window.requestAnimationFrame.bind(window);
-      window.requestAnimationFrame = callback => request(() => callback(0));
-      if (location.protocol === "http:") localStorage.setItem("balhence_analytics_consent", "declined");
-    });
-    await pointerPage.goto(origin);
-    await pointerPage.evaluate(() => document.fonts.ready);
-    await pointerPage.clock.runFor(1400);
-    assert.equal(await pointerPage.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches), true);
-    const beforePointer = await canvasFingerprint(pointerPage);
-    await pointerPage.clock.runFor(200);
-    assert.deepEqual(await canvasFingerprint(pointerPage), beforePointer, "Autonomous route pulses must be frozen for this pointer check");
-    const bounds = await pointerPage.locator(SECURITY_MAP).boundingBox();
-    await pointerPage.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .25);
-    await pointerPage.clock.runFor(450);
-    assert.notDeepEqual(await canvasFingerprint(pointerPage), beforePointer, "Pointer movement should highlight a security route");
-    await pointerPage.emulateMedia({ reducedMotion: "reduce" });
-    await pointerPage.clock.runFor(100);
-    const pointerReduced = await canvasFingerprint(pointerPage);
-    await pointerPage.mouse.move(bounds.x + bounds.width * .2, bounds.y + bounds.height * .5);
-    await pointerPage.clock.runFor(500);
-    assert.deepEqual(await canvasFingerprint(pointerPage), pointerReduced, "Pointer input must not bypass the device reduced-motion preference");
-    await pointerContext.close();
-    pass("Pointer movement highlights a security route and respects device reduced motion");
-
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [280, 320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       await page.waitForTimeout(200);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Homepage overflows at ${width}px`);
       assert.equal(await page.locator("h1").isVisible(), true);
+      // Each display line sits in a clipping box for its entrance and never wraps, so a line wider than the box loses letters without any sideways scroll.
+      assert.equal(await page.locator(".hero-display .hero-line").count(), 2);
+      const cutLines = await page.locator(".hero-display .hero-line").evaluateAll(lines => lines.filter(line => {
+        const box = line.getBoundingClientRect(), text = line.firstElementChild.getBoundingClientRect();
+        return text.right > box.right + 0.5 || text.left < box.left - 0.5;
+      }).map(line => line.textContent.trim()));
+      assert.deepEqual(cutLines, [], `A headline line is cut off at ${width}px`);
       assert.equal(await page.locator('main a.btn-primary[href*="source=home-hero"]').isVisible(), true);
-      const art = await page.locator(CANVAS).boundingBox();
-      assert.ok(art.width > 0 && art.height > 0, `Security map has no size at ${width}px`);
-      const pixelRatio = await page.locator(CANVAS).evaluate(canvas => canvas.width / canvas.getBoundingClientRect().width);
-      assert.ok(pixelRatio <= 1.76, "Canvas pixel ratio should remain bounded");
+      const record = await page.locator(RECORD).boundingBox();
+      assert.ok(record.width > 0 && record.width <= width && record.height > 0, `Research record does not fit at ${width}px`);
+      assert.equal(await page.locator(RECORD_LINKS).first().isVisible(), true);
+      assert.deepEqual(await page.locator(`${RECORD} .record-title`).evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).length), 0, `A record title is cut off at ${width}px`);
     }
-    pass("The homepage, enquiry link, and bounded canvas fit mobile, tablet, and desktop widths");
+    pass("The homepage headline, enquiry link, and research record fit from 280px phones to desktop widths");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`${origin}/report-viewer`);
@@ -274,9 +246,9 @@ async function waitForMotionState(page, expected) {
     assert.equal(await nojs.locator("h1").isVisible(), true);
     assert.equal(await nojs.locator(".nav-menu").isVisible(), true);
     assert.equal(await nojs.locator("main > section").count(), 10);
-    assert.equal(await nojs.locator(".security-fallback").isVisible(), true);
-    await assertSystemLabels(nojs.locator(SECURITY_MAP));
-    assert.equal(await nojs.locator(CANVAS).isVisible(), false);
+    assert.equal(await nojs.locator(RECORD).isVisible(), true);
+    assert.equal(await nojs.locator(RECORD_LINKS).count(), 5);
+    assert.equal(await nojs.locator(RECORD_LINKS).first().isVisible(), true);
     assert.equal(await nojs.locator(MOTION_CONTROLS).count(), 0);
     assert.equal(await nojs.locator('.service-row[href="/web-application-penetration-testing"]').isVisible(), true);
     assert.equal(await nojs.locator('.service-row[href="/api-penetration-testing"]').isVisible(), true);
@@ -285,7 +257,7 @@ async function waitForMotionState(page, expected) {
     await nojs.locator('main a.btn-primary[href*="source=home-hero"]').click();
     await nojs.waitForURL("**/contact?**");
     assert.equal(await nojs.locator("form[data-lead-form]").isVisible(), true);
-    pass("Without JavaScript the SVG, mobile navigation, ten sections, and enquiry route remain usable");
+    pass("Without JavaScript the research record, mobile navigation, ten sections, and enquiry route remain usable");
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     console.log(`${passed} experience checks passed; no uncaught errors or external requests.`);

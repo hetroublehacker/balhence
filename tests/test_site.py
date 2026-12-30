@@ -17,6 +17,9 @@ import build_public
 import serve
 import verify_site
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import build_site_data  # noqa: E402
+
 
 def page(title: str, path: str, content: str = "", *, noindex: bool = False) -> str:
     canonical = verify_site.canonical_url(path)
@@ -63,10 +66,24 @@ class SiteFixture(unittest.TestCase):
             stack.enter_context(mock.patch.object(module, "PUBLIC_FILE_SET", frozenset(files)))
         stack.enter_context(mock.patch.object(build_public, "SOURCE_ROOT", self.root))
         stack.enter_context(mock.patch.object(serve, "PUBLIC_FILE_SET", frozenset(files)))
+        # The example site starts with no retired addresses; retire() adds one. Every module shares this dict.
+        stack.enter_context(mock.patch.dict(build_public.REDIRECTS, {}, clear=True))
 
     def rewrite(self, relative, old, new):
         path = self.root / relative
         path.write_text(path.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+
+    def retire(self, relative, target):
+        """Publish a forwarding page at a retired address, exactly as the generator writes it."""
+        self.assets[relative] = build_site_data.render_redirect(target)
+        (self.root / relative).write_text(self.assets[relative], encoding="utf-8")
+        files = tuple(self.assets)
+        stack = self.enterContext(contextlib.ExitStack())
+        for module in (build_public, verify_site):
+            stack.enter_context(mock.patch.object(module, "PUBLIC_FILES", files))
+            stack.enter_context(mock.patch.object(module, "PUBLIC_FILE_SET", frozenset(files)))
+        stack.enter_context(mock.patch.object(serve, "PUBLIC_FILE_SET", frozenset(files)))
+        build_public.REDIRECTS[relative] = target
 
     def assert_issue(self, expected, *, artifact=False):
         result = verify_site.verify_site(self.root, artifact=artifact)
@@ -330,6 +347,43 @@ class ValidatorTests(SiteFixture):
     def test_noindex_pages_are_excluded_from_sitemap(self):
         self.rewrite("sitemap.xml", "</urlset>", '<url><loc>https://balhence.com/404</loc></url></urlset>')
         self.assert_issue("URL is not an indexable public page")
+
+    def test_retired_address_forwards_to_a_live_page(self):
+        self.retire("old.html", "docs.html")
+        self.assertEqual(verify_site.verify_site(self.root).errors, [])
+        self.assertEqual(verify_site.verify_preview(self.root), [])
+
+    def test_retired_address_must_forward_at_once_and_stay_out_of_search(self):
+        self.retire("old.html", "docs.html")
+        self.rewrite("old.html", "0; url=/docs", "5; url=/docs")
+        self.assert_issue("old.html: a retired address must refresh at once to /docs")
+        self.rewrite("old.html", "5; url=/docs", "0; url=/docs")
+        self.rewrite("old.html", "noindex,follow", "index,follow")
+        self.assert_issue("old.html: a retired address must be noindex")
+        self.rewrite("old.html", "index,follow", "noindex,follow")
+        self.rewrite("old.html", '<link rel="canonical" href="https://balhence.com/docs">', "")
+        self.assert_issue("old.html: a retired address must name https://balhence.com/docs as its canonical URL")
+
+    def test_links_to_a_retired_address_are_rejected(self):
+        self.retire("old.html", "docs.html")
+        self.rewrite("index.html", "/docs#details", "/old")
+        self.assert_issue("links to a retired address; use /docs")
+
+    def test_meta_refresh_is_rejected_on_an_ordinary_page(self):
+        self.rewrite("docs.html", "<title>", '<meta http-equiv="refresh" content="0; url=/"><title>')
+        self.assert_issue("docs.html: meta refresh is only for retired addresses")
+
+    def test_redirect_list_must_name_published_live_pages(self):
+        build_public.REDIRECTS["gone.html"] = "docs.html"
+        self.assert_issue("redirect gone.html -> docs.html must name two published pages")
+        del build_public.REDIRECTS["gone.html"]
+        self.retire("old.html", "docs.html")
+        self.retire("older.html", "old.html")
+        self.assert_issue("redirect older.html must forward straight to a live HTML page")
+
+    def test_retired_address_may_not_forward_to_a_page_hidden_from_search(self):
+        self.retire("old.html", "404.html")
+        self.assert_issue("old.html: forwards to 404.html, which search engines may not index")
 
     def test_manifest_icon_must_be_published(self):
         self.rewrite("site.webmanifest", "/logo.svg", "/missing-icon.png")

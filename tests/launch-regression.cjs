@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// Local browser checks for the new shared disclosure and US launch content.
+// Local browser checks for the shared Solutions disclosure and the launch service content.
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const net = require("node:net");
@@ -151,19 +151,19 @@ const GUIDES = [
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`${origin}/soc-2-penetration-testing`);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: "/tmp/balhence-us-soc2-desktop.png" });
+    await page.screenshot({ path: "/tmp/balhence-launch-soc2-desktop.png" });
     await page.goto(origin);
     await page.locator(".home-solutions").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: "/tmp/balhence-us-home-content.png" });
+    await page.screenshot({ path: "/tmp/balhence-launch-home-content.png" });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${origin}/ai-llm-penetration-testing`);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: "/tmp/balhence-us-ai-mobile.png" });
+    await page.screenshot({ path: "/tmp/balhence-launch-ai-mobile.png" });
     await context.close();
     assert.deepEqual(errors, []);
     assert.deepEqual(missing, []);
     assert.deepEqual(external, []);
-    console.log(`${checks} US launch browser checks passed; no page errors, missing assets, or external requests.`);
+    console.log(`${checks} launch browser checks passed; no page errors, missing assets, or external requests.`);
   } finally {
     if (browser) await browser.close();
     server.kill("SIGTERM");

@@ -16,14 +16,17 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, SOURCE_ROOT, public_path
+from build_public import PUBLIC_FILES, PUBLIC_FILE_SET, REDIRECTS, SOURCE_ROOT, public_path
 
 sys.path.insert(0, str(SOURCE_ROOT / "scripts"))
 import build_site_data  # noqa: E402
 
 ORIGIN = "https://balhence.com"
 ATOM = "{http://www.w3.org/2005/Atom}"
-HTML_PAGES = tuple(relative for relative in PUBLIC_FILES if relative.endswith(".html"))
+# Retired addresses are written by the generator and only forward, so they are not content pages.
+HTML_PAGES = tuple(
+    relative for relative in PUBLIC_FILES if relative.endswith(".html") and relative not in REDIRECTS
+)
 FOOTER = re.compile(r'<footer class="site-footer".*?</footer>', re.DOTALL)
 # Standalone utility pages that deliberately end without the site footer.
 FOOTERLESS = {"404.html", "ctf.html"}
@@ -71,7 +74,7 @@ class SiteDataTests(unittest.TestCase):
 
     def test_generated_files_match_the_published_pages(self):
         rendered = build_site_data.render_all()
-        self.assertEqual(set(rendered), {"search-index.json", "feed.xml", "llms.txt"})
+        self.assertEqual(set(rendered), {"search-index.json", "feed.xml", "llms.txt", *REDIRECTS})
         for name, expected in rendered.items():
             with self.subTest(file=name):
                 self.assertIn(name, PUBLIC_FILE_SET)

@@ -27,6 +27,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from build_public import (
     PUBLIC_FILES,
     PUBLIC_FILE_SET,
+    REDIRECTS,
     SOURCE_ROOT,
     is_public_text,
     public_file_for_path,
@@ -150,6 +151,7 @@ class Document(HTMLParser):
         self.id_references: list[tuple[str, str, int]] = []
         self.meta: dict[str, list[str]] = {}
         self.canonicals: list[str] = []
+        self.refreshes: list[str] = []
         self.structured_data: list[str] = []
         self.title: list[str] = []
         self.title_count = 0
@@ -187,6 +189,8 @@ class Document(HTMLParser):
             if key:
                 self.meta.setdefault(key, []).append(values.get("content", ""))
             self.charset |= values.get("charset", "").lower() == "utf-8"
+            if values.get("http-equiv", "").lower() == "refresh":
+                self.refreshes.append(values.get("content", ""))
             if key in {"og:image", "twitter:image", "og:url"}:
                 self.references.append((key, values.get("content", ""), line))
         if tag == "base":
@@ -313,6 +317,8 @@ def verify_site(root: Path, *, artifact: bool = False) -> Result:
             result.errors.append(f"{location}: internal page URL must use its clean route ({public_path(path)})")
         if path not in PUBLIC_FILE_SET:
             result.errors.append(f"{location}: target is not a published asset ({path})")
+        elif path in REDIRECTS and source != path:
+            result.errors.append(f"{location}: links to a retired address; use {public_path(REDIRECTS[path])}")
         elif fragment and path in documents:
             # Text-fragment directives do not refer to an HTML id.
             identifier = fragment.split(":~:", 1)[0]
@@ -343,6 +349,19 @@ def verify_site(root: Path, *, artifact: bool = False) -> Result:
                 problem(f"line {line}: {attribute} points to missing id {identifier!r}")
         for attribute, url, line in document.references:
             reference(relative, attribute, url, line)
+        if relative in REDIRECTS:
+            # A retired address only forwards. It must say so the way search engines read it.
+            target = REDIRECTS[relative]
+            if document.refreshes != [f"0; url={public_path(target)}"]:
+                problem(f"a retired address must refresh at once to {public_path(target)}")
+            if document.indexable:
+                problem("a retired address must be noindex")
+            if document.canonicals != [canonical_url(target)]:
+                problem(f"a retired address must name {canonical_url(target)} as its canonical URL")
+            if target in documents and not documents[target].indexable:
+                problem(f"forwards to {target}, which search engines may not index")
+        elif document.refreshes:
+            problem("meta refresh is only for retired addresses listed in build_public.REDIRECTS")
         if document.indexable:
             canonical = canonical_url(relative)
             indexable_urls.add(canonical)

@@ -294,13 +294,15 @@ PUBLIC_FILES = (
     "sitemap.xml",
     "styles.css",
     "trust.html",
-    "type-field.css",
-    "type-field.js",
     "vendor/ScrollTrigger-3.15.0.min.js",
     "vendor/gsap-3.15.0.min.js",
-    "vendor/fonts/bricolage-grotesque-core.woff2",
-    "vendor/fonts/bricolage-grotesque-latin.woff2",
-    "vendor/fonts/bricolagegrotesque-OFL.txt",
+    "vendor/fonts/bh-mono-400-core.woff2",
+    "vendor/fonts/ibm-plex-mono-400-latin.woff2",
+    "vendor/fonts/bh-mono-500-core.woff2",
+    "vendor/fonts/ibm-plex-mono-500-latin.woff2",
+    "vendor/fonts/bh-sans-core.woff2",
+    "vendor/fonts/ibm-plex-sans-latin.woff2",
+    "vendor/fonts/ibmplex-OFL.txt",
     "vendor/fonts/newsreader-core.woff2",
     "vendor/fonts/newsreader-latin.woff2",
     "vendor/fonts/newsreader-italic-core.woff2",
@@ -309,10 +311,16 @@ PUBLIC_FILES = (
     "vendor/jspdf-4.2.1.umd.min.js",
     "vendor/three-experience-0.185.1.module.min.js",
     "vendor/threeui-community-LICENSE.txt",
-    "vendor/threeui/LICENSE.txt",
     "web-application-penetration-testing.html",
 )
 PUBLIC_FILE_SET = frozenset(PUBLIC_FILES)
+# Retired addresses and the page each one forwards to. GitHub Pages cannot send a
+# server redirect, so scripts/build_site_data.py writes a small noindex page with an
+# instant refresh for each entry. verify_site.py rejects any link to a retired address.
+REDIRECTS = {
+    "penetration-testing-india.html": "services.html",
+    "penetration-testing-services-usa.html": "services.html",
+}
 PUBLIC_TEXT_SUFFIXES = frozenset({
     ".css", ".html", ".js", ".json", ".mjs", ".svg", ".txt", ".webmanifest", ".xml",
 })
@@ -403,6 +411,11 @@ def validate_sources(root: Path | None = None) -> None:
     root = SOURCE_ROOT if root is None else root
     if len(PUBLIC_FILES) != len(PUBLIC_FILE_SET):
         raise SystemExit("error: duplicate path in PUBLIC_FILES")
+    for retired, target in REDIRECTS.items():
+        if retired not in PUBLIC_FILE_SET or target not in PUBLIC_FILE_SET:
+            raise SystemExit(f"error: redirect {retired} -> {target} must name two published pages")
+        if not retired.endswith(".html") or not target.endswith(".html") or target in REDIRECTS:
+            raise SystemExit(f"error: redirect {retired} must forward straight to a live HTML page")
     for relative in PUBLIC_FILES:
         try:
             source = public_source(root, relative)

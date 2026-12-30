@@ -6,13 +6,14 @@ Outputs (ASCII-only, deterministic and committed with the pages they describe):
   search-index.json   entries for the on-site search dialog (search.js)
   feed.xml            Atom feed of research articles, field notes and guides
   llms.txt            plain-text guide to the public pages for language-model clients
+  retired addresses   one small forwarding page per entry in build_public.REDIRECTS
 
 The published HTML is the only source. Nothing here invents copy: titles come
 from each page's h1, summaries from its meta description, questions from its
 visible FAQ and definitions from the glossary.
 
-Run after changing a title, description, heading, FAQ, glossary term or the
-set of published pages:
+Run after changing a title, description, heading, FAQ, glossary term, the set
+of published pages or the list of retired addresses:
 
     python3 scripts/build_site_data.py
 
@@ -38,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from build_public import PUBLIC_FILES, public_path  # noqa: E402
+from build_public import PUBLIC_FILES, REDIRECTS, public_path  # noqa: E402
 
 ORIGIN = "https://balhence.com"
 SEARCH_INDEX = "search-index.json"
@@ -64,8 +65,7 @@ SKIPPED_TEXT = {"script", "style", "template", "noscript"}
 SITE_SUMMARY = (
     "Balhence provides researcher-led penetration testing for web applications, APIs, "
     "SaaS products and AI systems. Engagements have a written scope, human-validated "
-    "findings, reproducible evidence and an agreed re-test. Delivery is remote for teams "
-    "in India and the United States."
+    "findings, reproducible evidence and an agreed re-test. Delivery is remote."
 )
 
 
@@ -280,7 +280,8 @@ class PageParser(HTMLParser):
 def load_pages(root: Path = ROOT) -> list[Page]:
     pages = []
     for relative in PUBLIC_FILES:
-        if not relative.endswith(".html"):
+        # Forwarding pages are outputs of this script, not pages to describe.
+        if not relative.endswith(".html") or relative in REDIRECTS:
             continue
         source = (root / relative).read_text(encoding="utf-8")
         pages.append(PageParser(relative, source).page)
@@ -398,7 +399,7 @@ def render_llms(pages: list[Page]) -> str:
         "",
         f"> {SITE_SUMMARY}",
         "",
-        "Balhence tests only with written authorization. Published prices are starting prices in US dollars;",
+        "Balhence tests only with written authorization. Published prices are starting prices in USD;",
         "the final scope and fixed price are agreed in writing before testing. The sample report and the field",
         "notes use fictional or anonymized examples, not client data.",
         "",
@@ -414,6 +415,33 @@ def render_llms(pages: list[Page]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# -- retired addresses -----------------------------------------------------
+def render_redirect(target: str) -> str:
+    """The page left at a retired address. It forwards at once, without loading anything."""
+    path = public_path(target)
+    return "\n".join([
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '  <meta charset="UTF-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '  <meta name="robots" content="noindex,follow">',
+        """  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">""",
+        f'  <meta http-equiv="refresh" content="0; url={path}">',
+        f'  <link rel="canonical" href="{ORIGIN}{path}">',
+        "  <title>This page has moved | Balhence</title>",
+        "</head>",
+        "<body>",
+        "  <main>",
+        "    <h1>This page has moved</h1>",
+        f'    <p><a href="{path}">Continue to balhence.com{path}</a></p>',
+        "  </main>",
+        "</body>",
+        "</html>",
+        "",
+    ])
+
+
 def render_all(root: Path = ROOT) -> dict[str, str]:
     pages = load_pages(root)
     rendered = {
@@ -421,6 +449,7 @@ def render_all(root: Path = ROOT) -> dict[str, str]:
         FEED: render_feed(pages),
         LLMS: render_llms(pages),
     }
+    rendered.update({retired: render_redirect(target) for retired, target in REDIRECTS.items()})
     for name, content in rendered.items():
         if not content.isascii():
             raise SystemExit(f"{name}: generated content must be ASCII-only")

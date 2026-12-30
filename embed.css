@@ -6,9 +6,9 @@ body {
 }
 
 body {
-  color: #1b1b24;
-  background: #f0eeec;
-  font: 16px/1.4 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  color: #0b0b0c;
+  background: #f4f4f1;
+  font: 16px/1.4 "Helvetica Neue", Arial, sans-serif;
 }
 
 a {
@@ -29,27 +29,27 @@ a::before {
   height: 0;
   margin: 0 0 8px 5px;
   border-block: 13px solid transparent;
-  border-left: 21px solid #7457e8;
+  border-left: 21px solid #0b0b0c;
   content: "";
 }
 
 a:hover,
 a:focus-visible {
-  background: #e6e0f5;
+  background: #e9e9e4;
 }
 
 a:focus-visible {
-  outline: 3px solid #7457e8;
+  outline: 3px solid #0b0b0c;
   outline-offset: -3px;
 }
 
 strong {
   text-decoration: underline;
-  text-decoration-color: #9b8cff;
+  text-decoration-color: #0b0b0c;
   text-underline-offset: 4px;
 }
 
 span {
-  color: #5d5867;
+  color: #5c5c60;
   font-size: 13px;
 }

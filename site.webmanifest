@@ -1,11 +1,11 @@
 {
   "name": "Balhence",
   "short_name": "Balhence",
-  "description": "AI-native cybersecurity, security research, and engineering across your technology.",
+  "description": "Researcher-led penetration testing for web applications, APIs, SaaS and AI systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080d1f",
-  "theme_color": "#080d1f",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.png",
