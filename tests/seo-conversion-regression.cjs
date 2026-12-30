@@ -25,6 +25,7 @@ const BUYER_ROUTES = [
   ["/mobile-application-penetration-testing", "mobile-pentest", "mobile"],
   ["/secure-code-review", "code-review", "code"],
   ["/iso-27001-penetration-testing", "iso27001-pentest", "compliance"],
+  ["/penetration-testing-for-startups", "startup-pentest", "web-api"],
   ["/insights/pci-dss-network-segmentation-testing", "pci-segmentation-guide", "pci"],
   ["/attack-path-validation", "attack-path-pilot", "attack-path"],
   ["/pricing", "pricing"],
@@ -46,6 +47,18 @@ const SOURCES = [
   "mobile-pentest",
   "code-review",
   "iso27001-pentest",
+  "startup-pentest",
+  "vibe-coding-security-checklist",
+  "prompt-injection-testing",
+  "saas-tenant-isolation-testing",
+  "ai-red-teaming-vs-penetration-testing",
+  "black-box-vs-white-box-penetration-testing",
+  "how-often-penetration-testing",
+  "penetration-testing-attestation-letter",
+  "api-penetration-testing-checklist",
+  "penetration-testing-process-timeline",
+  "penetration-testing-rfp-template",
+  "bug-bounty-vs-penetration-testing",
   "how-to-choose-a-penetration-testing-company",
   "mcp-server-security-testing",
   "does-soc-2-require-penetration-testing",
@@ -161,7 +174,9 @@ async function main() {
     await page.goto(origin);
     await page.locator("[data-consent-decline]").click();
 
-    for (const width of [320, 390, 768, 1440]) {
+    // Each width has its own page, so the four passes run at the same time.
+    await Promise.all([320, 390, 768, 1440].map(async width => {
+      const page = await context.newPage();
       await page.setViewportSize({ width, height: 1000 });
       for (const [pathname, source, service = "web-api"] of BUYER_ROUTES) {
         const response = await page.goto(`${origin}${pathname}`);
@@ -182,14 +197,22 @@ async function main() {
         assert.equal(await page.locator('input[name="enquiry_source"]').inputValue(), source);
         assert.equal(await page.locator("script[data-balhence-analytics]").count(), 0);
       }
+      await page.close();
       pass(`Homepage and all ${BUYER_ROUTES.length - 1} service landing pages fit ${width}px and link directly to preselected, attributed enquiries`);
-    }
+    }));
+    await page.setViewportSize({ width: 1440, height: 1000 });
 
-    for (const source of SOURCES) {
-      await page.goto(`${origin}/contact?service=web-api&source=${source}`);
-      assert.equal(await page.locator('input[name="enquiry_source"]').count(), 1);
-      assert.equal(await page.locator('input[name="enquiry_source"]').inputValue(), source);
-    }
+    const sources = [...SOURCES];
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      const page = await context.newPage();
+      while (sources.length) {
+        const source = sources.shift();
+        await page.goto(`${origin}/contact?service=web-api&source=${source}`);
+        assert.equal(await page.locator('input[name="enquiry_source"]').count(), 1);
+        assert.equal(await page.locator('input[name="enquiry_source"]').inputValue(), source);
+      }
+      await page.close();
+    }));
     pass("Every fixed editorial source label reaches the enquiry form exactly once");
 
     for (const query of ["", "?source=arbitrary-visitor-value", "?source=%3Cscript%3E", "?source=HOME-HERO", "?utm_source=untrusted-campaign"]) {

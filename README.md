@@ -19,7 +19,7 @@ This directory is the main website. The existing nested `website/`, `website-too
 - Self-hosted type in three roles: Newsreader for headlines and article prose, IBM Plex Sans for text and controls, and IBM Plex Mono for labels, data and code. The stylesheet calls the two Plex families BH Sans and BH Mono (see `vendor/fonts/README.md`). Font licenses ship with the assets; the separate CTF keeps its terminal styling in the same palette.
 - Conversational service copy and a growing article library. Research stories preserve their observation limits and redactions; guides focus on practical decisions.
 - Twelve security capability areas, with cross-disciplinary and specialist enquiries routed to a tailored scope review. AI-native positioning retains human ownership, agreed data use, and explicit project boundaries.
-- A dedicated Bug Bounty Archive at `/blogs` with first-person anonymized field notes, ten reviewed historical articles, distinct editorial covers, and local search/topic filters. Existing preparation and procurement guides remain at `/blog`.
+- A dedicated Bug Bounty Archive at `/blogs` with first-person anonymized field notes, ten reviewed historical articles, distinct editorial covers, and local search/topic filters. The 23 buyer guides and checklists are at `/blog`, grouped into four topics.
 - Motion is limited to a reading-progress line and a short entrance as content scrolls into view. Reduced-motion, slow-device and save-data preferences turn it off. No information depends on motion or pointer input.
 - Security project routing plus a six-step web/API scope planner with local draft resume, PDF export, and a reviewed handoff to the contact form. The estimator does not price or estimate specialist work.
 - Interactive synthetic report with executive, technical, remediation, and re-test views.
@@ -29,7 +29,7 @@ This directory is the main website. The existing nested `website/`, `website-too
 - An Atom feed of guides and research at `/feed.xml`, and a plain-text guide to the public pages at `/llms.txt`.
 - Copy buttons on article code samples, and a 404 page with search and popular destinations.
 - One shared footer on every page except the standalone 404 and CTF pages.
-- Six launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing and PTaaS. An ISO 27001 page completes the compliance set. A keyboard-accessible Solutions disclosure, contextual links and service-specific intake connect the pages.
+- Six launch pages cover SOC 2, compliance, PCI DSS, HIPAA, AI/LLM testing and PTaaS. An ISO 27001 page completes the compliance set, and `/penetration-testing-for-startups` matches the published prices to a company's stage. A keyboard-accessible Solutions disclosure, contextual links and service-specific intake connect the pages.
 - The site names no country as its market. The two country landing pages were retired on 30 December 2026 and their addresses forward to `/services` (see "Retiring a page"). Every page uses `lang="en"`, and no page declares a country edition or a one-country service area. Prices stay in USD.
 - Search-focused service pages for web, API, SaaS, mobile, cloud, network and AI/LLM testing and secure code review, with direct proposal requests, contextual research links, and a lower-friction enquiry form. The broader AI-native capability map remains available.
 
@@ -52,6 +52,7 @@ The homepage uses CSS and the Web Animations API, without a canvas or an animati
 | `glossary.html`, `glossary.css`, `glossary.js` | Glossary page and its local filter |
 | `search.js`, `search-index.json` | Site search dialog (loaded on demand by `app.js`) and its generated index |
 | `scripts/build_site_data.py` | Generates `search-index.json`, `feed.xml` and `llms.txt` from the published pages, and the forwarding page for each retired address |
+| `scripts/submit_indexnow.py` | Tells IndexNow search engines which pages changed, after a deployment. Prints the list unless `--send` is given |
 | `scripts/responsive_images.py` | Makes the WebP copies of article images and covers (needs Pillow) |
 | `scripts/build_fonts.py` | Makes the small `*-core.woff2` font files (needs fontTools and Brotli) |
 | `embed.css` | Placeholder shown inside an article embed until a reader loads it |
@@ -129,9 +130,23 @@ node tests/search-regression.cjs
 node tests/theme-regression.cjs
 ```
 
+They do not depend on each other, so they can also run side by side in about 20 seconds:
+
+```bash
+ls tests/*-regression.cjs | xargs -P 6 -n 1 node
+```
+
 They exercise local previews and block external traffic. GitHub Actions validates static pages, JavaScript syntax, build safeguards, and the release artifact before deployment; pull requests validate without deployment. GitHub's machine has no extra Python packages, so it skips the six archive tests that need `requirements-maintainer.txt`. Run the suite locally with those packages installed before pushing.
 
 The Python suite also checks search metadata uniqueness, ordinary-link reachability, commercial page schema and enquiry routes, sitemap/article date consistency, visible FAQ/schema parity, contextual incoming links, one language tag with no country targeting, and the retired addresses. The search-intent map, Search Console setup, real inbox checks and lead measurement are in `SEO-GROWTH.md`, a local working file that Git ignores. No rankings or enquiry volume are guaranteed.
+
+### Adding a guide
+
+1. Copy a recent guide in `insights/`. Give it its own title, description, `h1`, dates and `Article` data; the visible date, `dateModified` and the sitemap date must match.
+2. Add a variant to `og-generate.js` and capture its card (see "Visual identity").
+3. Add the page and its card to `PUBLIC_FILES` in `build_public.py`, the address to `sitemap.xml`, and a card plus a `hasPart` entry to `blog.html`.
+4. Link to it from at least two related pages, inside a sentence rather than a list of links.
+5. Run `python3 scripts/build_site_data.py`, then the checks above. Any price must already be on `/pricing`, or be listed in `PRICE_EXAMPLES` in `tests/test_page_delivery.py` with the sum that produces it.
 
 ### Refreshing the first-party research archive
 
@@ -172,6 +187,8 @@ GitHub Pages cannot send a server redirect, so a retired address keeps a small p
 
 `verify_site.py` then fails on any link to the retired address, on a forwarding page that does not match its entry, and on a refresh anywhere else.
 
+`insights/index.html` and `research/index.html` use the same mechanism. Without them the two folder addresses returned a 404, because GitHub Pages sends `/insights` to `/insights/`. They forward to `/blog` and `/blogs`.
+
 ## Visual identity - 30 December 2026
 
 The site reads as an evidence file: black ink ground, paper-coloured type, hairline rules and one highlighter. The light theme is the same page in reverse.
@@ -182,6 +199,7 @@ The site reads as an evidence file: black ink ground, paper-coloured type, hairl
 - **Sheets:** a picture of a printed page, such as the sample report page, stays paper in both themes.
 - **Shapes:** corners are square, and there are no shadows, glows or decorative gradients. Groups of cards share one ruled grid instead of floating separately.
 - **Type:** Newsreader at weight 400 for `h1`, `h2` and research titles; the sans for `h3`, `h4`, text and controls; the mono, in capitals with letter spacing, for labels and metadata.
+- **Tables on phones:** a table with two columns fits the screen. A wider one becomes one block per row, with each value labelled by its column title. `flow.js` adds the labels, so every wide table needs a `caption` and a header row of `th scope="col"` cells. Without JavaScript the table keeps its columns and scrolls sideways.
 - **Research covers:** archive thumbnails and article covers are shown in greyscale by CSS. The files keep their colour for social previews, and screenshots inside an article keep their colour.
 - **Social cards:** they come from `og-generate.html`. Open it through the local preview (add `?variant=` and a name from `og-generate.js` for a guide's card) and capture `#og-card` at 1200x630.
 
@@ -222,6 +240,15 @@ After removing visible controls and pointer/click effects, targeted browser chec
 ## Publishing
 
 Set GitHub Pages source to **GitHub Actions** before pushing. Publish the generated artifact, never the repository root. With **Deploy from a branch**, GitHub publishes the whole repository on every push, without running the checks. A local build verifies the artifact; confirm the Actions deployment separately after pushing.
+
+After a deployment has finished, Bing and the other IndexNow engines can be told what changed. The first command only prints the list. The second sends those public addresses and the public key file's name to `api.indexnow.org`, after checking that the new sitemap is live:
+
+```bash
+python3 scripts/submit_indexnow.py --since YYYY-MM-DD
+python3 scripts/submit_indexnow.py --since YYYY-MM-DD --send
+```
+
+Google does not take part in IndexNow; use Search Console for it.
 
 Use HTTPS and appropriate response headers in production. The preview demonstrates defensive headers; the production host must provide them. Confirm the configured origin, form delivery, and externally shared business claims before publishing.
 

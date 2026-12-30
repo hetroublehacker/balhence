@@ -23,14 +23,27 @@ PUBLIC_FILES = (
     "compliance-checkbox-pentest.html",
     "insights/does-soc-2-require-penetration-testing.html",
     "insights/how-to-choose-a-penetration-testing-company.html",
+    "insights/index.html",
     "insights/how-to-plan-llm-security-testing.html",
     "insights/mcp-server-security-testing.html",
     "insights/pci-dss-network-segmentation-testing.html",
     "insights/ptaas-vs-annual-penetration-test.html",
     "insights/vulnerability-assessment-vs-penetration-testing.html",
+    "insights/vibe-coding-security-checklist.html",
+    "insights/saas-tenant-isolation-testing.html",
+    "insights/prompt-injection-testing.html",
+    "insights/penetration-testing-rfp-template.html",
+    "insights/penetration-testing-process-timeline.html",
+    "insights/penetration-testing-attestation-letter.html",
+    "insights/how-often-penetration-testing.html",
+    "insights/bug-bounty-vs-penetration-testing.html",
+    "insights/black-box-vs-white-box-penetration-testing.html",
+    "insights/api-penetration-testing-checklist.html",
+    "insights/ai-red-teaming-vs-penetration-testing.html",
     "pci-dss-penetration-testing.html",
     "network-penetration-testing.html",
     "penetration-testing-as-a-service.html",
+    "penetration-testing-for-startups.html",
     "penetration-testing-services-usa.html",
     "soc-2-penetration-testing.html",
 
@@ -249,6 +262,7 @@ PUBLIC_FILES = (
     "research/find-secret-api-keys.html",
     "research/first-bounty-target.html",
     "research/http-request-smuggling-plain-english.html",
+    "research/index.html",
     "research/inspect-element-bounty.html",
     "research/tale-of-my-first-xss.html",
     "insights/private-response-cache-boundary.html",
@@ -268,6 +282,22 @@ PUBLIC_FILES = (
     "og-choose-pentest-company.png",
     "og-compliance-checkbox-pentest.png",
     "og-image.png",
+    "og-vibe-coding-security.png",
+    "og-tenant-isolation-testing.png",
+    "og-soc-2-pentest.png",
+    "og-ptaas-vs-annual-pentest.png",
+    "og-prompt-injection-testing.png",
+    "og-pentest-rfp-template.png",
+    "og-pentest-process-timeline.png",
+    "og-pci-segmentation-testing.png",
+    "og-llm-pentest-planning.png",
+    "og-how-often-pentest.png",
+    "og-bug-bounty-vs-pentest.png",
+    "og-black-box-white-box.png",
+    "og-attestation-letter.png",
+    "og-assessment-vs-pentest.png",
+    "og-api-pentest-checklist.png",
+    "og-ai-red-teaming.png",
     "og-mcp-security-testing.png",
     "og-pentest-cost-scope.png",
     "og-pentest-report.png",
@@ -322,6 +352,9 @@ PUBLIC_FILE_SET = frozenset(PUBLIC_FILES)
 REDIRECTS = {
     "penetration-testing-india.html": "services.html",
     "penetration-testing-services-usa.html": "services.html",
+    # Folder addresses that readers reach by shortening an article's URL.
+    "insights/index.html": "blog.html",
+    "research/index.html": "blogs.html",
 }
 PUBLIC_TEXT_SUFFIXES = frozenset({
     ".css", ".html", ".js", ".json", ".mjs", ".svg", ".txt", ".webmanifest", ".xml",
@@ -338,6 +371,8 @@ def public_path(relative: str) -> str:
     """Return the canonical public path for one allowlisted source file."""
     if relative == "index.html":
         return "/"
+    if relative.endswith("/index.html"):
+        return f"/{relative.removesuffix('index.html')}"
     if relative.endswith(".html"):
         return f"/{relative[:-5]}"
     return f"/{relative}"
@@ -357,6 +392,10 @@ def public_file_for_path(path: str, files: frozenset[str] | set[str] | None = No
         return relative
     if relative and not relative.endswith("/") and f"{relative}.html" in files:
         return f"{relative}.html"
+    # GitHub Pages answers a folder address with the folder's own index page.
+    folder_index = f"{relative.rstrip('/')}/index.html"
+    if folder_index in files:
+        return folder_index
     return relative
 
 

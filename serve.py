@@ -13,7 +13,7 @@ import functools
 import ipaddress
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from build_public import PUBLIC_FILE_SET, public_file_for_path, public_source
@@ -64,9 +64,10 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         # Reject traversal and ambiguous spellings before pathlib normalizes them.
         if any(part in {".", ".."} for part in decoded.split("/")):
             return None
-        if "//" in decoded or (decoded.endswith("/") and decoded != "/"):
+        if "//" in decoded:
             return None
-        relative = public_file_for_path(PurePosixPath(decoded).as_posix())
+        # A trailing slash only resolves for a folder that publishes its own index page.
+        relative = public_file_for_path(decoded)
         if relative not in PUBLIC_FILE_SET:
             return None
 

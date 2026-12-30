@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" class="has-article-flow">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://giscus.app; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; frame-src https://giscus.app; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Test SaaS Tenant Isolation: 16 Checks | Balhence</title>
+  <meta name="description" content="Test whether one customer can reach another customer&#x27;s data in your SaaS product. Two test workspaces, 16 places to check, a worked example and a test to keep.">
+  <meta name="author" content="Balhence">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://balhence.com/insights/saas-tenant-isolation-testing">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Balhence">
+  <meta property="og:title" content="How to Test SaaS Tenant Isolation: 16 Places to Check">
+  <meta property="og:description" content="Test whether one customer can reach another customer&#x27;s data in your SaaS product. Two test workspaces, 16 places to check, a worked example and a test to keep.">
+  <meta property="og:url" content="https://balhence.com/insights/saas-tenant-isolation-testing">
+  <meta property="og:image" content="https://balhence.com/og-tenant-isolation-testing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="SaaS tenant isolation testing guide with 16 places to check, by Balhence">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Test SaaS Tenant Isolation: 16 Places to Check">
+  <meta name="twitter:description" content="Test whether one customer can reach another customer&#x27;s data in your SaaS product. Two test workspaces, 16 places to check, a worked example and a test to keep.">
+  <meta name="twitter:image" content="https://balhence.com/og-tenant-isolation-testing.png">
+  <meta name="twitter:image:alt" content="SaaS tenant isolation testing guide with 16 places to check, by Balhence">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/motion.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://balhence.com/#organization",
+      "name": "Balhence",
+      "url": "https://balhence.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://balhence.com/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://balhence.com/insights/saas-tenant-isolation-testing#article",
+      "url": "https://balhence.com/insights/saas-tenant-isolation-testing",
+      "mainEntityOfPage": "https://balhence.com/insights/saas-tenant-isolation-testing",
+      "headline": "How to test tenant isolation in a SaaS product",
+      "description": "Test whether one customer can reach another customer's data in your SaaS product. Two test workspaces, 16 places to check, a worked example and a test to keep.",
+      "image": "https://balhence.com/og-tenant-isolation-testing.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "SaaS security testing guide",
+      "author": {
+        "@id": "https://balhence.com/#organization",
+        "url": "https://balhence.com/about"
+      },
+      "publisher": {
+        "@id": "https://balhence.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balhence.com/insights/saas-tenant-isolation-testing#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balhence.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://balhence.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SaaS tenant isolation testing",
+          "item": "https://balhence.com/insights/saas-tenant-isolation-testing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://balhence.com/insights/saas-tenant-isolation-testing#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is tenant isolation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the set of controls that stops one customer of a shared product from seeing or changing another customer's data. It covers the application, database, files, jobs, caches and support tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an automated scanner find tenant isolation problems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rarely on its own. A scanner does not know which customer should see which record. Tools can help once you give them two accounts and a list of IDs that must stay separate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are random IDs enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They make guessing harder, but IDs leak through links, exports, logs and shared screens. The server must still check who is asking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should our tester get two workspaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with an administrator and a member in each one. Without two, the most important test of a SaaS product cannot be done properly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a SaaS penetration test cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our SaaS pentest starts at $5,500 for one product with single sign-on, up to two material integrations, up to four agreed roles and two controlled tenants. The pentest cost guide explains what changes the price."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <nav class="container nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a>
+      <div class="nav-menu" id="primary-menu" data-menu>
+        <ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul>
+        <a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <header class="article-hero">
+        <div class="container-narrow">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Guides</a><span aria-hidden="true">/</span><span aria-current="page">SaaS tenant isolation testing</span></nav>
+          <span class="eyebrow">SaaS security / test method</span>
+          <h1>How to test tenant isolation in a SaaS product</h1>
+          <p class="article-deck">Your customers share one product. This is how to check that they never share data.</p>
+          <div class="article-byline"><span>By <a href="/about">Balhence</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>6 min read</span></div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container article-layout">
+          <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#answer">The short answer</a>
+            <a href="#setup">Build two workspaces</a>
+            <a href="#places">16 places to check</a>
+            <a href="#example">A worked example</a>
+            <a href="#rls">What database rules miss</a>
+            <a href="#models">Shared or separate</a>
+            <a href="#keep">Keep the test</a>
+            <a href="#fix">Fix it once</a>
+            <a href="#faq">Questions</a>
+          </nav>
+
+          <div class="article-content">
+            <h2 id="answer">The short answer</h2>
+
+            <p>Create two customer workspaces that you control. Put a unique marker in every kind of record in the first one. Then sign in to the second and try to read, change, attach, export and search for those markers. Repeat this in the places where data moves without a user, such as background jobs, caches, emails and AI search. Any marker that crosses over is a failure.</p>
+
+            <p>A tenant is one customer with its own users and data. Most SaaS products keep many tenants in the same application, so one missing check can expose a customer to another customer. OWASP lists the general version of this problem, broken object level authorization, as the <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="noopener">first risk for APIs</a>.</p>
+
+            <h2 id="setup">Build two workspaces you can tell apart</h2>
+
+            <ul>
+              <li>Create workspace A and workspace B in a test environment.</li>
+              <li>Add an administrator and a normal member to each one.</li>
+              <li>Give every record in A a marker, such as <code>TENANT-A-7731</code>. Do the same for B.</li>
+              <li>Cover every type of data: records, comments, files, invoices, API keys, webhooks, reports and saved searches.</li>
+              <li>Write down the ID of each marked record. You will use A's IDs while signed in to B.</li>
+            </ul>
+
+            <p>Use invented data only. You then know that any marker in the wrong place is a real result, and nobody's private data is involved.</p>
+
+            <h2 id="places">16 places where tenant data can mix</h2>
+
+            <p>Start with the first group. Most teams test it, and it is still worth repeating. The second and third groups are easier to miss.</p>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Places where one tenant can read another tenant's data">
+              <table class="scope-table">
+                <caption>Reading another tenant's data</caption>
+                <thead><tr><th scope="col">Place</th><th scope="col">What to try from workspace B</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1. Direct links and API reads</th><td>Open A's record IDs in the page address and in the API.</td></tr>
+                  <tr><th scope="row">2. Lists, filters and search</th><td>Search for A's marker. Change any workspace or customer ID in the request.</td></tr>
+                  <tr><th scope="row">3. Linked records</th><td>Open a record of your own that points to one of A's comments, files or users.</td></tr>
+                  <tr><th scope="row">4. Files and previews</th><td>Open A's file links, thumbnails and generated PDFs, signed in as B and signed out.</td></tr>
+                  <tr><th scope="row">5. Counts and error messages</th><td>Compare the reply for A's ID with the reply for a made-up ID. A difference shows that the record exists.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Places where one tenant can change another tenant's data">
+              <table class="scope-table">
+                <caption>Changing or using another tenant's data</caption>
+                <thead><tr><th scope="col">Place</th><th scope="col">What to try from workspace B</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">6. Update and delete</th><td>Send a change to A's ID, then check the record in A.</td></tr>
+                  <tr><th scope="row">7. Attach and move</th><td>Create something in B that refers to A's file, project or user.</td></tr>
+                  <tr><th scope="row">8. Batch requests</th><td>Mix one of your IDs with one of A's in the same request.</td></tr>
+                  <tr><th scope="row">9. Invites and roles</th><td>Use B's invite, role or group ID on a member of A.</td></tr>
+                  <tr><th scope="row">10. Integrations and webhooks</th><td>Connect B to a key, channel or address that belongs to A.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Shared parts that can mix tenant data">
+              <table class="scope-table">
+                <caption>Shared parts that work without a user</caption>
+                <thead><tr><th scope="col">Place</th><th scope="col">What to check</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">11. Background jobs and exports</th><td>Start an export in B, change the workspace value, and look inside the finished file.</td></tr>
+                  <tr><th scope="row">12. Caches</th><td>Open a private page as A and then as B. Compare the content and the cache headers.</td></tr>
+                  <tr><th scope="row">13. Emails and notifications</th><td>Trigger the same event in both workspaces. Check recipients, links and content.</td></tr>
+                  <tr><th scope="row">14. Search index and analytics</th><td>Search for A's marker where data is copied: search, dashboards and reports.</td></tr>
+                  <tr><th scope="row">15. AI search and memory</th><td>Ask B's assistant about A's marker. Our <a href="/insights/prompt-injection-testing">prompt injection guide</a> has more cases.</td></tr>
+                  <tr><th scope="row">16. Support and admin tools</th><td>Sign in as support for A and switch to B. Check that nothing from A stays open.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Do each check three times: as an administrator of B, as a normal member of B, and with an API key that belongs to B.</p>
+
+            <h2 id="example">A worked example: safe to read, unsafe to attach</h2>
+
+            <p>This is an invented invoice product. The direct test passes. B asks for A's file and is refused.</p>
+
+            <figure class="code-sample"><figcaption>Direct read, signed in to workspace B</figcaption><pre><code>GET /api/files/file_A81 HTTP/1.1
+Host: app.example.test
+Authorization: Bearer WORKSPACE_B_TOKEN
+
+HTTP/1.1 404 Not Found</code></pre></figure>
+
+            <p>Many tests stop here. But another route accepts a file ID too. It adds a file to an invoice that B owns.</p>
+
+            <figure class="code-sample"><figcaption>Attach the same file to B's own invoice</figcaption><pre><code>POST /api/invoices/inv_B12/attachments HTTP/1.1
+Host: app.example.test
+Authorization: Bearer WORKSPACE_B_TOKEN
+Content-Type: application/json
+
+{"file_id": "file_A81"}
+
+HTTP/1.1 201 Created
+
+{"id": "att_390", "name": "TENANT-A-7731.pdf", "url": "/download/att_390"}</code></pre></figure>
+
+            <p>The server checked that the invoice belongs to B. It never checked the file. B now has a working download link for A's document.</p>
+
+            <p>The lesson is to test every place that accepts an ID, not only the page that shows the record. Our field notes describe the same pattern in <a href="/insights/async-export-authorization">delayed exports</a>, <a href="/insights/mixed-batch-authorization">batch requests</a> and <a href="/insights/private-response-cache-boundary">cached responses</a>.</p>
+
+            <h2 id="rls">What database rules do not solve</h2>
+
+            <p>Row level security lets the database decide which rows a request may see. It is a strong second lock, because it still works when a developer forgets a filter. It has limits:</p>
+
+            <ul>
+              <li>In PostgreSQL, <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">superusers and roles with <code>BYPASSRLS</code> skip the rules</a>. Table owners usually do too, unless you force the rules on them. Check which role your application uses.</li>
+              <li>The rule trusts the tenant ID that it is given. If that value comes from a request header, the attacker can choose it.</li>
+              <li>Jobs and scripts often run with a powerful account. Give them the tenant of the task they are working on.</li>
+              <li>Files, caches, search indexes and emails sit outside the database, so the rule does not reach them.</li>
+            </ul>
+
+            <p>OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html" rel="noopener">multi-tenant security cheat sheet</a> adds a useful reminder: hard-to-guess IDs are not a permission check.</p>
+
+            <h2 id="models">Shared tables or separate databases</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="How the storage model changes the tenant isolation test">
+              <table class="scope-table">
+                <caption>How the storage model changes the test</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">What it helps with</th><th scope="col">What still needs testing</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Shared tables with a tenant column</th><td>Simple to run and to update.</td><td>Every query, job and report. One missing filter is enough.</td></tr>
+                  <tr><th scope="row">A schema for each tenant</th><td>A forgotten filter does less harm.</td><td>How the application picks the schema, and which shared tables remain.</td></tr>
+                  <tr><th scope="row">A database for each tenant</th><td>Strongest separation of stored data.</td><td>Connection choice, shared files, caches, search, support tools and administrator access.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Separate databases reduce one kind of mistake. They do not remove the shared application in front of them, so the 16 places still apply.</p>
+
+            <h2 id="keep">Keep the check as an automated test</h2>
+
+            <p>When a manual check is done, turn it into a test that runs on every change. This one uses Python and pytest. The paths and names are examples.</p>
+
+            <figure class="code-sample"><figcaption>Tenant isolation test</figcaption><pre data-copy-label="test"><code>import pytest
+
+READS = [
+    "/api/files/{file}",
+    "/api/invoices/{invoice}",
+    "/api/reports/{report}",
+]
+
+@pytest.mark.parametrize("path", READS)
+def test_other_tenant_cannot_read(client_b, tenant_a, path):
+    response = client_b.get(path.format(**tenant_a.ids))
+    assert response.status_code == 404
+    assert tenant_a.marker not in response.text
+
+def test_other_tenant_cannot_attach_file(client_b, tenant_a, tenant_b):
+    response = client_b.post(
+        f"/api/invoices/{tenant_b.ids['invoice']}/attachments",
+        json={"file_id": tenant_a.ids["file"]},
+    )
+    assert response.status_code in (403, 404)
+    assert tenant_a.marker not in response.text</code></pre></figure>
+
+            <p>Make the list grow by itself. Fail the build when a new route accepts an ID and has no isolation test.</p>
+
+            <h2 id="fix">Fix it in one place</h2>
+
+            <ol>
+              <li>Take the tenant from the verified session, never from the address, header or request body.</li>
+              <li>Load every record through a function that always includes the tenant.</li>
+              <li>Check every ID in a request, including the ones inside lists and attachments.</li>
+              <li>Store the tenant with each job, cache key, file path and search entry, and check it again when they are used.</li>
+              <li>Return the same answer for "not yours" and "does not exist".</li>
+              <li>Add database rules as the second lock.</li>
+            </ol>
+
+            <h2 id="faq">Tenant isolation testing: FAQ</h2>
+
+            <div class="faq-list">
+              <details class="faq-item"><summary>What is tenant isolation?</summary><p>It is the set of controls that stops one customer of a shared product from seeing or changing another customer's data. It covers the application, database, files, jobs, caches and support tools.</p></details>
+              <details class="faq-item"><summary>Can an automated scanner find tenant isolation problems?</summary><p>Rarely on its own. A scanner does not know which customer should see which record. Tools can help once you give them two accounts and a list of IDs that must stay separate.</p></details>
+              <details class="faq-item"><summary>Are random IDs enough?</summary><p>No. They make guessing harder, but IDs leak through links, exports, logs and shared screens. The server must still check who is asking.</p></details>
+              <details class="faq-item"><summary>Should our tester get two workspaces?</summary><p>Yes, with an administrator and a member in each one. Without two, the most important test of a SaaS product cannot be done properly.</p></details>
+              <details class="faq-item"><summary>How much does a SaaS penetration test cost?</summary><p>Our <a href="/saas-penetration-testing">SaaS pentest</a> starts at $5,500 for one product with single sign-on, up to two material integrations, up to four agreed roles and two controlled tenants. The <a href="/insights/web-api-pentest-cost-scope-guide">pentest cost guide</a> explains what changes the price.</p></details>
+            </div>
+
+            <section class="article-cta" aria-labelledby="article-cta-title">
+              <h2 id="article-cta-title">Have your tenant boundary tested</h2>
+              <p>Tell us how customers are separated and which parts of the product they share. No customer data is needed.</p>
+              <a class="btn btn-primary btn-flow" data-track="article_tenant_isolation_contact" href="/contact?service=web-api&amp;source=saas-tenant-isolation-testing">Request a SaaS pentest <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a>
+              <a class="btn btn-secondary" href="/saas-penetration-testing">See SaaS testing</a>
+            </section>
+
+            <h2 id="related-guides">Keep reading</h2>
+            <ul>
+              <li><a href="/insights/api-penetration-testing-checklist">API penetration testing checklist</a></li>
+              <li><a href="/insights/saas-vapt-readiness-checklist">SaaS pentest readiness checklist</a></li>
+              <li><a href="/insights/draft-write-authorization">Field note: the draft you could change but could not read</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script><script src="/flow.js?v=20261230c"></script>
+  <script src="/article-engagement.js?v=20261230b"></script>
+</body>
+</html>

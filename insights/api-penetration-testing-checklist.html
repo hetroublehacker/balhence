@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" class="has-article-flow">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://giscus.app; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; frame-src https://giscus.app; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Penetration Testing Checklist: 30 Checks | Balhence</title>
+  <meta name="description" content="30 API security checks grouped by the OWASP API Security Top 10, with what to try, a safe result for each one, GraphQL extras and a worked example.">
+  <meta name="author" content="Balhence">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://balhence.com/insights/api-penetration-testing-checklist">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Balhence">
+  <meta property="og:title" content="API Penetration Testing Checklist: 30 Checks">
+  <meta property="og:description" content="30 API security checks grouped by the OWASP API Security Top 10, with what to try, a safe result for each one, GraphQL extras and a worked example.">
+  <meta property="og:url" content="https://balhence.com/insights/api-penetration-testing-checklist">
+  <meta property="og:image" content="https://balhence.com/og-api-pentest-checklist.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="API penetration testing checklist with 30 checks, by Balhence">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API Penetration Testing Checklist: 30 Checks">
+  <meta name="twitter:description" content="30 API security checks grouped by the OWASP API Security Top 10, with what to try, a safe result for each one, GraphQL extras and a worked example.">
+  <meta name="twitter:image" content="https://balhence.com/og-api-pentest-checklist.png">
+  <meta name="twitter:image:alt" content="API penetration testing checklist with 30 checks, by Balhence">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/motion.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://balhence.com/#organization",
+      "name": "Balhence",
+      "url": "https://balhence.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://balhence.com/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://balhence.com/insights/api-penetration-testing-checklist#article",
+      "url": "https://balhence.com/insights/api-penetration-testing-checklist",
+      "mainEntityOfPage": "https://balhence.com/insights/api-penetration-testing-checklist",
+      "headline": "API penetration testing checklist: 30 checks to run",
+      "description": "30 API security checks grouped by the OWASP API Security Top 10, with what to try, a safe result for each one, GraphQL extras and a worked example.",
+      "image": "https://balhence.com/og-api-pentest-checklist.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "API security testing guide",
+      "author": {
+        "@id": "https://balhence.com/#organization",
+        "url": "https://balhence.com/about"
+      },
+      "publisher": {
+        "@id": "https://balhence.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balhence.com/insights/api-penetration-testing-checklist#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balhence.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://balhence.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "API pentest checklist",
+          "item": "https://balhence.com/insights/api-penetration-testing-checklist"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://balhence.com/insights/api-penetration-testing-checklist#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is API penetration testing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a test in which a person tries to misuse an API: read other users' data, skip steps, gain rights or overload costly features. The result is a report with reproducible evidence and fixes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I test first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test who can open what. Take two accounts, swap record IDs and repeat every request that reads or changes data. This is where the most serious problems tend to be."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need our API documentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps a lot. An OpenAPI file or a collection of requests lets the tester spend less time finding routes. We can also work from recorded app traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we run these checks ourselves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in a test environment. Checks 1 to 9 are the best place to start, because they need knowledge of your product more than special tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does an API penetration test cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our web and API pentest starts at $3,500 for one application with its APIs, up to three roles and up to two tenants. See API penetration testing for the coverage."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <nav class="container nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a>
+      <div class="nav-menu" id="primary-menu" data-menu>
+        <ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul>
+        <a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <header class="article-hero">
+        <div class="container-narrow">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Guides</a><span aria-hidden="true">/</span><span aria-current="page">API pentest checklist</span></nav>
+          <span class="eyebrow">API security / checklist</span>
+          <h1>API penetration testing checklist: 30 checks to run</h1>
+          <p class="article-deck">Three checks for each risk in the OWASP API Security Top 10. Each one says what to try and what should happen.</p>
+          <div class="article-byline"><span>By <a href="/about">Balhence</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>6 min read</span></div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container article-layout">
+          <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#before">Before you start</a>
+            <a href="#access">Who can open what</a>
+            <a href="#identity">Sign-in and tokens</a>
+            <a href="#limits">Limits and abuse</a>
+            <a href="#server">Server and setup</a>
+            <a href="#graphql">Extra checks for GraphQL</a>
+            <a href="#example">A worked example</a>
+            <a href="#tools">What tools cannot know</a>
+            <a href="#record">Record each result</a>
+            <a href="#faq">Questions</a>
+          </nav>
+
+          <div class="article-content">
+            <p>Most serious API problems are missing permission checks. The request is valid, the user is signed in, and the server never asks whether this user may touch this record. So start with two accounts and swap their IDs. Then work through sign-in, limits and setup.</p>
+
+            <p>The list follows the <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="noopener">OWASP API Security Top 10 (2023)</a>, with three checks for each risk. Test only an API that you own or have written permission to test.</p>
+
+            <h2 id="before">Before you start</h2>
+
+            <ul class="check-list">
+              <li>Two accounts for each role, in two separate customers or workspaces</li>
+              <li>A list of every route, including old versions, mobile routes and partner routes</li>
+              <li>The API description, such as an OpenAPI file, or recorded traffic from the app</li>
+              <li>Marked test records, so that you recognize another user's data</li>
+              <li>Agreed request limits, and a contact who can stop the test</li>
+            </ul>
+
+            <h2 id="access">Who can open what</h2>
+
+            <p>These nine checks find the problems that matter most. Give them the largest share of your time.</p>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="API checks for access to records, fields and functions">
+              <table class="scope-table">
+                <caption>Records, fields and functions</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">What to try</th><th scope="col">A safe result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1. Read another user's record</th><td>Use an ID that belongs to account B while signed in as account A.</td><td>Refused, with no detail about the record.</td></tr>
+                  <tr><th scope="row">2. Change or delete it</th><td>Repeat with every method that changes data.</td><td>Refused, and the record in B is unchanged.</td></tr>
+                  <tr><th scope="row">3. Reach it another way</th><td>Use the ID in a filter, an export, a batch or a nested object.</td><td>Every route repeats the same check.</td></tr>
+                  <tr><th scope="row">4. Read hidden fields</th><td>Compare the full reply with what the screen shows.</td><td>Only fields that this role needs.</td></tr>
+                  <tr><th scope="row">5. Write protected fields</th><td>Add fields such as <code>role</code>, <code>price</code> or <code>verified</code> to an update.</td><td>Ignored or refused.</td></tr>
+                  <tr><th scope="row">6. Change fields too late</th><td>Edit an approved or paid record.</td><td>Refused, because the state no longer allows it.</td></tr>
+                  <tr><th scope="row">7. Call admin routes</th><td>Send an administrator's request with a normal user's token.</td><td>Refused by the server.</td></tr>
+                  <tr><th scope="row">8. Switch the method</th><td>Change <code>GET</code> to <code>PUT</code>, <code>PATCH</code> or <code>DELETE</code> on known routes.</td><td>Refused, unless this role may use it.</td></tr>
+                  <tr><th scope="row">9. Guess related routes</th><td>Replace <code>/users/me</code> with <code>/users</code> or <code>/admin/users</code>.</td><td>Refused, or not found.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Checks 1 to 3 cover broken object level authorization, 4 to 6 cover object properties, and 7 to 9 cover functions. The <a href="/glossary#term-bola">glossary</a> explains the terms. For products with customer workspaces, continue with our <a href="/insights/saas-tenant-isolation-testing">tenant isolation guide</a>.</p>
+
+            <h2 id="identity">Sign-in and tokens</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="API checks for sign-in and tokens">
+              <table class="scope-table">
+                <caption>Broken authentication</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">What to try</th><th scope="col">A safe result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">10. Slow down guessing</th><td>Send many wrong passwords or codes for one account.</td><td>Attempts are slowed or stopped, and the real user is not locked out forever.</td></tr>
+                  <tr><th scope="row">11. Check token rules</th><td>Use an expired token, a changed token and a token for another service.</td><td>All three are refused.</td></tr>
+                  <tr><th scope="row">12. End the session</th><td>Reuse an old token after sign-out, a password change and a role change.</td><td>It stops working within the time that your policy promises.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="limits">Limits and abuse</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="API checks for limits and business abuse">
+              <table class="scope-table">
+                <caption>Resource use and business flows</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">What to try</th><th scope="col">A safe result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">13. Ask for too much</th><td>Request a very large page size, date range or file.</td><td>The server applies its own maximum.</td></tr>
+                  <tr><th scope="row">14. Repeat costly work</th><td>Start the same report, email or AI request many times.</td><td>A limit stops it before the bill grows.</td></tr>
+                  <tr><th scope="row">15. Send heavy input</th><td>Send deeply nested or very long input, within your agreed limits.</td><td>Refused early, and other users notice nothing.</td></tr>
+                  <tr><th scope="row">16. Automate a valuable flow</th><td>Repeat sign-up, booking or voucher use with a script.</td><td>Unusual use is slowed, checked or blocked.</td></tr>
+                  <tr><th scope="row">17. Repeat a one-time action</th><td>Send the same refund or voucher request twice at the same moment.</td><td>It happens once.</td></tr>
+                  <tr><th scope="row">18. Skip a step</th><td>Call the last step of a process without the steps before it.</td><td>Refused, because the server checks the order.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="server">Server, setup and outside services</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="API checks for server requests, setup, inventory and outside services">
+              <table class="scope-table">
+                <caption>SSRF, configuration, inventory and outside services</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">What to try</th><th scope="col">A safe result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">19. Make the server fetch an address</th><td>Give a web address you control to import, webhook and preview features.</td><td>Only allowed destinations are contacted.</td></tr>
+                  <tr><th scope="row">20. Point it inside</th><td>In a test environment, use an agreed internal test address.</td><td>Refused before any connection.</td></tr>
+                  <tr><th scope="row">21. Follow redirects</th><td>Use an allowed address that redirects to a refused one.</td><td>The new address is checked too.</td></tr>
+                  <tr><th scope="row">22. Read the errors</th><td>Send broken input and look at the reply.</td><td>A short message with no paths, queries or versions.</td></tr>
+                  <tr><th scope="row">23. Check browser rules</th><td>Call the API from a page on another domain.</td><td>Only trusted origins can read private replies.</td></tr>
+                  <tr><th scope="row">24. Look for open tools</th><td>Search for test pages, debug routes and public documentation of private routes.</td><td>Private tools need sign-in, or are not reachable.</td></tr>
+                  <tr><th scope="row">25. Find old versions</th><td>Try <code>/v1</code> when the app uses <code>/v2</code>.</td><td>Removed, or protected in the same way.</td></tr>
+                  <tr><th scope="row">26. Compare environments</th><td>Look for test or staging copies with real data.</td><td>No real data, and no public access.</td></tr>
+                  <tr><th scope="row">27. Check the route list</th><td>Compare the documented routes with real traffic.</td><td>Every route has an owner and a reason.</td></tr>
+                  <tr><th scope="row">28. Distrust partner data</th><td>Return unexpected values from a test copy of a partner service.</td><td>The values are checked like user input.</td></tr>
+                  <tr><th scope="row">29. Fake a webhook</th><td>Send an event without a valid signature, then replay an old one.</td><td>Both are refused.</td></tr>
+                  <tr><th scope="row">30. Break the partner</th><td>Make the outside service slow, wrong or unavailable.</td><td>Your API fails safely and does not approve by default.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="graphql">Extra checks for GraphQL</h2>
+
+            <ul>
+              <li>Ask for the same private record through different paths, such as a user, their team and a comment.</li>
+              <li>Send many aliases of one query to get around a request limit.</li>
+              <li>Test the permission check on nested fields, not only on the first object.</li>
+              <li>Check whether schema details are public, and whether that is intended.</li>
+              <li>Set limits for depth and cost, then test queries just above them.</li>
+            </ul>
+
+            <h2 id="example">A worked example: one extra field</h2>
+
+            <p>This is an invented API. A member may change their display name. The normal request has one field. The test adds a second one.</p>
+
+            <figure class="code-sample"><figcaption>Update a profile with one extra field</figcaption><pre><code>PATCH /api/v2/users/me HTTP/1.1
+Host: api.example.test
+Authorization: Bearer MEMBER_TOKEN
+Content-Type: application/json
+
+{"display_name": "Test Member", "workspace_role": "owner"}
+
+HTTP/1.1 200 OK
+
+{"display_name": "Test Member", "workspace_role": "owner"}</code></pre></figure>
+
+            <p>The server saved both fields. The member now owns the workspace. To confirm the finding, send a harmless request that only an owner may make, then restore the original role.</p>
+
+            <p>A good fix lists the fields that each role may change, and ignores or refuses everything else. A test for the same request should stay in your build.</p>
+
+            <h2 id="tools">What automated tools cannot know</h2>
+
+            <p>Scanners are useful for errors, versions, headers and known weaknesses. They cannot decide whether an answer was allowed. When one user receives another user's invoice, a scanner sees a normal reply with status 200.</p>
+
+            <p>Give your tools two accounts and clear rules, and they can repeat many of these checks. A person still has to decide who should see what, and how two small problems combine.</p>
+
+            <h2 id="record">Record each result</h2>
+
+            <figure class="code-sample is-text"><figcaption>Record for one API check</figcaption><pre data-copy-label="record"><code>Check:       3, reach the record another way
+Route:       POST /api/v2/exports
+Accounts:    member A (workspace 1), member B (workspace 2)
+Request:     the export filter contains an invoice ID from workspace 2
+Expected:    refused
+Actual:      the export contains invoice B-2041
+Effect:      any member can read invoices of other customers
+Evidence:    request, reply, exported file, time
+Cleanup:     export deleted, no data kept</code></pre></figure>
+
+            <h2 id="faq">API penetration testing: FAQ</h2>
+
+            <div class="faq-list">
+              <details class="faq-item"><summary>What is API penetration testing?</summary><p>It is a test in which a person tries to misuse an API: read other users' data, skip steps, gain rights or overload costly features. The result is a report with reproducible evidence and fixes.</p></details>
+              <details class="faq-item"><summary>What should I test first?</summary><p>Test who can open what. Take two accounts, swap record IDs and repeat every request that reads or changes data. This is where the most serious problems tend to be.</p></details>
+              <details class="faq-item"><summary>Do you need our API documentation?</summary><p>It helps a lot. An OpenAPI file or a collection of requests lets the tester spend less time finding routes. We can also work from recorded app traffic.</p></details>
+              <details class="faq-item"><summary>Can we run these checks ourselves?</summary><p>Yes, in a test environment. Checks 1 to 9 are the best place to start, because they need knowledge of your product more than special tools.</p></details>
+              <details class="faq-item"><summary>How much does an API penetration test cost?</summary><p>Our web and API pentest starts at $3,500 for one application with its APIs, up to three roles and up to two tenants. See <a href="/api-penetration-testing">API penetration testing</a> for the coverage.</p></details>
+            </div>
+
+            <section class="article-cta" aria-labelledby="article-cta-title">
+              <h2 id="article-cta-title">Have your API tested by a person</h2>
+              <p>Send the number of routes, the roles and the type of data. An OpenAPI file is welcome later, through an agreed channel.</p>
+              <a class="btn btn-primary btn-flow" data-track="article_api_checklist_contact" href="/contact?service=web-api&amp;source=api-penetration-testing-checklist">Request an API pentest <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a>
+              <a class="btn btn-secondary" href="/scope-builder">Build a scope</a>
+            </section>
+
+            <h2 id="related-guides">Keep reading</h2>
+            <ul>
+              <li><a href="/insights/mixed-batch-authorization">Field note: the one good ID that authorized the whole batch</a></li>
+              <li><a href="/insights/draft-write-authorization">Field note: the draft you could change but could not read</a></li>
+              <li><a href="/insights/how-to-scope-web-api-pentest">How to scope a web and API pentest</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script><script src="/flow.js?v=20261230c"></script>
+  <script src="/article-engagement.js?v=20261230b"></script>
+</body>
+</html>

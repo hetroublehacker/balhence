@@ -37,6 +37,12 @@ PRICE_CARDS = {
 
 # Worked examples: totals that do not appear in the price list, and their parts.
 PRICE_EXAMPLES = {
+    "penetration-testing-as-a-service.html": {
+        "$11,500": ("$5,500", "$2,000", "$2,000", "$2,000"),
+    },
+    "penetration-testing-for-startups.html": {
+        "$6,250": ("$5,500", "$750"),
+    },
     "insights/ptaas-vs-annual-penetration-test.html": {
         "$9,500": ("$5,500", "$2,000", "$2,000"),
         "$11,500": ("$5,500", "$2,000", "$2,000", "$2,000"),
@@ -254,6 +260,20 @@ class PageDeliveryTests(unittest.TestCase):
                 with self.subTest(page=relative, card=name):
                     self.assertIn(name, cards)
                     self.assertIn(cards[name], text)
+
+    def test_every_table_can_become_labelled_rows_on_a_phone(self):
+        """flow.js names each cell from the header row, which needs a title and rows of equal length."""
+        checked = 0
+        for relative in HTML_PAGES:
+            for table in re.findall(r'<table class="scope-table".*?</table>', read(relative), re.S):
+                with self.subTest(page=relative, table=re.sub(r"<[^>]+>|\s+", " ", table)[:70]):
+                    rows = [len(re.findall(r"<t[hd]\b", row)) for row in re.findall(r"<tr\b.*?</tr>", table, re.S)]
+                    self.assertEqual(len(set(rows)), 1, "Every row needs one cell for each column")
+                    self.assertRegex(table, r"<caption\b[^>]*>[^<\s]")
+                    if rows[0] > 2:
+                        self.assertRegex(table, r"<thead>\s*<tr>\s*<th scope=\"col\">[^<\s]")
+                    checked += 1
+        self.assertGreater(checked, 70)
 
     def test_text_colors_meet_the_aa_contrast_ratio(self):
         styles = read("styles.css")

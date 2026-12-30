@@ -2049,7 +2049,7 @@ p {
 
 .scope-table {
   width: 100%;
-  min-width: 780px;
+  min-width: 680px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -4150,7 +4150,7 @@ p {
 .launch-copy .service-grid, .launch-copy .scope-table-wrap { margin-block: 28px; }
 .launch-copy .faq-list { max-width: 900px; }
 .launch-links { display: grid; gap: 12px; margin: 24px 0; padding-left: 22px; line-height: 1.6; }
-/* A wide table scrolls sideways on a phone. Its title wraps to the visible width and stays in view. */
+/* Where a table must scroll sideways, its title wraps to the visible width and stays in view. */
 .scope-table-wrap { container-type: inline-size; }
 .scope-table caption { position: sticky; left: 0; max-width: 100cqi; text-align: left; padding: 14px; font-weight: 600; }
 /* Row labels are read as text, so they match the first column, not the header row. */
@@ -4169,9 +4169,37 @@ p {
 .scope-table tbody tr:last-child th { border-bottom: 0; }
 .scope-worksheet { margin-top: 40px; }
 .article-content .scope-table-wrap { margin-block: 28px; }
-.article-content .scope-table { min-width: 680px; }
 .article-content .scope-table th,
 .article-content .scope-table td { padding: 16px; }
+/* On a phone, two columns fit side by side. Longer rows become blocks whose cells name their column:
+   flow.js adds the names, and without it the table keeps its columns and scrolls. */
+@container (max-width: 679px) {
+  .scope-table:not(:has(tr > :nth-child(3))) { min-width: 0; }
+  .scope-table:not(:has(tr > :nth-child(3))) :is(th, td) { min-width: 0; padding: 14px 14px 14px 0; }
+  .scope-table:not(:has(tr > :nth-child(3))) tr > :first-child { width: 40%; }
+  .scope-table:not(:has(tr > :nth-child(3))) caption,
+  .scope-table.has-row-labels caption { padding-inline: 0; }
+  .scope-table.has-row-labels { min-width: 0; }
+  .scope-table.has-row-labels,
+  .scope-table.has-row-labels :is(caption, tbody, tr, th, td) { display: block; }
+  .scope-table.has-row-labels thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scope-table.has-row-labels tbody tr { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+  .scope-table.has-row-labels tbody tr > * { min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .scope-table.has-row-labels tbody tr > :first-child { font-size: 1rem; }
+  .scope-table.has-row-labels td[data-label] { display: flow-root; margin-top: 10px; padding-left: 7.5rem; }
+  .scope-table.has-row-labels td[data-label]::before {
+    float: left;
+    width: 6.75rem;
+    margin-left: -7.5rem;
+    padding-top: .27rem;
+    color: var(--muted);
+    font: 500 .68rem/1.5 var(--font-mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    content: attr(data-label);
+    content: attr(data-label) / "";
+  }
+}
 .section-jump {
   display: flex;
   flex-wrap: wrap;
@@ -5271,8 +5299,13 @@ p {
 
 .code-pair + .launch-copy,
 .code-sample + .launch-copy,
-.scope-table-wrap + .launch-copy {
+.scope-table-wrap + .launch-copy,
+.transparency-box + .launch-copy {
   margin-top: 36px;
+}
+
+.launch-copy > .code-sample {
+  margin-block: 28px;
 }
 
 .launch-copy > h3 {

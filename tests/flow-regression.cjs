@@ -206,10 +206,37 @@ async function main() {
       });
     }
 
-    await check("A comparison table explains mobile overflow and scrolls with native arrow keys", {}, async page => {
+    await check("A wide table becomes labelled rows on a phone and stays a table for assistive technology", {}, async page => {
+      await page.goto(`${origin}/services`);
+      const region = page.getByRole("region", { name: "Penetration testing service selection" });
+      const headings = await region.locator("thead th").allTextContents();
+      const read = () => region.evaluate(element => {
+        const row = element.querySelector("tbody tr");
+        const boxes = [...row.cells].map(cell => cell.getBoundingClientRect());
+        return {
+          sideways: element.scrollWidth - element.clientWidth,
+          stacked: boxes.every((box, index) => !index || box.top >= boxes[index - 1].bottom - 1),
+          labels: [...row.cells].slice(1).map(cell => getComputedStyle(cell, "::before").content.replace(/^"|".*$/g, ""))
+        };
+      });
+      assert.equal((await read()).stacked, false, "A wide window keeps the columns side by side");
+      for (const width of [320, 390, 600]) {
+        await page.setViewportSize({ width, height: 900 });
+        const phone = await read();
+        assert.equal(phone.stacked, true, `Rows should stack at ${width}px`);
+        assert.ok(phone.sideways <= 1, `The table still scrolls sideways at ${width}px`);
+        assert.deepEqual(phone.labels, headings.slice(1), "Every stacked value names its column");
+      }
+      assert.equal(await region.getByRole("columnheader").count(), headings.length);
+      assert.equal(await region.getByRole("rowheader").count() + await region.getByRole("cell").count(), await region.locator("tbody tr > *").count());
+    });
+
+    await check("A table that keeps its columns explains mobile overflow and scrolls with native arrow keys", {}, async page => {
       await page.goto(`${origin}/services`);
       const region = page.getByRole("region", { name: "Penetration testing service selection" });
       const hint = page.getByText("Scroll to see every column. Keyboard: focus the table and use the arrow keys.", { exact: true }).first();
+      // Rows of unequal length cannot be labelled, so such a table still scrolls. Reproduce that state here.
+      await region.locator("table").evaluate(table => table.classList.remove("has-row-labels"));
       assert.equal(await hint.isVisible(), false, "A table that fits should not ask visitors to scroll");
       await page.setViewportSize({ width: 320, height: 900 });
       await hint.waitFor({ state: "visible" });

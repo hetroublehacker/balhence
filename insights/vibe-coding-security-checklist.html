@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" class="has-article-flow">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://giscus.app; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; frame-src https://giscus.app; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Coding Security Checklist for AI-Built Apps | Balhence</title>
+  <meta name="description" content="14 checks to run before you launch an app built with AI tools: open databases, exposed keys, missing permission checks and payments, with safe results.">
+  <meta name="author" content="Balhence">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://balhence.com/insights/vibe-coding-security-checklist">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Balhence">
+  <meta property="og:title" content="Vibe Coding Security Checklist: 14 Checks Before Launch">
+  <meta property="og:description" content="14 checks to run before you launch an app built with AI tools: open databases, exposed keys, missing permission checks and payments, with safe results.">
+  <meta property="og:url" content="https://balhence.com/insights/vibe-coding-security-checklist">
+  <meta property="og:image" content="https://balhence.com/og-vibe-coding-security.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Vibe coding security checklist with 14 checks for AI-built apps, by Balhence">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vibe Coding Security Checklist: 14 Checks Before Launch">
+  <meta name="twitter:description" content="14 checks to run before you launch an app built with AI tools: open databases, exposed keys, missing permission checks and payments, with safe results.">
+  <meta name="twitter:image" content="https://balhence.com/og-vibe-coding-security.png">
+  <meta name="twitter:image:alt" content="Vibe coding security checklist with 14 checks for AI-built apps, by Balhence">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/motion.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://balhence.com/#organization",
+      "name": "Balhence",
+      "url": "https://balhence.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://balhence.com/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://balhence.com/insights/vibe-coding-security-checklist#article",
+      "url": "https://balhence.com/insights/vibe-coding-security-checklist",
+      "mainEntityOfPage": "https://balhence.com/insights/vibe-coding-security-checklist",
+      "headline": "Vibe coding security checklist: 14 checks before you launch an AI-built app",
+      "description": "14 checks to run before you launch an app built with AI tools: open databases, exposed keys, missing permission checks and payments, with safe results.",
+      "image": "https://balhence.com/og-vibe-coding-security.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "AI security testing guide",
+      "author": {
+        "@id": "https://balhence.com/#organization",
+        "url": "https://balhence.com/about"
+      },
+      "publisher": {
+        "@id": "https://balhence.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balhence.com/insights/vibe-coding-security-checklist#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balhence.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://balhence.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vibe coding security checklist",
+          "item": "https://balhence.com/insights/vibe-coding-security-checklist"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://balhence.com/insights/vibe-coding-security-checklist#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is vibe coding safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be, if you check the result. The risk depends on what the app stores and who can reach it. A private tool with no personal data needs little. An app with customer accounts needs tested permissions before launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an app made with Lovable, Bolt, Replit or Cursor secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool does not decide that. Two apps made with the same tool can be very different, depending on the database rules, keys and permission checks in each one. Use any security scan the tool offers, then run the checks above. A scan cannot know who should see what."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI fix the problems it created?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes. Give it one confirmed problem at a time and describe the result you expect. Then repeat the check that failed. The word \"fixed\" is not a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a penetration test for an MVP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for a demo with made-up data. Consider one before real customers trust the app with private information or payments. The report also answers the question that business customers tend to ask first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will these checks find everything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They catch common and serious mistakes. They do not show how your features can be combined or misused, which is where a tester spends most of the time."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <nav class="container nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a>
+      <div class="nav-menu" id="primary-menu" data-menu>
+        <ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul>
+        <a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <header class="article-hero">
+        <div class="container-narrow">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Vibe coding security checklist</span></nav>
+          <span class="eyebrow">AI security / AI-built apps</span>
+          <h1>Vibe coding security checklist: 14 checks before you launch an AI-built app</h1>
+          <p class="article-deck">An AI tool can build a working app in a day. These checks tell you whether strangers can read its data.</p>
+          <div class="article-byline"><span>By <a href="/about">Balhence</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>8 min read</span></div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container article-layout">
+          <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#why">Why these apps fail</a>
+            <a href="#data">Check your data</a>
+            <a href="#keys">Check your keys</a>
+            <a href="#accounts">Check permissions</a>
+            <a href="#money">Check money and costs</a>
+            <a href="#code">Check input and packages</a>
+            <a href="#commands">Two commands to copy</a>
+            <a href="#prompt">A review prompt</a>
+            <a href="#help">When to bring in a person</a>
+            <a href="#faq">Questions</a>
+          </nav>
+
+          <div class="article-content">
+            <p>An app built with AI tools can be safe to launch, but a working app does not prove that it is. Missing permission checks do not show on the screen. Before real people sign up, confirm three things: strangers cannot read your database, no secret key reaches the browser, and one user cannot open another user's records.</p>
+
+            <p>This checklist covers those three and eleven more. Most of the checks take a few minutes and need no security background. Run them only on an app you own.</p>
+
+            <h2 id="why">Why AI-built apps fail in the same places</h2>
+
+            <p>People ask for features. They rarely ask for the rule behind a feature. "Show my clients their bookings" gets built and looks right. Nobody typed "and refuse everyone else", so that part may be missing.</p>
+
+            <p>Testing backs this up. Veracode, which sells code security tools, gives AI models a fixed set of coding tasks. In its <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk" rel="noopener">2026 report</a>, about 44 percent of the tasks produced code with a known security weakness. The share that passed had barely moved since the first report, from 55 to 56 percent, although nearly all of the code was written correctly enough to run.</p>
+
+            <p>The database is the usual weak point. Many of these apps let the browser talk to a hosted database directly, so the database's own rules are the only lock. In 2025, missing rules in sites made with one popular builder were recorded as <a href="https://www.cve.org/CVERecord?id=CVE-2025-48757" rel="noopener">CVE-2025-48757</a>. The supplier disputes the entry and says that each customer is responsible for protecting their own app's data. Either way, the check is yours to make.</p>
+
+            <div class="article-callout">
+              <p><strong>An invented example:</strong> a booking app shows each client only their own appointments, because the page asks for them by client ID. The database has no rule of its own. Anyone who asks it for the whole table gets every name, phone number and note.</p>
+            </div>
+
+            <h2 id="data">Check your data first</h2>
+
+            <h3>1. Every table has a rule you can explain</h3>
+
+            <p>Go through the tables one by one and say who may read each one and who may change it. If you cannot say it, the rule is probably missing.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>In Supabase, open the Security Advisor and look for tables without row level security. In Firebase, open the Rules tab.</dd></div><div><dt>A safe result</dt><dd>Every table has a rule that names an owner or a team. Nothing allows everyone, unless the data is meant to be public.</dd></div></dl>
+
+            <h3>2. A stranger gets nothing</h3>
+
+            <p>The public key in your app is visible to every visitor. That is normal. What matters is how little it opens.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Ask the database for a private table while signed out. The <a href="#commands">command is below</a>.</dd></div><div><dt>A safe result</dt><dd>An empty list or a refusal, from a table that does contain records.</dd></div></dl>
+
+            <h3>3. Signed in does not mean allowed</h3>
+
+            <p>A common rule lets any signed-in user read everything. Firebase lists it among its <a href="https://firebase.google.com/docs/rules/insecure-rules" rel="noopener">insecure rules</a>. If anyone can create an account, that rule protects very little.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Make two accounts. Copy the address or ID of a record from the first and open it as the second. Then try to edit and delete it.</dd></div><div><dt>A safe result</dt><dd>The second account is refused all three times.</dd></div></dl>
+
+            <h3>4. Views and functions follow the same rules</h3>
+
+            <p>A database view is a saved query. In Supabase, <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="noopener">views skip row level security by default</a>, so a protected table can leak through an unprotected view.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>List your views and database functions. Ask each one for data as a signed-out visitor.</dd></div><div><dt>A safe result</dt><dd>Each one is private, or returns only what that visitor may see.</dd></div></dl>
+
+            <h3>5. Uploaded files are private</h3>
+
+            <p>Invoices, identity documents and exports often sit in a public folder, because that was the quickest way to make the preview work.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Upload a file, copy its link and open it in a private window.</dd></div><div><dt>A safe result</dt><dd>The link is refused, or it stops working after a short time.</dd></div></dl>
+
+            <h2 id="keys">Check your keys</h2>
+
+            <h3>6. No secret key reaches the browser</h3>
+
+            <p>Some keys are made for the browser. Others open everything. A Supabase secret key, for example, <a href="https://supabase.com/docs/guides/getting-started/api-keys" rel="noopener">bypasses row level security</a> completely.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Open your site and the browser's developer tools. Search all loaded files for <code>sb_secret</code>, <code>service_role</code>, <code>sk_live</code> and <code>secret</code>. If you find a long key that starts with <code>eyJ</code>, check in your dashboard which one it is.</dd></div><div><dt>A safe result</dt><dd>You find only keys that the provider describes as public.</dd></div></dl>
+
+            <h3>7. No secret sits in the code history</h3>
+
+            <p>Deleting a key from the latest version does not remove it from the project's history. Our guide to <a href="/research/find-secret-api-keys">finding exposed API keys</a> shows where keys turn up.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Run a secret scanner over the whole history, not only the current files.</dd></div><div><dt>A safe result</dt><dd>Nothing is found, or every key that was found has already been replaced.</dd></div></dl>
+
+            <h2 id="accounts">Check accounts and permissions</h2>
+
+            <h3>8. The server refuses, not just the screen</h3>
+
+            <p>Hiding a button is not a permission check. The request behind the button still works unless the server says no.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>As an admin, do something only admins may do. Copy that request from the network tab and send it again as a normal user.</dd></div><div><dt>A safe result</dt><dd>The server refuses the second request.</dd></div></dl>
+
+            <h3>9. Nobody can promote themselves</h3>
+
+            <p>Some apps save whatever the browser sends. This is called <a href="/glossary#term-mass-assignment">mass assignment</a>.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Edit your own profile. Add <code>"role": "admin"</code> or <code>"plan": "pro"</code> to the request before it is sent.</dd></div><div><dt>A safe result</dt><dd>The extra field is ignored, or the request is refused.</dd></div></dl>
+
+            <h3>10. Sign-in, reset and invite links expire</h3>
+
+            <p>These links are as good as a password while they work.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Use a password reset link twice. Open an old invite. Enter ten wrong passwords in a row.</dd></div><div><dt>A safe result</dt><dd>Links work once and for a short time. Repeated wrong attempts are slowed down or stopped.</dd></div></dl>
+
+            <h2 id="money">Check money and running costs</h2>
+
+            <h3>11. The server decides the price</h3>
+
+            <p>A price that comes from the browser can be changed in the browser.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>In your payment provider's test mode, change the amount or plan in the checkout request. Then send a made-up "payment succeeded" message to your webhook address.</dd></div><div><dt>A safe result</dt><dd>The server uses its own price list and rejects any webhook without a valid signature.</dd></div></dl>
+
+            <h3>12. Expensive actions have a limit</h3>
+
+            <p>Every AI call, text message and large export costs you money, whoever starts it.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Repeat one of these actions 20 times from a test account.</dd></div><div><dt>A safe result</dt><dd>A limit stops the account, and a spending cap is set with the provider.</dd></div></dl>
+
+            <h2 id="code">Check input and packages</h2>
+
+            <h3>13. What people type stays text</h3>
+
+            <p>When an app shows text as page code, a visitor can run a script in another person's browser. This is <a href="/glossary#term-xss">cross-site scripting</a>.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Enter <code>&lt;b&gt;test&lt;/b&gt;</code> as your name. Look at every page, email and export where the name appears.</dd></div><div><dt>A safe result</dt><dd>You see the characters exactly as you typed them. Bold text means that the app treats input as code.</dd></div></dl>
+
+            <h3>14. The packages are real and current</h3>
+
+            <p>AI models sometimes recommend a package that does not exist. In <a href="https://arxiv.org/abs/2406.10279" rel="noopener">one study of 16 models</a>, that happened for at least 5 percent of the packages suggested by commercial models. An attacker can publish something harmful under the missing name. Our <a href="/research/dependency-confusion">dependency confusion research</a> explains a related trick.</p>
+
+            <dl class="answer-pair"><div><dt>Try this</dt><dd>Look up every package the AI added. Check its age, its owner and how many people use it. Then run your package manager's audit command.</dd></div><div><dt>A safe result</dt><dd>Each package is the one you meant, and no serious known problem is open.</dd></div></dl>
+
+            <h2 id="commands">Two commands that answer the biggest question</h2>
+
+            <p>The first command asks a Supabase project for one row while signed out. Use your own project address, a private table and the publishable key.</p>
+
+            <figure class="code-sample"><figcaption>Read a private table as a stranger</figcaption><pre data-copy-label="command"><code>curl "https://YOUR-PROJECT.supabase.co/rest/v1/YOUR_TABLE?select=*&amp;limit=1" \
+  -H "apikey: YOUR_PUBLISHABLE_KEY"</code></pre></figure>
+
+            <p><code>[]</code> or an error is what you want to see. If a row comes back, every visitor can read that table. An empty table also returns <code>[]</code>, so add a test record first.</p>
+
+            <p>The second one runs in the SQL editor. It lists the public tables that have no row level security.</p>
+
+            <figure class="code-sample"><figcaption>List tables without row level security</figcaption><pre data-copy-label="query"><code>select schemaname, tablename
+from pg_tables
+where schemaname = 'public' and not rowsecurity
+order by tablename;</code></pre></figure>
+
+            <p>An empty result is a good start. It shows that each table has a lock, not that the rule behind it is right. Check 3 tests the rule.</p>
+
+            <h2 id="prompt">Ask the AI tool to review its own work</h2>
+
+            <p>The tool that wrote the code can help you list what needs checking. Ask for evidence, not reassurance.</p>
+
+            <figure class="code-sample is-text"><figcaption>Review prompt</figcaption><pre data-copy-label="prompt"><code>Review this project for access control. Do not change any code yet.
+
+1. List every database table, view, storage bucket and server route.
+2. For each one, say who can read it and who can change it.
+   Quote the exact rule or line of code that enforces this.
+3. Mark every entry where the rule is missing or exists only in the
+   user interface.
+4. List every key and secret, and say whether it reaches the browser.
+5. List every place where the server trusts a price, role, plan,
+   user ID or file name sent by the browser.
+
+Show the result as a table. Write "not found" when you cannot find
+the rule. Do not guess.</code></pre></figure>
+
+            <p>Treat the answer as a list of places to look. A model can quote a rule that does not do what it claims, so run checks 2, 3 and 8 yourself.</p>
+
+            <h2 id="help">When to bring in a person</h2>
+
+            <p>You can run this list alone. Ask for an independent test when a mistake would hurt somebody else:</p>
+
+            <ul>
+              <li>You store health, financial or identity data.</li>
+              <li>Several companies or teams share the app.</li>
+              <li>The app takes payments or pays money out.</li>
+              <li>An AI feature can read private data or take actions. Our guide to <a href="/insights/prompt-injection-testing">prompt injection testing</a> covers that case.</li>
+              <li>A customer has asked for a penetration test report.</li>
+            </ul>
+
+            <p>On our price list, a release check of one feature starts at $1,500, and testing one web application with its APIs starts at $3,500. See <a href="/penetration-testing-for-startups">penetration testing for startups</a> to match the test to your stage. Choose a <a href="/secure-code-review">secure code review</a> if you want a person to read the generated code.</p>
+
+            <h2 id="faq">Vibe coding security: FAQ</h2>
+
+            <div class="faq-list">
+              <details class="faq-item"><summary>Is vibe coding safe?</summary><p>It can be, if you check the result. The risk depends on what the app stores and who can reach it. A private tool with no personal data needs little. An app with customer accounts needs tested permissions before launch.</p></details>
+              <details class="faq-item"><summary>Is an app made with Lovable, Bolt, Replit or Cursor secure?</summary><p>The tool does not decide that. Two apps made with the same tool can be very different, depending on the database rules, keys and permission checks in each one. Use any security scan the tool offers, then run the checks above. A scan cannot know who should see what.</p></details>
+              <details class="faq-item"><summary>Can the AI fix the problems it created?</summary><p>Often, yes. Give it one confirmed problem at a time and describe the result you expect. Then repeat the check that failed. The word "fixed" is not a result.</p></details>
+              <details class="faq-item"><summary>Do I need a penetration test for an MVP?</summary><p>Not for a demo with made-up data. Consider one before real customers trust the app with private information or payments. The report also answers the question that business customers tend to ask first.</p></details>
+              <details class="faq-item"><summary>Will these checks find everything?</summary><p>No. They catch common and serious mistakes. They do not show how your features can be combined or misused, which is where a tester spends most of the time.</p></details>
+            </div>
+
+            <section class="article-cta" aria-labelledby="article-cta-title">
+              <h2 id="article-cta-title">Have your app checked before launch</h2>
+              <p>Tell us what the app does, who uses it and which tool you built it with. Leave keys and customer data out of the message.</p>
+              <a class="btn btn-primary btn-flow" data-track="article_vibe_coding_contact" href="/contact?service=release-check&amp;source=vibe-coding-security-checklist">Ask for a release check <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a>
+              <a class="btn btn-secondary" href="/penetration-testing-for-startups">See testing for startups</a>
+            </section>
+
+            <h2 id="related-guides">Keep reading</h2>
+            <ul>
+              <li><a href="/insights/prompt-injection-testing">Prompt injection testing: 12 test cases</a></li>
+              <li><a href="/insights/api-penetration-testing-checklist">API penetration testing checklist</a></li>
+              <li><a href="/insights/saas-tenant-isolation-testing">How to test SaaS tenant isolation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script><script src="/flow.js?v=20261230c"></script>
+  <script src="/article-engagement.js?v=20261230b"></script>
+</body>
+</html>

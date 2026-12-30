@@ -38,6 +38,7 @@ COMMERCIAL_PAGES = ORIGINAL_SERVICE_PAGES + (
     "mobile-application-penetration-testing.html",
     "secure-code-review.html",
     "iso-27001-penetration-testing.html",
+    "penetration-testing-for-startups.html",
     "services.html",
     "attack-path-validation.html",
     "pricing.html",
@@ -537,6 +538,8 @@ class SearchAndConversionTests(unittest.TestCase):
             {
                 "penetration-testing-india.html": "services.html",
                 "penetration-testing-services-usa.html": "services.html",
+                "insights/index.html": "blog.html",
+                "research/index.html": "blogs.html",
             },
         )
         derived = {
@@ -561,7 +564,8 @@ class SearchAndConversionTests(unittest.TestCase):
                 self.assertTrue(self.documents[target].indexable)
                 self.assertNotIn(canonical_url(retired), self.sitemap)
                 for name, content in derived.items():
-                    self.assertNotIn(public_path(retired), content, name)
+                    # The address itself, not an article inside the folder.
+                    self.assertNotRegex(content, rf"{re.escape(public_path(retired))}(?![\w-])", name)
                 for relative, page in self.documents.items():
                     self.assertNotIn(
                         retired, {linked_path(relative, anchor) for anchor in page.anchors},

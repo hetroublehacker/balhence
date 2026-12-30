@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Penetration Testing Guides: Scope, PCI DSS &amp; Cost | Balhence</title>
-  <meta name="description" content="Practical penetration testing guides on scope, cost, reports, PCI DSS segmentation, SOC 2, AI security and PTaaS. Prepare your team before booking.">
+  <title>Penetration Testing Guides and Checklists | Balhence</title>
+  <meta name="description" content="Free penetration testing guides, checklists and templates on AI security, scope, cost, RFPs, APIs, SaaS tenant isolation, SOC 2, PCI DSS and good reports.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://balhence.com/blog">
   <meta name="theme-color" content="#0b0b0c">
@@ -14,8 +14,8 @@
   <script src="/theme.js?v=20261230b"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Balhence">
-  <meta property="og:title" content="Penetration Testing Guides: Scope, PCI DSS &amp; Cost | Balhence">
-  <meta property="og:description" content="Practical guides on scope, cost, reports, PCI DSS segmentation, SOC 2, AI security and PTaaS.">
+  <meta property="og:title" content="Penetration Testing Guides and Checklists | Balhence">
+  <meta property="og:description" content="Free penetration testing guides, checklists and templates on AI security, scope, cost, RFPs, APIs, SaaS tenant isolation, SOC 2, PCI DSS and good reports.">
   <meta property="og:url" content="https://balhence.com/blog">
   <meta property="og:image" content="https://balhence.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="Balhence penetration testing guides for SaaS teams">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Penetration Testing Guides: Scope, PCI DSS &amp; Cost | Balhence">
-  <meta name="twitter:description" content="Practical guides on scope, cost, reports, PCI DSS segmentation, SOC 2, AI security and PTaaS.">
+  <meta name="twitter:title" content="Penetration Testing Guides and Checklists | Balhence">
+  <meta name="twitter:description" content="Free penetration testing guides, checklists and templates on AI security, scope, cost, RFPs, APIs, SaaS tenant isolation, SOC 2, PCI DSS and good reports.">
   <meta name="twitter:image" content="https://balhence.com/og-image.png">
   <meta name="twitter:image:alt" content="Balhence penetration testing guides for SaaS teams">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -33,7 +33,7 @@
   <link rel="alternate" type="application/atom+xml" title="Balhence guides and research" href="/feed.xml">
   <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261230b">
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
   <link rel="stylesheet" href="/motion.css?v=20261230a">
   <link rel="stylesheet" href="/case-studies.css?v=20261230b">
   <link rel="stylesheet" href="/flow.css?v=20261230b">
@@ -43,10 +43,10 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Penetration Testing Guides: Scope, PCI DSS & Cost | Balhence",
+      "name": "Penetration Testing Guides and Checklists | Balhence",
       "url": "https://balhence.com/blog",
-      "description": "Practical penetration testing guides on scope, cost, reports, PCI DSS segmentation, SOC 2, AI security and PTaaS. Prepare your team before booking.",
-      "dateModified": "2026-12-29",
+      "description": "Free penetration testing guides, checklists and templates on AI security, scope, cost, RFPs, APIs, SaaS tenant isolation, SOC 2, PCI DSS and good reports.",
+      "dateModified": "2026-12-30",
       "isPartOf": {
         "@id": "https://balhence.com/#website"
       },
@@ -56,9 +56,15 @@
       "hasPart": [
         {
           "@type": "Article",
-          "@id": "https://balhence.com/insights/how-to-choose-a-penetration-testing-company#article",
-          "url": "https://balhence.com/insights/how-to-choose-a-penetration-testing-company",
-          "headline": "How to choose a penetration testing company: 12 questions to ask"
+          "@id": "https://balhence.com/insights/prompt-injection-testing#article",
+          "url": "https://balhence.com/insights/prompt-injection-testing",
+          "headline": "Prompt injection testing: how to test an LLM application"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/vibe-coding-security-checklist#article",
+          "url": "https://balhence.com/insights/vibe-coding-security-checklist",
+          "headline": "Vibe coding security checklist: 14 checks before you launch an AI-built app"
         },
         {
           "@type": "Article",
@@ -68,9 +74,99 @@
         },
         {
           "@type": "Article",
+          "@id": "https://balhence.com/insights/how-to-plan-llm-security-testing#article",
+          "url": "https://balhence.com/insights/how-to-plan-llm-security-testing",
+          "headline": "How to plan an LLM application penetration test"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/ai-red-teaming-vs-penetration-testing#article",
+          "url": "https://balhence.com/insights/ai-red-teaming-vs-penetration-testing",
+          "headline": "AI red teaming vs penetration testing: which one do you need?"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/ai-native-penetration-testing-human-validated#article",
+          "url": "https://balhence.com/insights/ai-native-penetration-testing-human-validated",
+          "headline": "AI pentesting vs human pentesting: what each one finds"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/how-to-choose-a-penetration-testing-company#article",
+          "url": "https://balhence.com/insights/how-to-choose-a-penetration-testing-company",
+          "headline": "How to choose a penetration testing company: 12 questions to ask"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/web-api-pentest-cost-scope-guide#article",
+          "url": "https://balhence.com/insights/web-api-pentest-cost-scope-guide",
+          "headline": "Web and API Penetration Testing Cost: Scope and Pricing Guide"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/penetration-testing-rfp-template#article",
+          "url": "https://balhence.com/insights/penetration-testing-rfp-template",
+          "headline": "Penetration testing RFP template: copy, fill in and send"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/how-to-scope-web-api-pentest#article",
+          "url": "https://balhence.com/insights/how-to-scope-web-api-pentest",
+          "headline": "How to scope a web and API pentest without buying the wrong test"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/penetration-testing-process-timeline#article",
+          "url": "https://balhence.com/insights/penetration-testing-process-timeline",
+          "headline": "How long does a penetration test take? The process, step by step"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/how-often-penetration-testing#article",
+          "url": "https://balhence.com/insights/how-often-penetration-testing",
+          "headline": "How often should you do penetration testing?"
+        },
+        {
+          "@type": "Article",
           "@id": "https://balhence.com/insights/vulnerability-assessment-vs-penetration-testing#article",
           "url": "https://balhence.com/insights/vulnerability-assessment-vs-penetration-testing",
           "headline": "Vulnerability assessment vs penetration testing: what should you book?"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/black-box-vs-white-box-penetration-testing#article",
+          "url": "https://balhence.com/insights/black-box-vs-white-box-penetration-testing",
+          "headline": "Black box vs white box vs gray box penetration testing"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/bug-bounty-vs-penetration-testing#article",
+          "url": "https://balhence.com/insights/bug-bounty-vs-penetration-testing",
+          "headline": "Bug bounty vs penetration testing: which should come first?"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/ptaas-vs-annual-penetration-test#article",
+          "url": "https://balhence.com/insights/ptaas-vs-annual-penetration-test",
+          "headline": "PTaaS vs an annual penetration test: which fits?"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/saas-tenant-isolation-testing#article",
+          "url": "https://balhence.com/insights/saas-tenant-isolation-testing",
+          "headline": "How to test tenant isolation in a SaaS product"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/api-penetration-testing-checklist#article",
+          "url": "https://balhence.com/insights/api-penetration-testing-checklist",
+          "headline": "API penetration testing checklist: 30 checks to run"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://balhence.com/insights/saas-vapt-readiness-checklist#article",
+          "url": "https://balhence.com/insights/saas-vapt-readiness-checklist",
+          "headline": "The SaaS Penetration Test Readiness Checklist"
         },
         {
           "@type": "Article",
@@ -86,39 +182,9 @@
         },
         {
           "@type": "Article",
-          "@id": "https://balhence.com/insights/how-to-plan-llm-security-testing#article",
-          "url": "https://balhence.com/insights/how-to-plan-llm-security-testing",
-          "headline": "How to plan an LLM application penetration test"
-        },
-        {
-          "@type": "Article",
-          "@id": "https://balhence.com/insights/ptaas-vs-annual-penetration-test#article",
-          "url": "https://balhence.com/insights/ptaas-vs-annual-penetration-test",
-          "headline": "PTaaS vs an annual penetration test: which fits?"
-        },
-        {
-          "@type": "Article",
-          "@id": "https://balhence.com/insights/ai-native-penetration-testing-human-validated#article",
-          "url": "https://balhence.com/insights/ai-native-penetration-testing-human-validated",
-          "headline": "AI in pentesting: useful help, work to check"
-        },
-        {
-          "@type": "Article",
-          "@id": "https://balhence.com/insights/how-to-scope-web-api-pentest#article",
-          "url": "https://balhence.com/insights/how-to-scope-web-api-pentest",
-          "headline": "How to scope a web and API pentest without buying the wrong test"
-        },
-        {
-          "@type": "Article",
-          "@id": "https://balhence.com/insights/saas-vapt-readiness-checklist#article",
-          "url": "https://balhence.com/insights/saas-vapt-readiness-checklist",
-          "headline": "The SaaS Penetration Test Readiness Checklist"
-        },
-        {
-          "@type": "Article",
-          "@id": "https://balhence.com/insights/web-api-pentest-cost-scope-guide#article",
-          "url": "https://balhence.com/insights/web-api-pentest-cost-scope-guide",
-          "headline": "Web and API Penetration Testing Cost: Scope and Pricing Guide"
+          "@id": "https://balhence.com/insights/penetration-testing-attestation-letter#article",
+          "url": "https://balhence.com/insights/penetration-testing-attestation-letter",
+          "headline": "Penetration testing attestation letter: what it says, with a sample"
         },
         {
           "@type": "Article",
@@ -155,22 +221,61 @@
   <header class="site-header" data-site-header><nav class="container nav-shell" aria-label="Primary navigation"><a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><div class="nav-menu" id="primary-menu" data-menu><ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul><a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a></div><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button></nav></header>
 
   <main id="main-content">
-    <section class="page-hero"><div class="container" data-reveal><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Penetration testing guides</span></nav><nav class="case-library-nav" aria-label="Reading collections"><a href="/blogs#bug-bounty-archive">Bug bounty archive</a><a href="/blog" aria-current="page">Practical guides</a></nav><span class="eyebrow">The practical bits</span><h1>Penetration testing guides</h1><p>Plan the scope, compare proposals, and understand the evidence before booking a penetration test. These guides cover application testing, PCI DSS segmentation, SOC 2, AI security, reporting, and ongoing testing.</p><div class="button-row"><a class="btn btn-secondary" href="/blogs#bug-bounty-archive">Browse the Bug Bounty Archive <i class="ui-icon ui-icon-arrow" aria-hidden="true"></i></a></div></div></section>
+    <section class="page-hero"><div class="container" data-reveal><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Penetration testing guides</span></nav><nav class="case-library-nav" aria-label="Reading collections"><a href="/blogs#bug-bounty-archive">Bug bounty archive</a><a href="/blog" aria-current="page">Practical guides</a></nav><span class="eyebrow">The practical bits</span><h1>Penetration testing guides</h1><p>23 free guides, checklists and templates for people who build, buy or review software. Learn how to test an AI feature, scope and price a penetration test, check your own API, or answer a customer who wants proof. New terms are explained in the <a href="/glossary">glossary</a>.</p><div class="button-row"><a class="btn btn-secondary" href="/blogs#bug-bounty-archive">Browse the Bug Bounty Archive <i class="ui-icon ui-icon-arrow" aria-hidden="true"></i></a></div></div></section>
 
-    <div class="page-flow"><div class="container"><span class="page-flow-label" aria-hidden="true">Explore this page</span><nav class="section-jump" data-flow-nav aria-label="On this page"><a href="#launch-guides-title">Choose a guide</a><a href="#guides-title">Prepare your brief</a><a href="#editorial-title">Sources and limits</a></nav></div></div>
+    <div class="page-flow"><div class="container"><span class="page-flow-label" aria-hidden="true">Explore this page</span><nav class="section-jump" data-flow-nav aria-label="On this page"><a href="#ai-guides-title">AI security</a><a href="#guides-title">Plan and buy</a><a href="#product-guides-title">Test your product</a><a href="#compliance-guides-title">Compliance</a><a href="#editorial-title">Sources and limits</a></nav></div></div>
 
-    <section class="section section-paper launch-section" aria-labelledby="launch-guides-title"><div class="container launch-copy"><h2 id="launch-guides-title">Choose the guide for your assessment</h2><p>Start with the decision you need to make: which assessment to buy, what evidence a reviewer needs, how to scope an AI feature, or when to test a changing product. If a term is unfamiliar, the <a href="/glossary">penetration testing glossary</a> defines it in plain language.</p><div class="service-grid"><article class="service-card"><h3><a href="/insights/pci-dss-network-segmentation-testing">PCI DSS network segmentation testing</a></h3><p>Compare requirements 11.4.5 and 11.4.6, define the CDE boundary, and prepare evidence for review.</p></article><article class="service-card"><h3><a href="/insights/vulnerability-assessment-vs-penetration-testing">Vulnerability assessment vs penetration testing</a></h3><p>Compare a scan, an assessment, a manual pentest, and a re-test. Get the questions that make VAPT proposals easier to compare.</p></article><article class="service-card"><h3><a href="/insights/does-soc-2-require-penetration-testing">Does SOC 2 require a penetration test?</a></h3><p>Define the audit boundary, confirm evidence with your reviewer, and leave time for remediation and re-testing.</p></article><article class="service-card"><h3><a href="/insights/how-to-plan-llm-security-testing">How to plan LLM application security testing</a></h3><p>Map data sources, tool permissions, and human approvals before a scoped assessment.</p></article><article class="service-card"><h3><a href="/insights/ptaas-vs-annual-penetration-test">PTaaS vs an annual penetration test</a></h3><p>Compare scope, cadence, reporting, and re-test terms for a changing product.</p></article></div></div></section>
-    <section class="section" aria-labelledby="guides-title">
+    <section class="section section-paper" aria-labelledby="ai-guides-title">
       <div class="container">
-        <div class="section-heading" data-reveal><span class="eyebrow">Scope, cost and evidence</span><h2 id="guides-title">Prepare your penetration testing brief</h2><p>Define access, compare the work behind a quote, and check what belongs in the report.</p></div>
+        <div class="section-heading" data-reveal><span class="eyebrow">AI security</span><h2 id="ai-guides-title">Test AI features and AI-built apps</h2><p>For products that use a language model, connect one to tools, or were written with the help of one.</p></div>
         <div class="insight-grid insight-grid-four">
-          <a class="insight-card insight-card-featured" href="/insights/ai-native-penetration-testing-human-validated" data-reveal><div class="insight-meta"><span>Method</span><span>9 min read</span></div><h3>AI in pentesting: useful help, work to check</h3><p>Where a model can help, where it can mislead, and what to ask before your data goes anywhere near one.</p><span class="text-link">Read about AI in testing</span></a>
+          <a class="insight-card insight-card-featured" href="/insights/prompt-injection-testing" data-reveal><div class="insight-meta"><span>Test method</span><span>7 min read</span></div><h3>Prompt injection testing</h3><p>Twelve harmless test cases, how often to repeat them and which fixes to make first.</p><span class="text-link">Read the test cases</span></a>
+          <a class="insight-card" href="/insights/vibe-coding-security-checklist" data-reveal><div class="insight-meta"><span>Checklist</span><span>8 min read</span></div><h3>Vibe coding security checklist</h3><p>Fourteen checks before you launch an app that was built with AI tools, with commands and safe results.</p><span class="text-link">Use the checklist</span></a>
+          <a class="insight-card" href="/insights/mcp-server-security-testing" data-reveal><div class="insight-meta"><span>Checklist</span><span>9 min read</span></div><h3>How to test an MCP server's security</h3><p>Fourteen checks for tokens, tool permissions, hidden instructions and caches, with a worked example.</p><span class="text-link">Use the checklist</span></a>
+          <a class="insight-card" href="/insights/how-to-plan-llm-security-testing" data-reveal><div class="insight-meta"><span>Planning</span><span>4 min read</span></div><h3>How to plan an LLM application pentest</h3><p>Map the data sources, tools and human approvals before you agree a scope.</p><span class="text-link">Plan the test</span></a>
+          <a class="insight-card" href="/insights/ai-red-teaming-vs-penetration-testing" data-reveal><div class="insight-meta"><span>Comparison</span><span>5 min read</span></div><h3>AI red teaming vs penetration testing</h3><p>Different questions, different evidence. See which one your feature needs first.</p><span class="text-link">Compare the two</span></a>
+          <a class="insight-card" href="/insights/ai-native-penetration-testing-human-validated" data-reveal><div class="insight-meta"><span>Evidence</span><span>10 min read</span></div><h3>AI pentesting vs human pentesting</h3><p>What recent studies say each one finds, where agents fail and how to combine them.</p><span class="text-link">See what each finds</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-heading" data-reveal><span class="eyebrow">Plan and buy</span><h2 id="guides-title">Choose, scope and buy a penetration test</h2><p>Work out what you need, ask for it clearly and compare more than the price.</p></div>
+        <div class="insight-grid insight-grid-four">
           <a class="insight-card" href="/insights/how-to-choose-a-penetration-testing-company" data-reveal><div class="insight-meta"><span>Choosing</span><span>9 min read</span></div><h3>How to choose a penetration testing company</h3><p>Twelve questions, what good answers sound like, and a scorecard to use before you compare prices.</p><span class="text-link">Read the 12 questions</span></a>
-          <a class="insight-card" href="/insights/how-to-scope-web-api-pentest" data-reveal><div class="insight-meta"><span>Scoping</span><span>6 min read</span></div><h3>How to scope a web &amp; API pentest</h3><p>Turn "test our app" into a brief that names the work and makes quotes easier to compare.</p><span class="text-link">Read the guide</span></a>
-          <a class="insight-card" href="/insights/what-good-pentest-report-includes" data-reveal><div class="insight-meta"><span>Reports</span><span>6 min read</span></div><h3>What a good pentest report should include</h3><p>Look past the severity chart. Could an engineer follow one finding without the tester in the room?</p><span class="text-link">Read the guide</span></a>
-          <a class="insight-card" href="/insights/saas-vapt-readiness-checklist" data-reveal><div class="insight-meta"><span>Preparation</span><span>5 min read</span></div><h3>The SaaS pentest readiness checklist</h3><p>Working accounts, useful test data, and someone who can answer the phone when access breaks.</p><span class="text-link">Use the checklist</span></a>
-          <a class="insight-card" href="/insights/web-api-pentest-cost-scope-guide" data-reveal><div class="insight-meta"><span>Cost</span><span>9 min read</span></div><h3>What goes into a web &amp; API pentest quote?</h3><p>Compare the actual work behind each price, including setup, reporting, and the re-test.</p><span class="text-link">Read the pricing guide</span></a>
-          <a class="insight-card" href="/insights/mcp-server-security-testing" data-reveal><div class="insight-meta"><span>AI security</span><span>9 min read</span></div><h3>How to test an MCP server's security</h3><p>Fourteen checks for tokens, tool permissions, hidden instructions and caches, with a worked example.</p><span class="text-link">Use the checklist</span></a>
+          <a class="insight-card" href="/insights/web-api-pentest-cost-scope-guide" data-reveal><div class="insight-meta"><span>Cost</span><span>9 min read</span></div><h3>What goes into a web and API pentest quote?</h3><p>Compare the actual work behind each price, including setup, reporting and the re-test.</p><span class="text-link">Read the pricing guide</span></a>
+          <a class="insight-card" href="/insights/penetration-testing-rfp-template" data-reveal><div class="insight-meta"><span>Template</span><span>4 min read</span></div><h3>Penetration testing RFP template</h3><p>Copy it, fill it in and send it. Includes a reply sheet that makes proposals easy to compare.</p><span class="text-link">Copy the template</span></a>
+          <a class="insight-card" href="/insights/how-to-scope-web-api-pentest" data-reveal><div class="insight-meta"><span>Scoping</span><span>6 min read</span></div><h3>How to scope a web and API pentest</h3><p>Turn "test our app" into a brief that names the work and makes quotes easier to compare.</p><span class="text-link">Read the guide</span></a>
+          <a class="insight-card" href="/insights/penetration-testing-process-timeline" data-reveal><div class="insight-meta"><span>Timeline</span><span>4 min read</span></div><h3>How long does a penetration test take?</h3><p>Seven steps with times, common delays and a calendar that counts back from your deadline.</p><span class="text-link">See the timeline</span></a>
+          <a class="insight-card" href="/insights/how-often-penetration-testing" data-reveal><div class="insight-meta"><span>Planning</span><span>4 min read</span></div><h3>How often should you do penetration testing?</h3><p>What the standards ask for, which changes need a test and a policy you can copy.</p><span class="text-link">Find your rhythm</span></a>
+          <a class="insight-card" href="/insights/vulnerability-assessment-vs-penetration-testing" data-reveal><div class="insight-meta"><span>Comparison</span><span>7 min read</span></div><h3>Vulnerability assessment vs penetration testing</h3><p>Compare a scan, an assessment, a manual pentest and a re-test before you buy the wrong one.</p><span class="text-link">Compare the options</span></a>
+          <a class="insight-card" href="/insights/black-box-vs-white-box-penetration-testing" data-reveal><div class="insight-meta"><span>Comparison</span><span>4 min read</span></div><h3>Black box vs white box vs gray box</h3><p>What the tester knows at the start, and how that decides where the time goes.</p><span class="text-link">Choose an approach</span></a>
+          <a class="insight-card" href="/insights/bug-bounty-vs-penetration-testing" data-reveal><div class="insight-meta"><span>Comparison</span><span>4 min read</span></div><h3>Bug bounty vs penetration testing</h3><p>Which should come first, whether you are ready, and a disclosure policy to copy.</p><span class="text-link">Decide what comes first</span></a>
+          <a class="insight-card" href="/insights/ptaas-vs-annual-penetration-test" data-reveal><div class="insight-meta"><span>Comparison</span><span>4 min read</span></div><h3>PTaaS vs an annual penetration test</h3><p>Compare coverage, timing, reports and yearly cost for a product that keeps changing.</p><span class="text-link">Compare the models</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" aria-labelledby="product-guides-title">
+      <div class="container">
+        <div class="section-heading" data-reveal><span class="eyebrow">Test your product</span><h2 id="product-guides-title">Check your own product first</h2><p>Practical checks for engineering teams, and preparation that saves paid testing time.</p></div>
+        <div class="insight-grid insight-grid-four">
+          <a class="insight-card" href="/insights/saas-tenant-isolation-testing" data-reveal><div class="insight-meta"><span>Test method</span><span>6 min read</span></div><h3>How to test SaaS tenant isolation</h3><p>Sixteen places where one customer's data can reach another, a worked example and a test to keep.</p><span class="text-link">Test your boundary</span></a>
+          <a class="insight-card" href="/insights/api-penetration-testing-checklist" data-reveal><div class="insight-meta"><span>Checklist</span><span>6 min read</span></div><h3>API penetration testing checklist</h3><p>Thirty checks that follow the OWASP API Security Top 10, each with a safe result.</p><span class="text-link">Use the checklist</span></a>
+          <a class="insight-card" href="/insights/saas-vapt-readiness-checklist" data-reveal><div class="insight-meta"><span>Preparation</span><span>5 min read</span></div><h3>The SaaS pentest readiness checklist</h3><p>Working accounts, useful test data and someone who can answer the phone when access breaks.</p><span class="text-link">Get ready</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" aria-labelledby="compliance-guides-title">
+      <div class="container">
+        <div class="section-heading" data-reveal><span class="eyebrow">Compliance and evidence</span><h2 id="compliance-guides-title">Reports, letters and audit evidence</h2><p>What reviewers and customers ask for, and how to answer without promising too much.</p></div>
+        <div class="insight-grid insight-grid-four">
+          <a class="insight-card" href="/insights/does-soc-2-require-penetration-testing" data-reveal><div class="insight-meta"><span>SOC 2</span><span>4 min read</span></div><h3>Does SOC 2 require a penetration test?</h3><p>Define the audit boundary, agree the evidence with your auditor and leave time for fixes.</p><span class="text-link">Read the answer</span></a>
+          <a class="insight-card" href="/insights/pci-dss-network-segmentation-testing" data-reveal><div class="insight-meta"><span>PCI DSS</span><span>9 min read</span></div><h3>PCI DSS network segmentation testing</h3><p>Compare requirements 11.4.5 and 11.4.6, define the boundary and prepare evidence for review.</p><span class="text-link">Read the guide</span></a>
+          <a class="insight-card" href="/insights/penetration-testing-attestation-letter" data-reveal><div class="insight-meta"><span>Sample</span><span>5 min read</span></div><h3>Penetration testing attestation letter</h3><p>A sample letter, wording to avoid and which document to send when a customer asks for proof.</p><span class="text-link">See the sample</span></a>
+          <a class="insight-card" href="/insights/what-good-pentest-report-includes" data-reveal><div class="insight-meta"><span>Reports</span><span>6 min read</span></div><h3>What a good pentest report should include</h3><p>Look past the severity chart. Could an engineer follow one finding without the tester in the room?</p><span class="text-link">Check a report</span></a>
         </div>
       </div>
     </section>
@@ -180,8 +285,8 @@
     <section class="section section-tint"><div class="container"><div class="cta-panel" data-reveal><div><span class="eyebrow">Still have a question?</span><h2>Tell us what you're planning.</h2><p>We can help you work out the scope for a <a href="/web-application-penetration-testing">web application</a>, <a href="/api-penetration-testing">API</a>, or <a href="/saas-penetration-testing">SaaS pentest</a>. A rough description and a target date are enough to start.</p></div><div class="cta-actions"><a class="btn btn-primary btn-flow" data-track="insights_bottom_contact" href="/contact?service=web-api&amp;source=pentest-guides">Request a pentest <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a><a class="btn btn-quiet" href="/scope-builder" data-track="insights_bottom_builder">Draft your scope first</a></div></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
-  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230b"></script><script src="/motion.js?v=20261230a"></script>
-  <script src="/flow.js?v=20261001b"></script>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script>
+  <script src="/flow.js?v=20261230c"></script>
 </body>
 </html>

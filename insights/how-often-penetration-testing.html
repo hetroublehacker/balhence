@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" class="has-article-flow">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://giscus.app; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; frame-src https://giscus.app; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Often Should You Do Penetration Testing? | Balhence</title>
+  <meta name="description" content="Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.">
+  <meta name="author" content="Balhence">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://balhence.com/insights/how-often-penetration-testing">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Balhence">
+  <meta property="og:title" content="How Often Should You Do Penetration Testing?">
+  <meta property="og:description" content="Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.">
+  <meta property="og:url" content="https://balhence.com/insights/how-often-penetration-testing">
+  <meta property="og:image" content="https://balhence.com/og-how-often-pentest.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="How often to do penetration testing, by Balhence">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Often Should You Do Penetration Testing?">
+  <meta name="twitter:description" content="Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.">
+  <meta name="twitter:image" content="https://balhence.com/og-how-often-pentest.png">
+  <meta name="twitter:image:alt" content="How often to do penetration testing, by Balhence">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/motion.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://balhence.com/#organization",
+      "name": "Balhence",
+      "url": "https://balhence.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://balhence.com/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://balhence.com/insights/how-often-penetration-testing#article",
+      "url": "https://balhence.com/insights/how-often-penetration-testing",
+      "mainEntityOfPage": "https://balhence.com/insights/how-often-penetration-testing",
+      "headline": "How often should you do penetration testing?",
+      "description": "Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.",
+      "image": "https://balhence.com/og-how-often-pentest.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "Penetration testing guide",
+      "author": {
+        "@id": "https://balhence.com/#organization",
+        "url": "https://balhence.com/about"
+      },
+      "publisher": {
+        "@id": "https://balhence.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balhence.com/insights/how-often-penetration-testing#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balhence.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://balhence.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How often to test",
+          "item": "https://balhence.com/insights/how-often-penetration-testing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://balhence.com/insights/how-often-penetration-testing#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is annual penetration testing enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is enough for some rules and for systems that rarely change. It is usually too little for a product that ships every week, because most of the year's code is never tested."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is a penetration test report valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A report has no expiry date. It describes one version on certain dates. Many customers ask for a report from the last 12 months, and a large change can make it outdated sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need a new test after fixing the findings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need a re-test of those findings, not a new full test. Our pentest prices include one bounded re-test within 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should we change testers every year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is optional. A new tester brings fresh ideas, and a returning tester knows your product. Some teams alternate, or ask for a different person from the same company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we test in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often yes, with agreed limits, test accounts and a contact who can stop the work. A test copy is safer when it matches production closely."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <nav class="container nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a>
+      <div class="nav-menu" id="primary-menu" data-menu>
+        <ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul>
+        <a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <header class="article-hero">
+        <div class="container-narrow">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Guides</a><span aria-hidden="true">/</span><span aria-current="page">How often to test</span></nav>
+          <span class="eyebrow">Penetration testing / planning</span>
+          <h1>How often should you do penetration testing?</h1>
+          <p class="article-deck">Once a year is a floor, not a plan. Your changes should decide the rest.</p>
+          <div class="article-byline"><span>By <a href="/about">Balhence</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>4 min read</span></div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container article-layout">
+          <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#answer">The short answer</a>
+            <a href="#rules">What the standards say</a>
+            <a href="#triggers">Changes that need a test</a>
+            <a href="#rhythm">Choose a rhythm</a>
+            <a href="#between">Between tests</a>
+            <a href="#policy">A policy you can copy</a>
+            <a href="#late">When you are late</a>
+            <a href="#faq">Questions</a>
+          </nav>
+
+          <div class="article-content">
+            <h2 id="answer">The short answer</h2>
+
+            <p>Test your important systems at least once a year, and again after any change that could open a new way in. A product that ships every week needs small, focused tests during the year as well. PCI DSS sets a fixed interval of 12 months. SOC 2 and ISO 27001 do not, so your own policy decides and the auditor checks that you followed it.</p>
+
+            <h2 id="rules">What the standards and customers say</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Penetration testing frequency by standard">
+              <table class="scope-table">
+                <caption>Penetration testing frequency by standard</caption>
+                <thead><tr><th scope="col">Source</th><th scope="col">How often</th><th scope="col">What to watch</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">PCI DSS</th><td>Internal and external tests at least once every 12 months, and after a significant change.</td><td>Segmentation controls need a test too: every 12 months, or every six months for service providers.</td></tr>
+                  <tr><th scope="row">SOC 2</th><td>No fixed interval.</td><td>Auditors look at what your policy promises. If it says yearly, show a yearly test within the audit period.</td></tr>
+                  <tr><th scope="row">ISO 27001</th><td>No fixed interval.</td><td>Your risk assessment and your own rules set the timing. Keep the reason in writing.</td></tr>
+                  <tr><th scope="row">HIPAA</th><td>The current Security Rule asks for regular evaluation and names no pentest interval.</td><td>A 2025 proposal would require a test every 12 months. It was not final when we published this guide.</td></tr>
+                  <tr><th scope="row">Business customers</th><td>Often a report from the last 12 months.</td><td>The contract or questionnaire may ask for more. Check it before you book.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>The PCI rows refer to requirements 11.4.2, 11.4.3, 11.4.5 and 11.4.6 of version 4.0.1. For details, see our pages on <a href="/pci-dss-penetration-testing">PCI DSS</a>, <a href="/soc-2-penetration-testing">SOC 2</a>, <a href="/iso-27001-penetration-testing">ISO 27001</a> and <a href="/hipaa-penetration-testing">HIPAA</a> testing. Google, as one customer example, asks its suppliers for <a href="https://support.google.com/corporate-suppliers/answer/14435909" rel="noopener">a third-party test from the last 12 months</a>.</p>
+
+            <h2 id="triggers">Changes that should trigger a test</h2>
+
+            <p>The calendar misses most of the risk, because risk arrives with change. Ask one question about every larger change: does it alter who can reach what?</p>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Changes that should trigger a penetration test">
+              <table class="scope-table">
+                <caption>What to test after a change</caption>
+                <thead><tr><th scope="col">Change</th><th scope="col">A sensible test</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">New sign-in method, single sign-on or role model</th><td>Accounts, sessions and permissions for every role.</td></tr>
+                  <tr><th scope="row">New API, partner integration or webhook</th><td>The new routes, and what the partner's key can reach.</td></tr>
+                  <tr><th scope="row">New customer type or shared workspace feature</th><td><a href="/insights/saas-tenant-isolation-testing">Tenant isolation</a> in the parts that changed.</td></tr>
+                  <tr><th scope="row">New AI feature, tool or data source</th><td><a href="/insights/prompt-injection-testing">Prompt injection</a>, data access and actions.</td></tr>
+                  <tr><th scope="row">Move to a new cloud account or network</th><td>Exposed services, identities and storage.</td></tr>
+                  <tr><th scope="row">New payment or payout flow</th><td>Price, amount, refund and approval steps.</td></tr>
+                  <tr><th scope="row">Text, styling or a small bug fix</th><td>No penetration test. Normal review and automated tests are enough.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="rhythm">Choose a rhythm that matches your releases</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Testing rhythm by type of team">
+              <table class="scope-table">
+                <caption>A starting point for most teams</caption>
+                <thead><tr><th scope="col">Your situation</th><th scope="col">A reasonable plan</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Early product, a few customers</th><td>One focused test before launch or before the first large customer. Repeat it after big changes.</td></tr>
+                  <tr><th scope="row">Stable product, few releases</th><td>One full test a year, and a small one after a major change.</td></tr>
+                  <tr><th scope="row">SaaS product with weekly releases</th><td>One full test a year, plus a focused cycle each quarter on what changed.</td></tr>
+                  <tr><th scope="row">AI features that change often</th><td>A focused test for each new tool, data source or model, and automated cases in between.</td></tr>
+                  <tr><th scope="row">Payment environment under PCI DSS</th><td>The required tests every 12 months, and after significant changes.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>The full test shows the whole picture. The focused ones stop you from carrying a new mistake for eleven months. Our guide to <a href="/insights/ptaas-vs-annual-penetration-test">PTaaS and annual testing</a> compares the cost of both with a worked example.</p>
+
+            <h2 id="between">What to do between tests</h2>
+
+            <ul>
+              <li>Scan for known weaknesses in packages, servers and cloud settings.</li>
+              <li>Turn every past finding into an automated test, so that it cannot return unnoticed.</li>
+              <li>Review permissions when you add a role, route or integration.</li>
+              <li>Keep a list of exposed systems and remove what nobody uses.</li>
+              <li>Give outsiders a way to report problems, such as a <a href="/insights/bug-bounty-vs-penetration-testing">disclosure policy</a>.</li>
+            </ul>
+
+            <p>None of these replaces a penetration test. They mean that the tester can spend the time on harder questions.</p>
+
+            <h2 id="policy">A testing policy you can copy</h2>
+
+            <p>Promise only what you will do. An auditor compares this text with your records.</p>
+
+            <figure class="code-sample is-text"><figcaption>Penetration testing policy</figcaption><pre data-copy-label="policy"><code>1. An independent tester assesses our production applications, APIs and
+   external network at least once every 12 months.
+2. We also test before release, or within 30 days, when a change affects
+   sign-in, permissions, customer separation, payments or sensitive data.
+3. The system owner decides whether a change meets rule 2 and records
+   the decision and the reason.
+4. We fix or formally accept critical findings within 7 days, high within
+   30 days and medium within 90 days.
+5. A tester or an independent colleague confirms each critical and high
+   fix.
+6. We keep reports, decisions and fix evidence for at least 3 years.</code></pre></figure>
+
+            <p>The deadlines are examples. Pick numbers that your team can meet, and check them against your contracts and standards.</p>
+
+            <h2 id="late">If your last test is too old</h2>
+
+            <ol>
+              <li>Check what you promised in your policy, contracts and customer answers.</li>
+              <li>Book the test now, and keep the confirmation. It shows that the gap is being closed.</li>
+              <li>Tell your auditor or customer early. Give the date of the test and the expected report.</li>
+              <li>Do not present a vulnerability scan as a penetration test. The <a href="/insights/vulnerability-assessment-vs-penetration-testing">difference is easy to see</a> in the report.</li>
+            </ol>
+
+            <h2 id="faq">Penetration testing frequency: FAQ</h2>
+
+            <div class="faq-list">
+              <details class="faq-item"><summary>Is annual penetration testing enough?</summary><p>It is enough for some rules and for systems that rarely change. It is usually too little for a product that ships every week, because most of the year's code is never tested.</p></details>
+              <details class="faq-item"><summary>How long is a penetration test report valid?</summary><p>A report has no expiry date. It describes one version on certain dates. Many customers ask for a report from the last 12 months, and a large change can make it outdated sooner.</p></details>
+              <details class="faq-item"><summary>Do we need a new test after fixing the findings?</summary><p>You need a re-test of those findings, not a new full test. Our pentest prices include one bounded re-test within 30 days.</p></details>
+              <details class="faq-item"><summary>Should we change testers every year?</summary><p>It is optional. A new tester brings fresh ideas, and a returning tester knows your product. Some teams alternate, or ask for a different person from the same company.</p></details>
+              <details class="faq-item"><summary>Can we test in production?</summary><p>Often yes, with agreed limits, test accounts and a contact who can stop the work. A test copy is safer when it matches production closely.</p></details>
+            </div>
+
+            <section class="article-cta" aria-labelledby="article-cta-title">
+              <h2 id="article-cta-title">Plan your next test</h2>
+              <p>Send us your last test date, what has changed since and any deadline. We will suggest the smallest test that covers it.</p>
+              <a class="btn btn-primary btn-flow" data-track="article_how_often_contact" href="/contact?service=release-check&amp;source=how-often-penetration-testing">Plan a test <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a>
+              <a class="btn btn-secondary" href="/pricing">See prices</a>
+            </section>
+
+            <h2 id="related-guides">Keep reading</h2>
+            <ul>
+              <li><a href="/insights/penetration-testing-process-timeline">How long does a penetration test take?</a></li>
+              <li><a href="/insights/does-soc-2-require-penetration-testing">Does SOC 2 require a penetration test?</a></li>
+              <li><a href="/insights/penetration-testing-attestation-letter">Penetration testing attestation letter</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script><script src="/flow.js?v=20261230c"></script>
+  <script src="/article-engagement.js?v=20261230b"></script>
+</body>
+</html>

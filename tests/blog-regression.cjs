@@ -266,7 +266,13 @@ async function main() {
     pass("The standalone checkbox pentest page exposes its evidence table, social preview, and share controls");
 
     await page.goto(`${origin}/blog`);
-    assert.equal(await page.locator(".insight-card").count(), 7);
+    assert.equal(await page.locator(".insight-card").count(), 23);
+    assert.deepEqual(await page.locator(".section-heading h2").allInnerTexts(), [
+      "Test AI features and AI-built apps",
+      "Choose, scope and buy a penetration test",
+      "Check your own product first",
+      "Reports, letters and audit evidence",
+    ]);
     for (const guide of ["how-to-choose-a-penetration-testing-company", "mcp-server-security-testing"]) {
       assert.equal(await page.locator(`.insight-card[href="/insights/${guide}"]`).count(), 1, guide);
     }
@@ -321,7 +327,10 @@ async function main() {
     await reset.click();
     pass("Search combines with topics, handles multiple words and empty results, and resets by keyboard");
 
-    for (const width of [320, 390, 768, 1440]) {
+    // Each width has its own page, so the four passes run at the same time.
+    await Promise.all([320, 390, 768, 1440].map(async width => {
+      const page = await context.newPage();
+      observe(page);
       await page.setViewportSize({ width, height: 900 });
       for (const route of PAGES) {
         await page.goto(`${origin}${route}`);
@@ -333,8 +342,9 @@ async function main() {
           assert.ok(await block.evaluate(element => element.getBoundingClientRect().width <= innerWidth), `${route} has an overflowing reading block at ${width}px`);
         }
       }
+      await page.close();
       pass(`The hub and ${ARTICLES.length} articles fit ${width}px with contained reading blocks`);
-    }
+    }));
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${origin}/blogs`);

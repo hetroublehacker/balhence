@@ -117,6 +117,13 @@ class BuildTests(SiteFixture):
         self.assertEqual(build_public.public_file_for_path("/index", files), "index")
         self.assertEqual(build_public.public_file_for_path("/docs", files), "docs.html")
         self.assertEqual(build_public.public_file_for_path("/docs.html", files), "docs.html")
+        # A folder answers only when it publishes its own index page.
+        folder = files | {"notes/index.html"}
+        self.assertEqual(build_public.public_path("notes/index.html"), "/notes/")
+        for address in ("/notes", "/notes/", "/notes/index.html"):
+            self.assertEqual(build_public.public_file_for_path(address, folder), "notes/index.html")
+        self.assertNotIn(build_public.public_file_for_path("/notes/", files), files)
+        self.assertNotIn(build_public.public_file_for_path("/docs/", folder), folder)
 
     def test_build_contains_only_runtime_allowlist_and_preserves_sources(self):
         private = self.root / "website-tools" / "private.md"
@@ -367,6 +374,14 @@ class ValidatorTests(SiteFixture):
     def test_links_to_a_retired_address_are_rejected(self):
         self.retire("old.html", "docs.html")
         self.rewrite("index.html", "/docs#details", "/old")
+        self.assert_issue("links to a retired address; use /docs")
+
+    def test_folder_address_forwards_and_may_not_be_linked(self):
+        (self.root / "notes").mkdir()
+        self.retire("notes/index.html", "docs.html")
+        self.assertEqual(verify_site.verify_site(self.root).errors, [])
+        self.assertEqual(verify_site.verify_preview(self.root), [])
+        self.rewrite("index.html", "/docs#details", "/notes/")
         self.assert_issue("links to a retired address; use /docs")
 
     def test_meta_refresh_is_rejected_on_an_ordinary_page(self):

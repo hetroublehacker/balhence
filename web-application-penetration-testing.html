@@ -32,7 +32,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261230b">
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
   <link rel="stylesheet" href="/motion.css?v=20261230a">
   <link rel="stylesheet" href="/flow.css?v=20261230b">
   <script type="application/ld+json">
@@ -55,7 +55,7 @@
       "breadcrumb": {
         "@id": "https://balhence.com/web-application-penetration-testing#breadcrumb"
       },
-      "dateModified": "2026-12-29"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -117,7 +117,7 @@
           "name": "How long does the test take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We confirm a test window after reviewing the scope and checking access readiness. Your deadline needs to allow for testing, the report, engineering fixes, and any agreed re-test. Tell us whether it supports a release or a customer's review so we can discuss a workable sequence before you commit."
+            "text": "We confirm a test window after reviewing the scope and checking access readiness. Your deadline needs to allow for testing, the report, engineering fixes, and any agreed re-test. Tell us whether it supports a release or a customer's review so we can discuss a workable sequence before you commit. Our penetration test timeline shows how to plan back from a date."
           }
         },
         {
@@ -141,7 +141,7 @@
           "name": "Does source-code review come with the test?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not by default. Source-assisted testing or a dedicated secure code review can be scoped when repository access is available and it would materially improve coverage. The agreement states which approach is authorized."
+            "text": "Not by default. Source-assisted testing or a dedicated secure code review can be scoped when repository access is available and it would materially improve coverage. The agreement states which approach is authorized. Our guide compares black, gray and white box testing."
           }
         },
         {
@@ -232,15 +232,16 @@
         <div class="section-heading" data-reveal><span class="eyebrow">Planning the scope</span><h2 id="scope-title">Planning your web application pentest scope</h2><p>These details help us agree on the coverage, estimate the work, and book a test window that fits. Use the <a href="/insights/how-to-scope-web-api-pentest">application pentest scoping guide</a> if you are gathering this for the first time.</p></div>
         <div class="scope-table-wrap" data-reveal>
           <table class="scope-table">
-            <thead><tr><th>Input</th><th>What to provide</th><th>Why it changes the test</th></tr></thead>
+            <caption>What to prepare for a web application pentest</caption>
+            <thead><tr><th scope="col">Input</th><th scope="col">What to provide</th><th scope="col">Why it changes the test</th></tr></thead>
             <tbody>
-              <tr><td>Application boundary</td><td>Hosts, environments, major modules, supporting APIs, and administrative interfaces</td><td>Establishes which routes, components, and trust boundaries are authorized</td></tr>
-              <tr><td>Roles &amp; tenants</td><td>Test accounts for each relevant role, tenant, team, or ownership state</td><td>Authorization coverage grows with meaningful role and tenant combinations</td></tr>
-              <tr><td>Identity flows</td><td>Local login, SSO, MFA, passwordless, recovery, invitations, and account linking</td><td>Each identity path introduces distinct session states and abuse cases</td></tr>
-              <tr><td>Critical workflows</td><td>Payments, approvals, exports, file handling, messaging, billing, or privileged changes</td><td>Manual scenario testing concentrates on actions with material business impact</td></tr>
-              <tr><td>Integrations</td><td>Third-party services, callbacks, webhooks, shared secrets, sandboxes, and test accounts</td><td>Clarifies what can be exercised safely and which provider assets remain excluded</td></tr>
-              <tr><td>Environment readiness</td><td>Stable build, test data, documentation, logging contact, rate limits, and known constraints</td><td>Reduces discovery friction and supports safe validation of complex paths</td></tr>
-              <tr><td>Decision &amp; deadline</td><td>The release, customer, procurement, or risk decision the report must support</td><td>Shapes priorities, reporting depth, review time, and the required closure evidence</td></tr>
+              <tr><th scope="row">Application boundary</th><td>Hosts, environments, major modules, supporting APIs, and administrative interfaces</td><td>Establishes which routes, components, and trust boundaries are authorized</td></tr>
+              <tr><th scope="row">Roles &amp; tenants</th><td>Test accounts for each relevant role, tenant, team, or ownership state</td><td>Authorization coverage grows with meaningful role and tenant combinations</td></tr>
+              <tr><th scope="row">Identity flows</th><td>Local login, SSO, MFA, passwordless, recovery, invitations, and account linking</td><td>Each identity path introduces distinct session states and abuse cases</td></tr>
+              <tr><th scope="row">Critical workflows</th><td>Payments, approvals, exports, file handling, messaging, billing, or privileged changes</td><td>Manual scenario testing concentrates on actions with material business impact</td></tr>
+              <tr><th scope="row">Integrations</th><td>Third-party services, callbacks, webhooks, shared secrets, sandboxes, and test accounts</td><td>Clarifies what can be exercised safely and which provider assets remain excluded</td></tr>
+              <tr><th scope="row">Environment readiness</th><td>Stable build, test data, documentation, logging contact, rate limits, and known constraints</td><td>Reduces discovery friction and supports safe validation of complex paths</td></tr>
+              <tr><th scope="row">Decision &amp; deadline</th><td>The release, customer, procurement, or risk decision the report must support</td><td>Shapes priorities, reporting depth, review time, and the required closure evidence</td></tr>
             </tbody>
           </table>
         </div>
@@ -249,6 +250,7 @@
           <p>Before requesting a quote, describe expected permissions for your critical workflows. This illustrative document app uses synthetic files and three roles in one workspace. Adapt the rows to your product; the agreed scope determines which relationships are assessed.</p>
           <div class="scope-table-wrap">
             <table class="scope-table" aria-labelledby="role-workflow-title">
+              <caption>Example access matrix for a document app</caption>
               <thead><tr><th scope="col">Role and workflow</th><th scope="col">Expected permission</th><th scope="col">Preparation needed</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Viewer / shared file</th><td>Read assigned files; no editing or approval</td><td>Viewer account and a synthetic shared file</td></tr>
@@ -263,8 +265,8 @@
       </div>
     </section>
 
-    <section class="section section-paper launch-section" aria-labelledby="methodology-title"><div class="container launch-copy"><h2 id="methodology-title">OWASP web application testing methodology</h2><p>We use the <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a> and <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> to inform coverage, then examine the business rules specific to your application. The report records the agreed scope, test methods, evidence, and limits.</p>
-        <p>The current list is the <a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/">OWASP Top 10:2025</a>. It is a shared vocabulary, not a test plan, so we turn each category into questions about your product.</p>
+    <section class="section section-paper launch-section" aria-labelledby="methodology-title"><div class="container launch-copy"><h2 id="methodology-title">OWASP web application testing methodology</h2><p>We use the <a href="https://owasp.org/projects/web-security-testing-guide">OWASP Web Security Testing Guide</a> and <a href="https://owasp.org/projects/top-ten">OWASP Top 10</a> to inform coverage, then examine the business rules specific to your application. The report records the agreed scope, test methods, evidence, and limits.</p>
+        <p>The current list is the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">OWASP Top 10:2025</a>. It is a shared vocabulary, not a test plan, so we turn each category into questions about your product.</p>
         <div class="scope-table-wrap" tabindex="0" role="region" aria-label="OWASP Top 10 2025 in a web application pentest"><table class="scope-table"><caption>OWASP Top 10:2025 as test questions</caption><thead><tr><th scope="col">Category</th><th scope="col">A question the test should answer</th></tr></thead><tbody>
           <tr><th scope="row">A01 Broken Access Control</th><td>Can one user open, change or export a record that belongs to another role or customer?</td></tr>
           <tr><th scope="row">A02 Security Misconfiguration</th><td>Do debug pages, default accounts, cross-origin rules or error messages reveal more than they should?</td></tr>
@@ -277,7 +279,7 @@
           <tr><th scope="row">A09 Security Logging and Alerting Failures</th><td>Did the agreed test activity appear in the logs and alerts your team relies on?</td></tr>
           <tr><th scope="row">A10 Mishandling of Exceptional Conditions</th><td>Do errors, timeouts or repeated requests leave the application in an unsafe state?</td></tr>
         </tbody></table></div>
-        <p>If a customer asks for a named standard such as <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a>, tell us during scoping. We can then agree which requirements to check and how the report should record them.</p></div></section>
+        <p>If a customer asks for a named standard such as <a href="https://asvs.owasp.org/">OWASP ASVS</a>, tell us during scoping. We can then agree which requirements to check and how the report should record them.</p></div></section>
     <section class="section" aria-labelledby="method-title">
       <div class="container">
         <div class="section-heading" data-reveal><span class="eyebrow">How the test works</span><h2 id="method-title">How the web application pentest works</h2><p>The scope, findings, and agreed re-test results stay documented. Your team can see what we checked and what still needs attention.</p></div>
@@ -342,10 +344,10 @@
         <div class="faq-list" data-reveal>
           <details class="faq-item"><summary>What is included in a web application penetration test?</summary><p>The final coverage follows the agreed application boundary. It can include browser workflows, authentication, sessions, role and tenant access, business logic, input handling, file features, sensitive data exposure, browser controls, and authorized integrations. The statement of work lists the included hosts, roles, and exclusions.</p></details>
           <details class="faq-item"><summary>How much does a web application pentest cost?</summary><p>Testing one web application and its agreed APIs starts at $3,500, with up to three roles and two controlled tenants. A focused check of one changed feature starts at $1,500. More roles, tenants, integrations or environments can raise the fee, and you approve a fixed price before testing. Compare <a href="/pricing">penetration testing prices</a>, or read the <a href="/insights/web-api-pentest-cost-scope-guide">pentest cost and scope guide</a> to put other quotes on the same basis.</p></details>
-          <details class="faq-item"><summary>How long does the test take?</summary><p>We confirm a test window after reviewing the scope and checking access readiness. Your deadline needs to allow for testing, the report, engineering fixes, and any agreed re-test. Tell us whether it supports a release or a customer's review so we can discuss a workable sequence before you commit.</p></details>
+          <details class="faq-item"><summary>How long does the test take?</summary><p>We confirm a test window after reviewing the scope and checking access readiness. Your deadline needs to allow for testing, the report, engineering fixes, and any agreed re-test. Tell us whether it supports a release or a customer's review so we can discuss a workable sequence before you commit. Our <a href="/insights/penetration-testing-process-timeline">penetration test timeline</a> shows how to plan back from a date.</p></details>
           <details class="faq-item"><summary>Can the test include production?</summary><p>Production can be considered when it is authorized and appropriate. The rules of engagement must define safe techniques, customer-data handling, rate limits, monitoring, escalation, and stop conditions. Riskier cases may require a representative non-production environment.</p></details>
           <details class="faq-item"><summary>Is this only an automated vulnerability scan?</summary><p>No. Tools can support mapping and repeatable checks, but the assessment follows workflows and validates exploitability manually. Unverified scanner output is not presented as a confirmed finding.</p></details>
-          <details class="faq-item"><summary>Does source-code review come with the test?</summary><p>Not by default. Source-assisted testing or a dedicated <a href="/secure-code-review">secure code review</a> can be scoped when repository access is available and it would materially improve coverage. The agreement states which approach is authorized.</p></details>
+          <details class="faq-item"><summary>Does source-code review come with the test?</summary><p>Not by default. Source-assisted testing or a dedicated <a href="/secure-code-review">secure code review</a> can be scoped when repository access is available and it would materially improve coverage. The agreement states which approach is authorized. Our guide compares <a href="/insights/black-box-vs-white-box-penetration-testing">black, gray and white box testing</a>.</p></details>
           <details class="faq-item"><summary>How are fixes verified?</summary><p>When included in the agreement, a bounded re-test checks agreed findings against the original evidence in the defined window. The update records the observed status and any remaining exposure without claiming that the entire application is vulnerability-free.</p></details>
           <details class="faq-item"><summary>Can I see how you explain an application security finding?</summary><p>Start with the <a href="/report-viewer">illustrative pentest report</a> for the delivery format. Our <a href="/insights/draft-write-authorization">redacted authorization field note</a> shows how a denied read can coexist with an unsafe write, and how to explain the evidence limits. The field note is an anonymized teaching story, not a client endorsement or a published fix confirmation.</p></details>
           <details class="faq-item"><summary>What is needed for an accurate quote?</summary><p>Share the application boundary, environments, supporting APIs, roles, tenants, identity flows, critical workflows, integrations, known constraints, desired test window, report audience, and the decision the assessment must support.</p></details>
@@ -356,8 +358,8 @@
     <section class="section section-tint"><div class="container"><div class="cta-panel" data-reveal><div><span class="eyebrow">Plan your test</span><h2>Scope your web application penetration test.</h2><p>A short description, the main roles, and why you need the test are enough to start the scoping conversation. Do not send credentials or customer data.</p></div><div class="cta-actions"><a class="btn btn-primary btn-flow" data-track="web_pentest_bottom_contact" href="/contact?service=web-api&amp;source=web-pentest">Request a pentest quote <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a><a class="btn btn-quiet" href="/scope-builder?trigger=baseline" data-track="web_pentest_bottom_builder">Draft your scope first</a></div></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
-  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230b"></script><script src="/motion.js?v=20261230a"></script>
-  <script src="/flow.js?v=20261001b"></script>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script>
+  <script src="/flow.js?v=20261230c"></script>
 </body>
 </html>

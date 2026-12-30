@@ -5,9 +5,119 @@
   <id>https://balhence.com/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://balhence.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://balhence.com/blogs"/>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Balhence</name></author>
   <icon>https://balhence.com/favicon.png</icon>
+  <entry>
+    <title>Vibe coding security checklist: 14 checks before you launch an AI-built app</title>
+    <id>https://balhence.com/insights/vibe-coding-security-checklist</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/vibe-coding-security-checklist"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>14 checks to run before you launch an app built with AI tools: open databases, exposed keys, missing permission checks and payments, with safe results.</summary>
+  </entry>
+  <entry>
+    <title>How to test tenant isolation in a SaaS product</title>
+    <id>https://balhence.com/insights/saas-tenant-isolation-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/saas-tenant-isolation-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Test whether one customer can reach another customer's data in your SaaS product. Two test workspaces, 16 places to check, a worked example and a test to keep.</summary>
+  </entry>
+  <entry>
+    <title>Prompt injection testing: how to test an LLM application</title>
+    <id>https://balhence.com/insights/prompt-injection-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/prompt-injection-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>How to test an AI app for prompt injection: 12 harmless test cases, how often to repeat them, how to judge the results and which fixes to make first.</summary>
+  </entry>
+  <entry>
+    <title>Penetration testing RFP template: copy, fill in and send</title>
+    <id>https://balhence.com/insights/penetration-testing-rfp-template</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/penetration-testing-rfp-template"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>A penetration testing RFP template you can copy: scope, access, rules, reporting and re-test terms, plus a reply sheet that makes proposals easy to compare.</summary>
+  </entry>
+  <entry>
+    <title>How long does a penetration test take? The process, step by step</title>
+    <id>https://balhence.com/insights/penetration-testing-process-timeline</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/penetration-testing-process-timeline"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>A focused web or API penetration test usually takes 3 to 12 working days of testing. See all seven steps, who does what, and how to plan back from a deadline.</summary>
+  </entry>
+  <entry>
+    <title>Penetration testing attestation letter: what it says, with a sample</title>
+    <id>https://balhence.com/insights/penetration-testing-attestation-letter</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/penetration-testing-attestation-letter"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>What a penetration testing attestation letter should say, a sample you can copy, wording to avoid, and which document to send when a customer asks for proof.</summary>
+  </entry>
+  <entry>
+    <title>How often should you do penetration testing?</title>
+    <id>https://balhence.com/insights/how-often-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/how-often-penetration-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.</summary>
+  </entry>
+  <entry>
+    <title>Bug bounty vs penetration testing: which should come first?</title>
+    <id>https://balhence.com/insights/bug-bounty-vs-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/bug-bounty-vs-penetration-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Bug bounty and penetration testing compared on cost, coverage and proof. See which should come first, whether you are ready, and a security.txt file to copy.</summary>
+  </entry>
+  <entry>
+    <title>Black box vs white box vs gray box penetration testing</title>
+    <id>https://balhence.com/insights/black-box-vs-white-box-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/black-box-vs-white-box-penetration-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>Black, gray and white box penetration testing compared: what the tester knows, what each approach finds and misses, and why gray box suits most applications.</summary>
+  </entry>
+  <entry>
+    <title>API penetration testing checklist: 30 checks to run</title>
+    <id>https://balhence.com/insights/api-penetration-testing-checklist</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/api-penetration-testing-checklist"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>30 API security checks grouped by the OWASP API Security Top 10, with what to try, a safe result for each one, GraphQL extras and a worked example.</summary>
+  </entry>
+  <entry>
+    <title>AI red teaming vs penetration testing: which one do you need?</title>
+    <id>https://balhence.com/insights/ai-red-teaming-vs-penetration-testing</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/ai-red-teaming-vs-penetration-testing"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Balhence</name></author>
+    <category term="Guides"/>
+    <summary>AI red teaming looks for harmful or unreliable model behavior. An AI pentest looks for ways to reach data or actions. Compare both and see which to buy first.</summary>
+  </entry>
   <entry>
     <title>How to test an MCP server's security: a practical checklist</title>
     <id>https://balhence.com/insights/mcp-server-security-testing</id>
@@ -193,7 +303,7 @@
     <id>https://balhence.com/insights/web-api-pentest-cost-scope-guide</id>
     <link rel="alternate" type="text/html" href="https://balhence.com/insights/web-api-pentest-cost-scope-guide"/>
     <published>2026-08-21T00:00:00Z</published>
-    <updated>2026-12-29T00:00:00Z</updated>
+    <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Balhence</name></author>
     <category term="Guides"/>
     <summary>Web and API pentest prices from $1,500 to $5,500, what each one covers, what raises the cost, and how to compare quotes, re-tests and hidden fees.</summary>
@@ -219,14 +329,14 @@
     <summary>Scope a web and API pentest around assets, roles, integrations, safety rules, deliverables, and re-testing before you request quotes.</summary>
   </entry>
   <entry>
-    <title>AI in pentesting: useful help, work to check</title>
+    <title>AI pentesting vs human pentesting: what each one finds</title>
     <id>https://balhence.com/insights/ai-native-penetration-testing-human-validated</id>
     <link rel="alternate" type="text/html" href="https://balhence.com/insights/ai-native-penetration-testing-human-validated"/>
     <published>2026-08-21T00:00:00Z</published>
-    <updated>2026-09-22T00:00:00Z</updated>
+    <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Balhence</name></author>
     <category term="Guides"/>
-    <summary>Where AI helps a penetration tester, what still needs checking, and the questions to ask about evidence, human responsibility, and your data.</summary>
+    <summary>AI pentesting agents compared with human testers: what two 2026 studies found, which tasks suit each, where false alarms come from and what to ask a provider.</summary>
   </entry>
   <entry>
     <title>How I approached Dependency Confusion!</title>

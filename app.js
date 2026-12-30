@@ -3,7 +3,7 @@
 
   const config = window.BALHENCE_CONFIG || {};
   // Cache key for the on-demand search script and its generated index.
-  const SEARCH_ASSET_VERSION = "20261230b";
+  const SEARCH_ASSET_VERSION = "20261230c";
   let analyticsEnabled = false;
   let closeNavigation = () => {};
 
@@ -24,6 +24,12 @@
     "does-soc-2-require-penetration-testing", "how-to-plan-llm-security-testing",
     "pci-segmentation-guide", "ptaas-vs-annual-penetration-test",
     "how-to-choose-a-penetration-testing-company", "mcp-server-security-testing",
+    "startup-pentest", "vibe-coding-security-checklist",
+    "prompt-injection-testing", "saas-tenant-isolation-testing",
+    "ai-red-teaming-vs-penetration-testing", "black-box-vs-white-box-penetration-testing",
+    "how-often-penetration-testing", "penetration-testing-attestation-letter",
+    "api-penetration-testing-checklist", "penetration-testing-process-timeline",
+    "penetration-testing-rfp-template", "bug-bounty-vs-penetration-testing",
     "about-hero", "about-bottom", "attack-path-pilot", "trust-standards", "contact-page", "nav-call",
     "async-export-authorization", "server-side-url-import",
     "ai-agent-mcp-root-rce", "mixed-batch-authorization", "research-archive",
@@ -748,7 +754,8 @@
     panel.className = "article-share-panel";
     const options = document.createElement("div");
     options.className = "article-share-options";
-    options.setAttribute("role", "list");
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", "Ways to share this article");
 
     networks.forEach(([key, name, mark, href]) => {
       const link = document.createElement("a");
@@ -759,7 +766,6 @@
       link.referrerPolicy = "no-referrer";
       link.dataset.network = key;
       link.dataset.track = `share_${key}`;
-      link.setAttribute("role", "listitem");
       link.setAttribute("aria-label", `Share on ${name}`);
       const badge = document.createElement("span");
       badge.className = "article-share-badge";
@@ -775,7 +781,6 @@
       const nativeShare = document.createElement("button");
       nativeShare.className = "article-share-option";
       nativeShare.type = "button";
-      nativeShare.setAttribute("role", "listitem");
       nativeShare.setAttribute("aria-label", "Share with another app");
       const badge = document.createElement("span");
       badge.className = "article-share-badge";
@@ -798,7 +803,6 @@
     const copyButton = document.createElement("button");
     copyButton.className = "article-share-option";
     copyButton.type = "button";
-    copyButton.setAttribute("role", "listitem");
     copyButton.setAttribute("aria-label", "Copy article link");
     const copyBadge = document.createElement("span");
     copyBadge.className = "article-share-badge";

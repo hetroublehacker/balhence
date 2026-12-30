@@ -72,10 +72,29 @@
     update();
   }
 
+  // A phone shows each row of a wide table as one block, so every cell carries its column's name.
+  // The roles keep it a table for assistive technology while CSS changes its display.
+  function labelTableRows(table) {
+    const heads = [...(table.tHead?.querySelectorAll("th") || [])];
+    const rows = [...table.tBodies].flatMap(body => [...body.rows]);
+    if (heads.length < 3 || rows.some(row => row.cells.length !== heads.length)) return;
+    const setRole = (role, nodes) => nodes.forEach(node => node.setAttribute("role", role));
+    setRole("table", [table]);
+    setRole("rowgroup", [table.tHead, ...table.tBodies]);
+    setRole("row", [...table.rows]);
+    setRole("columnheader", heads);
+    rows.forEach(row => [...row.cells].forEach((cell, column) => {
+      cell.setAttribute("role", cell.tagName === "TH" ? "rowheader" : "cell");
+      if (column) cell.dataset.label = heads[column].textContent.trim();
+    }));
+    table.classList.add("has-row-labels");
+  }
+
   function initTableHints() {
     document.querySelectorAll(".scope-table-wrap").forEach((region, index) => {
       const table = region.querySelector("table");
       if (!table) return;
+      labelTableRows(table);
       const hint = document.createElement("p");
       hint.id = `table-scroll-hint-${index + 1}`;
       hint.className = "table-scroll-hint";

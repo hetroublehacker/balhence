@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" class="has-article-flow">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://giscus.app; style-src 'self'; img-src 'self' data: https://*.google-analytics.com; frame-src https://giscus.app; connect-src 'self' https://formspree.io https://*.google-analytics.com https://www.googletagmanager.com; object-src 'self'; base-uri 'self'; form-action https://formspree.io">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Bounty vs Penetration Testing: How to Choose | Balhence</title>
+  <meta name="description" content="Bug bounty and penetration testing compared on cost, coverage and proof. See which should come first, whether you are ready, and a security.txt file to copy.">
+  <meta name="author" content="Balhence">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://balhence.com/insights/bug-bounty-vs-penetration-testing">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <script src="/theme.js?v=20261230b"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Balhence">
+  <meta property="og:title" content="Bug Bounty vs Penetration Testing: How to Choose">
+  <meta property="og:description" content="Bug bounty and penetration testing compared on cost, coverage and proof. See which should come first, whether you are ready, and a security.txt file to copy.">
+  <meta property="og:url" content="https://balhence.com/insights/bug-bounty-vs-penetration-testing">
+  <meta property="og:image" content="https://balhence.com/og-bug-bounty-vs-pentest.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Bug bounty compared with penetration testing, by Balhence">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bug Bounty vs Penetration Testing: How to Choose">
+  <meta name="twitter:description" content="Bug bounty and penetration testing compared on cost, coverage and proof. See which should come first, whether you are ready, and a security.txt file to copy.">
+  <meta name="twitter:image" content="https://balhence.com/og-bug-bounty-vs-pentest.png">
+  <meta name="twitter:image:alt" content="Bug bounty compared with penetration testing, by Balhence">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/vendor/fonts/newsreader-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/bh-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/motion.css?v=20261230a">
+  <link rel="stylesheet" href="/flow.css?v=20261230b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://balhence.com/#organization",
+      "name": "Balhence",
+      "url": "https://balhence.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://balhence.com/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://balhence.com/insights/bug-bounty-vs-penetration-testing#article",
+      "url": "https://balhence.com/insights/bug-bounty-vs-penetration-testing",
+      "mainEntityOfPage": "https://balhence.com/insights/bug-bounty-vs-penetration-testing",
+      "headline": "Bug bounty vs penetration testing: which should come first?",
+      "description": "Bug bounty and penetration testing compared on cost, coverage and proof. See which should come first, whether you are ready, and a security.txt file to copy.",
+      "image": "https://balhence.com/og-bug-bounty-vs-pentest.png",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "Penetration testing buyer guide",
+      "author": {
+        "@id": "https://balhence.com/#organization",
+        "url": "https://balhence.com/about"
+      },
+      "publisher": {
+        "@id": "https://balhence.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://balhence.com/insights/bug-bounty-vs-penetration-testing#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://balhence.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://balhence.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bug bounty vs pentesting",
+          "item": "https://balhence.com/insights/bug-bounty-vs-penetration-testing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://balhence.com/insights/bug-bounty-vs-penetration-testing#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a bug bounty replace a penetration test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not when you need a report, a fixed date or proof that every role was tested. A bounty is a good addition, because more people look over a longer time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a bug bounty cheaper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes. You pay only for valid findings, but the total is hard to plan. Include platform fees, daily sorting and the cost of a bad first month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do startups need a bug bounty program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not in the first years. A disclosure policy, good basics and a focused penetration test bring more for the money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if someone reports a bug and asks for money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Thank them and ask for the details. Check the report, point to your policy and never pay under pressure or without evidence. Fix a real problem either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Balhence run bug bounty programs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We provide penetration testing and security research. We can test your product before you open a program, so that you do not pay for basic findings."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="insights">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <nav class="container nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Balhence home"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a>
+      <div class="nav-menu" id="primary-menu" data-menu>
+        <ul class="nav-links"><li><a href="/services" data-nav="services">Services</a></li><li><details class="nav-solutions" data-solutions-menu><summary>Solutions</summary><ul class="solutions-links"><li><a href="/attack-path-validation">Recurring attack validation</a></li><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 penetration testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS &amp; scheduled testing</a></li></ul></details></li><li><a href="/about" data-nav="about">About</a></li><li><a href="/pricing" data-nav="pricing">Pricing</a></li><li><a href="/blogs" data-nav="insights">Research</a></li><li><a href="/contact" data-nav="contact">Contact</a></li></ul>
+        <a class="btn btn-primary" href="/book-a-call?source=nav-call" data-nav="book-call" data-track="nav_book_call">Book a call</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <header class="article-hero">
+        <div class="container-narrow">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Bug bounty vs pentesting</span></nav>
+          <span class="eyebrow">Penetration testing / comparison</span>
+          <h1>Bug bounty vs penetration testing: which should come first?</h1>
+          <p class="article-deck">One pays for results. The other pays for time and coverage. Most young products need the second one first.</p>
+          <div class="article-byline"><span>By <a href="/about">Balhence</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>4 min read</span></div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container article-layout">
+          <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#answer">The short answer</a>
+            <a href="#compare">Side by side</a>
+            <a href="#first">Which comes first</a>
+            <a href="#ready">Are you ready?</a>
+            <a href="#policy">Start with a policy</a>
+            <a href="#cost">How the costs behave</a>
+            <a href="#both">Use them together</a>
+            <a href="#faq">Questions</a>
+          </nav>
+
+          <div class="article-content">
+            <h2 id="answer">The short answer</h2>
+
+            <p>A penetration test gives you agreed coverage, fixed dates and a report. A bug bounty gives you many people looking over a long time, and you pay for valid findings. Start with a penetration test if you need a report for a customer or auditor, or if nobody has tested your product before. Add a bug bounty once known problems are fixed and someone has time to answer reports.</p>
+
+            <p>We sell penetration tests, so weigh our view with that in mind. Some of our published research comes from bug bounty programs, such as <a href="/research/first-bounty-target">seven findings on a first target</a> and <a href="/research/inspect-element-bounty">a form that trusted the browser</a>.</p>
+
+            <h2 id="compare">Three ways to hear about weaknesses</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Penetration test, bug bounty and disclosure policy compared">
+              <table class="scope-table">
+                <caption>Penetration test, bug bounty and disclosure policy</caption>
+                <thead><tr><th scope="col">Question</th><th scope="col">Penetration test</th><th scope="col">Bug bounty</th><th scope="col">Disclosure policy</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Who looks?</th><td>A small team that you chose.</td><td>Anyone who joins, or invited researchers.</td><td>Anyone who happens to find something.</td></tr>
+                  <tr><th scope="row">What do you pay for?</th><td>Time and coverage.</td><td>Valid findings, and often a platform.</td><td>Nothing, beyond the time to respond.</td></tr>
+                  <tr><th scope="row">Is coverage planned?</th><td>Yes. Each role and feature is listed.</td><td>No. People follow their interest and the reward.</td><td>No.</td></tr>
+                  <tr><th scope="row">When does it happen?</th><td>On agreed dates.</td><td>All the time.</td><td>All the time.</td></tr>
+                  <tr><th scope="row">Do testers get accounts?</th><td>Yes, for each role.</td><td>Usually what any user can create.</td><td>No.</td></tr>
+                  <tr><th scope="row">What do you receive?</th><td>A report with scope, findings and fixes.</td><td>Single reports of mixed quality.</td><td>Single reports, sometimes none for months.</td></tr>
+                  <tr><th scope="row">Does it satisfy a customer?</th><td>Often, if the scope matches.</td><td>Rarely on its own.</td><td>No, but it is a good sign.</td></tr>
+                  <tr><th scope="row">Work for your team</th><td>Preparation and fixes.</td><td>Daily sorting, replies, payments and fixes.</td><td>Occasional replies and fixes.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Google's supplier rules say it plainly: bug bounty programs <a href="https://support.google.com/corporate-suppliers/answer/14435909" rel="noopener">"are not sufficient replacements for penetration test reports"</a>.</p>
+
+            <h2 id="first">Which should come first?</h2>
+
+            <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Which security test should come first">
+              <table class="scope-table">
+                <caption>Start here</caption>
+                <thead><tr><th scope="col">Your situation</th><th scope="col">A good first step</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Nobody has tested the product</th><td>A penetration test. A bounty would pay outsiders for problems that one test finds together.</td></tr>
+                  <tr><th scope="row">A customer or auditor wants a report</th><td>A penetration test with the scope they ask for.</td></tr>
+                  <tr><th scope="row">You receive reports but have no process</th><td>A disclosure policy and a contact address.</td></tr>
+                  <tr><th scope="row">You test every year and fix quickly</th><td>A private bug bounty with a few invited researchers.</td></tr>
+                  <tr><th scope="row">You run a large public product with a security team</th><td>A public bug bounty next to regular penetration tests.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="ready">Are you ready for a bug bounty?</h2>
+
+            <p>Say yes to all of these before you offer money:</p>
+
+            <ul class="check-list">
+              <li>A recent test, with its serious findings fixed</li>
+              <li>One person who reads new reports every working day</li>
+              <li>A written scope that names the systems and the forbidden methods</li>
+              <li>A reward table and a budget for a busy first month</li>
+              <li>A way to pay people in other countries</li>
+              <li>Developers who can fix a critical problem within days</li>
+              <li>A plan for reports that you reject, with a clear reason</li>
+            </ul>
+
+            <p>If two or more answers are no, begin with a disclosure policy. It costs little and teaches you how many reports arrive.</p>
+
+            <h2 id="policy">Start with a disclosure policy</h2>
+
+            <p>A disclosure policy tells people how to report a problem and what you promise in return. Publish a page, and point to it with a small file on your website. The format is <a href="https://www.rfc-editor.org/rfc/rfc9116" rel="noopener">RFC 9116</a>. The contact and expiry lines are required.</p>
+
+            <figure class="code-sample"><figcaption>/.well-known/security.txt</figcaption><pre data-copy-label="security.txt"><code>Contact: mailto:security@example.com
+Expires: 2027-06-30T00:00:00Z
+Policy: https://example.com/security-policy
+Preferred-Languages: en
+Canonical: https://example.com/.well-known/security.txt</code></pre></figure>
+
+            <p>The policy page can be short:</p>
+
+            <figure class="code-sample is-text"><figcaption>Disclosure policy</figcaption><pre data-copy-label="policy"><code>You may test: example.com and api.example.com.
+Please do not: use other people's data, slow down the service, send
+spam or contact our customers.
+
+Report to: security@example.com
+Include: the address, the steps, the effect and the time of your test.
+
+We reply within 3 working days and keep you informed until the problem
+is fixed. We will not take legal action against people who follow
+these rules in good faith. We do not offer a reward at this time.</code></pre></figure>
+
+            <p>Promise a reply time that you can keep. Ask a lawyer to check the legal sentence, because rules differ between countries.</p>
+
+            <h2 id="cost">How the costs behave</h2>
+
+            <ul>
+              <li><strong>Penetration test:</strong> you know the price before the work starts. Ours starts at $3,500 for one web application with its APIs.</li>
+              <li><strong>Bug bounty:</strong> the total depends on what people find. A neglected product can use a year's budget in the first week. Platform fees and the time for sorting reports come on top.</li>
+              <li><strong>Disclosure policy:</strong> almost free, apart from replies and fixes.</li>
+            </ul>
+
+            <p>A quiet month in a bug bounty does not prove that the product is safe. It can also mean that nobody looked.</p>
+
+            <h2 id="both">How to use them together</h2>
+
+            <ol>
+              <li>Test the product with a planned scope, and fix what matters.</li>
+              <li>Publish a disclosure policy.</li>
+              <li>Repeat the penetration test after big changes, and at least once a year.</li>
+              <li>Open a private bounty for the parts that are already tested.</li>
+              <li>Give the bounty reports to the next tester, so that the time goes to new ideas.</li>
+            </ol>
+
+            <p>Our guide on <a href="/insights/how-often-penetration-testing">how often to test</a> helps with step 3.</p>
+
+            <h2 id="faq">Bug bounty and penetration testing: FAQ</h2>
+
+            <div class="faq-list">
+              <details class="faq-item"><summary>Can a bug bounty replace a penetration test?</summary><p>Not when you need a report, a fixed date or proof that every role was tested. A bounty is a good addition, because more people look over a longer time.</p></details>
+              <details class="faq-item"><summary>Is a bug bounty cheaper?</summary><p>Sometimes. You pay only for valid findings, but the total is hard to plan. Include platform fees, daily sorting and the cost of a bad first month.</p></details>
+              <details class="faq-item"><summary>Do startups need a bug bounty program?</summary><p>Usually not in the first years. A disclosure policy, good basics and a focused penetration test bring more for the money.</p></details>
+              <details class="faq-item"><summary>What if someone reports a bug and asks for money?</summary><p>Thank them and ask for the details. Check the report, point to your policy and never pay under pressure or without evidence. Fix a real problem either way.</p></details>
+              <details class="faq-item"><summary>Does Balhence run bug bounty programs?</summary><p>No. We provide penetration testing and security research. We can test your product before you open a program, so that you do not pay for basic findings.</p></details>
+            </div>
+
+            <section class="article-cta" aria-labelledby="article-cta-title">
+              <h2 id="article-cta-title">Test before you open a bounty</h2>
+              <p>Tell us which part of the product you want to open to researchers. We will suggest a scope that clears the basics first.</p>
+              <a class="btn btn-primary btn-flow" data-track="article_bug_bounty_contact" href="/contact?service=web-api&amp;source=bug-bounty-vs-penetration-testing">Plan a first pentest <span aria-hidden="true" class="button-disc"><i aria-hidden="true" class="ui-icon ui-icon-arrow"></i></span></a>
+              <a class="btn btn-secondary" href="/pricing">See prices</a>
+            </section>
+
+            <h2 id="related-guides">Keep reading</h2>
+            <ul>
+              <li><a href="/insights/vulnerability-assessment-vs-penetration-testing">Vulnerability assessment vs penetration testing</a></li>
+              <li><a href="/penetration-testing-for-startups">Penetration testing for startups</a></li>
+              <li><a href="/blogs#bug-bounty-archive">Our bug bounty archive</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B/</span><span>Balhence</span></a><p>Researcher-led testing. Human-validated evidence.</p><p class="footer-note">Remote engagements for product and security teams.</p></div><div class="footer-column"><h2>Services</h2><ul class="footer-links"><li><a href="/services">All services</a></li><li><a href="/web-application-penetration-testing">Web application testing</a></li><li><a href="/api-penetration-testing">API testing</a></li><li><a href="/saas-penetration-testing">SaaS testing</a></li><li><a href="/ai-llm-penetration-testing">AI &amp; LLM testing</a></li><li><a href="/cloud-penetration-testing">Cloud penetration testing</a></li><li><a href="/network-penetration-testing">Network penetration testing</a></li><li><a href="/mobile-application-penetration-testing">Mobile app testing</a></li><li><a href="/secure-code-review">Secure code review</a></li><li><a href="/penetration-testing-as-a-service">PTaaS</a></li><li><a href="/attack-path-validation">Attack-path validation</a></li><li><a href="/penetration-testing-for-startups">Testing for startups</a></li></ul></div><div class="footer-column"><h2>Compliance</h2><ul class="footer-links"><li><a href="/compliance-penetration-testing">Compliance testing</a></li><li><a href="/soc-2-penetration-testing">SOC 2 testing</a></li><li><a href="/pci-dss-penetration-testing">PCI DSS testing</a></li><li><a href="/hipaa-penetration-testing">HIPAA testing</a></li><li><a href="/iso-27001-penetration-testing">ISO 27001 testing</a></li></ul></div><div class="footer-column"><h2>Resources</h2><ul class="footer-links"><li><a href="/pricing">Pricing</a></li><li><a href="/scope-builder">Scope planner</a></li><li><a href="/report-viewer">Sample report</a></li><li><a href="/blog">Practical guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/blogs#bug-bounty-archive">Bug bounty archive</a></li><li><a href="/feed.xml">Article feed</a></li></ul></div><div class="footer-column"><h2>Company</h2><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/trust">Trust &amp; data handling</a></li><li><a href="/trust#disclosure">Report a security issue</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Contact</a></li><li><a href="/book-a-call">Book a security scoping call</a></li><li><a href="mailto:contact@balhence.com">contact@balhence.com</a></li></ul></div></div><div class="footer-bottom"><span>(c) <span data-current-year>2026</span> Balhence. All rights reserved.</span><span>Test only with written authorization.</span></div></div></footer>
+  <script src="/config.js?v=20261116d"></script><script src="/app.js?v=20261230c"></script><script src="/motion.js?v=20261230a"></script><script src="/flow.js?v=20261230c"></script>
+  <script src="/article-engagement.js?v=20261230b"></script>
+</body>
+</html>

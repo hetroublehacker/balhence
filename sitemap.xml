@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://balhence.com/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://balhence.com/services</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/pricing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/glossary</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/attack-path-validation</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://balhence.com/services</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/pricing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/glossary</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/attack-path-validation</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/trust</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://balhence.com/web-application-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/api-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/saas-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/mobile-application-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/secure-code-review</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://balhence.com/web-application-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/api-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/saas-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/mobile-application-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/secure-code-review</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/about</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://balhence.com/blog</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://balhence.com/blog</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/blogs</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/dependency-confusion</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/cve-2020-28726</loc><lastmod>2026-11-17</lastmod></url>
@@ -40,24 +40,36 @@
   <url><loc>https://balhence.com/insights/what-good-pentest-report-includes</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://balhence.com/compliance-checkbox-pentest</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://balhence.com/insights/saas-vapt-readiness-checklist</loc><lastmod>2026-09-22</lastmod></url>
-  <url><loc>https://balhence.com/insights/web-api-pentest-cost-scope-guide</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/insights/ai-native-penetration-testing-human-validated</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://balhence.com/insights/web-api-pentest-cost-scope-guide</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/ai-native-penetration-testing-human-validated</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/contact</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://balhence.com/book-a-call</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://balhence.com/privacy</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://balhence.com/ai-llm-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/compliance-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/hipaa-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/iso-27001-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://balhence.com/ai-llm-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/compliance-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/hipaa-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/iso-27001-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/insights/does-soc-2-require-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://balhence.com/insights/how-to-plan-llm-security-testing</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://balhence.com/insights/mcp-server-security-testing</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://balhence.com/insights/pci-dss-network-segmentation-testing</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://balhence.com/insights/ptaas-vs-annual-penetration-test</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/pci-dss-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/penetration-testing-as-a-service</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/soc-2-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://balhence.com/pci-dss-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/penetration-testing-as-a-service</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/soc-2-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/insights/vulnerability-assessment-vs-penetration-testing</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://balhence.com/cloud-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://balhence.com/network-penetration-testing</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://balhence.com/cloud-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/network-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/vibe-coding-security-checklist</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/prompt-injection-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/saas-tenant-isolation-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/ai-red-teaming-vs-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/black-box-vs-white-box-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/how-often-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/penetration-testing-attestation-letter</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/api-penetration-testing-checklist</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/penetration-testing-process-timeline</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/penetration-testing-rfp-template</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/insights/bug-bounty-vs-penetration-testing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://balhence.com/penetration-testing-for-startups</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
