@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -14,6 +15,7 @@ from verify_site import local_target
 
 
 ANONYMIZED_STORIES = (
+    "insights/current-password-null-bypass.html",
     "insights/mixed-batch-authorization.html",
     "insights/ai-agent-mcp-root-rce.html",
     "insights/async-export-authorization.html",
@@ -24,7 +26,16 @@ ANONYMIZED_STORIES = (
     "insights/server-owned-validation-rules.html",
     "insights/evidence-gated-workflows.html",
 )
+# Only a story with a real retest behind it may describe one.
+RETESTED_STORIES = {"insights/current-password-null-bypass.html"}
+# The first nine notes share one editorial revision. A later note keeps its own date.
+STORY_MODIFIED = {"insights/current-password-null-bypass.html": "2026-12-30"}
 STORY_IMAGES = {
+    "insights/current-password-null-bypass.html": {
+        "asset": "assets/research/field-note-current-password-null-bypass.jpg",
+        "alt": "A key-shaped hole cut through dark paper, under the word null, beside a padlock that has sprung open.",
+        "caption": "Original cut-paper light-box illustration for this anonymized field note.",
+    },
     "insights/mixed-batch-authorization.html": {
         "asset": "assets/research/field-note-mixed-batch-authorization.jpg",
         "alt": "One permitted paper page opening a checkpoint for an entire mixed batch, including a foreign page.",
@@ -72,6 +83,10 @@ STORY_IMAGES = {
     },
 }
 STORY_TOOLS = {
+    "insights/current-password-null-bypass.html": (
+        "Schemathesis",
+        "https://github.com/schemathesis/schemathesis",
+    ),
     "insights/mixed-batch-authorization.html": (
         "AutoRepeater",
         "https://github.com/nccgroup/AutoRepeater",
@@ -230,12 +245,12 @@ def structured_nodes(source: str) -> list[dict]:
 
 
 class CaseStudyPublicationTests(unittest.TestCase):
-    def test_collection_has_nine_field_notes_and_nineteen_distinct_articles(self):
+    def test_collection_has_ten_field_notes_and_twenty_distinct_articles(self):
         page = EditorialDocument((SOURCE_ROOT / "blogs.html").read_text(encoding="utf-8"))
         self.assertEqual(page.archive_cards, len(ARCHIVE))
         self.assertEqual(page.field_note_cards, len(ANONYMIZED_STORIES))
-        self.assertEqual(len(ARCHIVE), 19)
-        self.assertEqual(len(set(ARCHIVE)), 19)
+        self.assertEqual(len(ARCHIVE), 20)
+        self.assertEqual(len(set(ARCHIVE)), 20)
         for article in ARCHIVE:
             with self.subTest(article=article):
                 self.assertIn(article, PUBLIC_FILE_SET)
@@ -357,6 +372,7 @@ class CaseStudyPublicationTests(unittest.TestCase):
                 self.assertIn("synthetic", source)
                 self.assertRegex(source, r"not claiming.{0,80}(?:deployed fix|fix was deployed)")
                 self.assertRegex(source, r"completed retest")
+                self.assertEqual("ends with a completed retest" in source, story in RETESTED_STORIES)
                 self.assertNotRegex(source, r"(?:program|vendor).{0,30}(?:accepted|resolved|paid)")
 
     def test_story_schema_uses_the_researcher_and_archive(self):
@@ -372,7 +388,7 @@ class CaseStudyPublicationTests(unittest.TestCase):
                     article["isPartOf"]["@id"],
                     "https://balhence.com/blogs#bug-bounty-archive",
                 )
-                self.assertEqual(article["dateModified"], "2026-11-17")
+                self.assertEqual(article["dateModified"], STORY_MODIFIED.get(story, "2026-11-17"))
 
     def test_story_images_match_body_social_metadata_and_schema(self):
         self.assertEqual(
@@ -418,10 +434,14 @@ class CaseStudyPublicationTests(unittest.TestCase):
                     node for node in structured_nodes(source) if node.get("@type") == "WebPage"
                 )
                 self.assertEqual(article["image"], absolute_url)
-                self.assertEqual(article["dateModified"], "2026-11-17")
-                self.assertEqual(webpage["dateModified"], "2026-11-17")
+                modified = STORY_MODIFIED.get(story, "2026-11-17")
+                self.assertEqual(article["dateModified"], modified)
+                self.assertEqual(webpage["dateModified"], modified)
+                # A note that has not changed since publication shows one date, not two.
+                label = "Published" if article["datePublished"] == modified else "Updated"
+                written = date.fromisoformat(modified)
                 self.assertIn(
-                    'Updated <time datetime="2026-11-17">17 November 2026</time>',
+                    f'{label} <time datetime="{modified}">{written.day} {written:%B %Y}</time>',
                     source,
                 )
                 self.assertIn(asset, PUBLIC_FILE_SET)

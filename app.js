@@ -33,6 +33,7 @@
     "about-hero", "about-bottom", "attack-path-pilot", "trust-standards", "contact-page", "nav-call",
     "async-export-authorization", "server-side-url-import",
     "ai-agent-mcp-root-rce", "mixed-batch-authorization", "research-archive",
+    "current-password-null-bypass",
   ]);
 
   document.documentElement.classList.add("js");

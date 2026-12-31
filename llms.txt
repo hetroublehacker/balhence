@@ -64,8 +64,9 @@ Contact: contact@balhence.com or https://balhence.com/contact
 
 ## Research and field notes
 
-- [Bug bounty archive. Evidence over assumptions](https://balhence.com/blogs): 19 first-person bug bounty and penetration testing articles on batch authorization, AI agent security, MCP, SSRF, IDOR, caching, XSS and automation.
+- [Bug bounty archive. Evidence over assumptions](https://balhence.com/blogs): 20 first-person bug bounty and penetration testing articles on batch authorization, AI agent security, MCP, SSRF, IDOR, caching, XSS and automation.
 - [The Export Job That Crossed a Tenant Boundary](https://balhence.com/insights/async-export-authorization): An anonymized bug bounty story about a direct read that was denied while a background export packaged the same foreign object.
+- [The Password Check That Took Null for an Answer](https://balhence.com/insights/current-password-null-bypass): A field note on a password change that refused a wrong current password but accepted JSON null: the proof, the likely logic slip, the repair and the retest.
 - [The draft you could change but could not read](https://balhence.com/insights/draft-write-authorization): A first-person bug bounty story about a draft that could not be read by another account but could still be edited and reordered.
 - [Submitted is not the same as verified](https://balhence.com/insights/evidence-gated-workflows): A first-person bug bounty story about a workflow that recorded a submission even though its required evidence was still missing.
 - [The AI Agent That Ran My MCP Tool as Root](https://balhence.com/insights/ai-agent-mcp-root-rce): An anonymized Critical/P1 submission showing how a draft AI agent accepted local MCP configuration and launched a controlled server-side process as root.

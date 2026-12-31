@@ -9,6 +9,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const FIELD_NOTES = [
+  ["/insights/current-password-null-bypass", "The Password Check That Took Null for an Answer"],
   ["/insights/mixed-batch-authorization", "The One Good ID That Authorized the Whole Batch"],
   ["/insights/ai-agent-mcp-root-rce", "The AI Agent That Ran My MCP Tool as Root"],
   ["/insights/async-export-authorization", "The Export Job That Crossed a Tenant Boundary"],
@@ -52,6 +53,7 @@ const TOPICS = {
     "/insights/private-response-cache-boundary",
   ],
   "validation-workflows": [
+    "/insights/current-password-null-bypass",
     "/insights/server-owned-validation-rules",
     "/insights/evidence-gated-workflows",
     "/research/inspect-element-bounty",

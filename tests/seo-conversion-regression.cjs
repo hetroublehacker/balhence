@@ -77,6 +77,7 @@ const SOURCES = [
   "about-hero", "about-bottom", "attack-path-pilot", "trust-standards",
   "async-export-authorization", "server-side-url-import",
   "ai-agent-mcp-root-rce", "mixed-batch-authorization", "research-archive",
+  "current-password-null-bypass",
 ];
 
 async function availablePort() {

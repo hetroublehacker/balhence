@@ -13,7 +13,7 @@
   <url><loc>https://balhence.com/secure-code-review</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/about</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/blog</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://balhence.com/blogs</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://balhence.com/blogs</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/research/dependency-confusion</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/cve-2020-28726</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/first-bounty-target</loc><lastmod>2026-11-17</lastmod></url>
@@ -24,6 +24,7 @@
   <url><loc>https://balhence.com/research/bug-bounty-with-bash</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/find-secret-api-keys</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/research/automating-burp-idor</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://balhence.com/insights/current-password-null-bypass</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://balhence.com/insights/ai-agent-mcp-root-rce</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/insights/mixed-batch-authorization</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://balhence.com/insights/async-export-authorization</loc><lastmod>2026-11-17</lastmod></url>

@@ -79,6 +79,16 @@
     <summary>Once a year is the usual minimum, plus a focused test after a major change. See what PCI DSS, SOC 2, ISO 27001 and HIPAA say, and set your own rhythm.</summary>
   </entry>
   <entry>
+    <title>The Password Check That Took Null for an Answer</title>
+    <id>https://balhence.com/insights/current-password-null-bypass</id>
+    <link rel="alternate" type="text/html" href="https://balhence.com/insights/current-password-null-bypass"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <author><name>Aditya Soni</name></author>
+    <category term="Field notes"/>
+    <summary>A field note on a password change that refused a wrong current password but accepted JSON null: the proof, the likely logic slip, the repair and the retest.</summary>
+  </entry>
+  <entry>
     <title>Bug bounty vs penetration testing: which should come first?</title>
     <id>https://balhence.com/insights/bug-bounty-vs-penetration-testing</id>
     <link rel="alternate" type="text/html" href="https://balhence.com/insights/bug-bounty-vs-penetration-testing"/>
